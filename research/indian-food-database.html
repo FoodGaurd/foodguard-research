@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Food Database — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; z-index: 10; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1300px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 35px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        h4 { color: #fbbf24; margin: 20px 0 10px; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; vertical-align: top; }
+        a { color: #22d3ee; text-decoration: none; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout.success { border-left-color: #22c55e; }
+        .callout h4 { color: #f1f5f9; margin: 0 0 8px 0; }
+        .callout p { margin: 0; }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 600; }
+        .badge.veg { background: #065f46; color: #6ee7b7; }
+        .badge.nv { background: #7f1d1d; color: #fca5a5; }
+        .badge.free { background: #065f46; color: #6ee7b7; }
+        .badge.paid { background: #713f12; color: #fbbf24; }
+        ul { color: #cbd5e1; margin: 8px 0 15px 20px; line-height: 2; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market &amp; Competitors</a>
+            <a href="ai-technology.html">&#129302; AI &amp; Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources &amp; APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features &amp; How</a>
+            <a href="architecture.html">&#128736; Architecture &amp; Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html">&#128203; What We Need</a>
+            <a href="third-party-apis.html">&#128268; Third-Party APIs</a>
+            <a href="integration-strategy.html">&#128279; Integration Strategy</a>
+            <a href="project-phases.html">&#128197; Project Phases &amp; Releases</a>
+            <a href="benchmarks.html">&#128200; Benchmarks &amp; Evaluations</a>
+            <a href="research-gaps.html">&#128269; Research Gaps &amp; Next Steps</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html">&#9888; Risks &amp; Legal</a>
+        </nav>
+        <div class="section-label">Research Findings</div>
+        <nav>
+            <a href="ayurvedic-evidence.html">&#128300; Ayurvedic Evidence</a>
+            <a href="indian-food-database.html" class="active">&#127835; Indian Food Database</a>
+            <a href="drug-food-interactions.html">&#128138; Drug-Food Interactions</a>
+            <a href="regulatory-compliance.html">&#128220; Regulatory Compliance</a>
+            <a href="allergen-map.html">&#9888; Allergens &amp; Cooking Impact</a>
+            <a href="regional-food-names.html">&#127760; Regional Food Names</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>Indian Food Database — Dishes, Ingredients &amp; Data Sources</h2>
+
+        <div class="callout success">
+            <h4>Key Discovery: INDB Has 1,014 Indian Recipes with Ingredients + Nutrition</h4>
+            <p>Indian Nutrient Databank (INDB) — published 2024 by ICMR/NIN — contains 1,014 commonly consumed Indian recipes with full ingredient breakdown AND nutritional data. This is our primary data source. Supplemented by INDoRI (5,000+ recipes) and 6K Archana's Kitchen dataset.</p>
+        </div>
+
+        <h3>1. Available Data Sources</h3>
+        <table>
+            <thead><tr><th>Resource</th><th>Items</th><th>Ingredients?</th><th>Nutrition?</th><th>Format</th><th>Cost</th></tr></thead>
+            <tbody>
+                <tr><td><strong><a href="https://www.nin.res.in/ebooks/IFCT2017.pdf">IFCT 2017</a></strong></td><td>542 foods</td><td>No (raw items)</td><td>Yes (151 nutrients)</td><td>PDF, <a href="https://github.com/nodef/ifct2017">npm package</a></td><td><span class="badge free">Free</span></td></tr>
+                <tr><td><strong><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11277795/">INDB</a></strong></td><td>1,095 foods + 1,014 recipes</td><td>Yes</td><td>Yes</td><td>Database</td><td><span class="badge free">Free (research)</span></td></tr>
+                <tr><td><strong><a href="https://figshare.com/s/12a1bce0210a7f031168">INDoRI</a></strong></td><td>5,000+ recipes</td><td>Yes</td><td>No</td><td>CSV/Figshare</td><td><span class="badge free">Free</span></td></tr>
+                <tr><td><strong><a href="https://www.kaggle.com/datasets/kanishk307/6000-indian-food-recipes-dataset">6K Archana's Kitchen</a></strong></td><td>6,000+ recipes</td><td>Yes</td><td>No</td><td>CSV, XLS</td><td><span class="badge free">Free</span></td></tr>
+                <tr><td><strong><a href="https://www.kaggle.com/datasets/nehaprabhavalkar/indian-food-101">Indian Food 101</a></strong></td><td>255 dishes</td><td>Yes</td><td>No</td><td>CSV</td><td><span class="badge free">Free</span></td></tr>
+                <tr><td><strong><a href="https://cosylab.iiitd.edu.in/culinarydb/">CulinaryDB</a></strong></td><td>Multi-region</td><td>Yes</td><td>No</td><td>CSV</td><td><span class="badge free">Free</span></td></tr>
+                <tr><td><strong><a href="https://github.com/Sachinart/Indian-Recipe-API">Indian Recipe API</a></strong></td><td>6,000+</td><td>Yes</td><td>No</td><td>JSON API</td><td><span class="badge free">Free (OSS)</span></td></tr>
+                <tr><td><strong>Bon Happetee</strong></td><td>Large</td><td>Yes</td><td>Yes (NIN+USDA)</td><td>JSON API</td><td><span class="badge paid">Paid</span></td></tr>
+                <tr><td><strong>Fitterfly</strong></td><td>38,000+</td><td>Yes</td><td>Yes</td><td>Proprietary</td><td><span class="badge paid">Paid</span></td></tr>
+            </tbody>
+        </table>
+
+        <h3>2. Top 50 Indian Dishes with Ingredients (Sample)</h3>
+        <p>Full 100-dish database available in project data. Below shows key dishes across all regions.</p>
+
+        <h4>Dals &amp; Lentils</h4>
+        <table>
+            <thead><tr><th>#</th><th>Dish</th><th>Region</th><th>Base Ingredients</th><th>Type</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>Dal Tadka</td><td>North Indian</td><td>Toor dal, onion, tomato, garlic, cumin, mustard seeds, red chilli, turmeric, ghee</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>2</td><td>Dal Makhani</td><td>Punjabi</td><td>Whole urad dal, rajma, butter, cream, tomato, ginger, garlic, garam masala</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>3</td><td>Sambar</td><td>South Indian</td><td>Toor dal, tamarind, sambar powder, drumstick, onion, tomato, curry leaves, mustard seeds, fenugreek, asafoetida</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>4</td><td>Rasam</td><td>South Indian</td><td>Toor dal, tamarind, tomato, rasam powder (pepper, cumin, coriander), curry leaves, mustard seeds, garlic</td><td><span class="badge veg">Veg</span></td></tr>
+            </tbody>
+        </table>
+
+        <h4>Rice Dishes</h4>
+        <table>
+            <thead><tr><th>#</th><th>Dish</th><th>Region</th><th>Base Ingredients</th><th>Type</th></tr></thead>
+            <tbody>
+                <tr><td>5</td><td>Hyderabadi Biryani</td><td>Hyderabadi</td><td>Basmati rice, chicken/mutton, yogurt, fried onion, saffron, mint, coriander, whole spices, ghee</td><td><span class="badge nv">Non-Veg</span></td></tr>
+                <tr><td>6</td><td>Curd Rice</td><td>South Indian</td><td>Cooked rice, yogurt, mustard seeds, curry leaves, green chilli, ginger</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>7</td><td>Khichdi</td><td>Pan-Indian</td><td>Rice, moong dal, turmeric, ghee, cumin, ginger, green chilli</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>8</td><td>Lemon Rice</td><td>South Indian</td><td>Cooked rice, lemon juice, turmeric, peanuts, mustard seeds, curry leaves, red chilli, urad dal</td><td><span class="badge veg">Veg</span></td></tr>
+            </tbody>
+        </table>
+
+        <h4>Curries &amp; Main Courses</h4>
+        <table>
+            <thead><tr><th>#</th><th>Dish</th><th>Region</th><th>Base Ingredients</th><th>Type</th></tr></thead>
+            <tbody>
+                <tr><td>9</td><td>Butter Chicken</td><td>Punjabi</td><td>Chicken, butter, cream, tomato, cashew paste, ginger, garlic, garam masala, kashmiri chilli, kasoori methi</td><td><span class="badge nv">Non-Veg</span></td></tr>
+                <tr><td>10</td><td>Palak Paneer</td><td>North Indian</td><td>Paneer, spinach, onion, tomato, green chilli, ginger, garlic, cumin, garam masala</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>11</td><td>Chole</td><td>Punjabi</td><td>Chickpeas, onion, tomato, chole masala, tea bag (color), ginger, garlic, anardana</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>12</td><td>Rogan Josh</td><td>Kashmiri</td><td>Mutton, yogurt, Kashmiri chilli, fennel powder, ginger, asafoetida, whole spices, mustard oil</td><td><span class="badge nv">Non-Veg</span></td></tr>
+                <tr><td>13</td><td>Kerala Fish Curry</td><td>Kerala</td><td>Fish, coconut milk, kokum/tamarind, shallots, curry leaves, turmeric, chilli powder, fenugreek, coconut oil</td><td><span class="badge nv">Non-Veg</span></td></tr>
+                <tr><td>14</td><td>Pav Bhaji</td><td>Maharashtrian</td><td>Mixed veg (potato, peas, cauliflower, capsicum), pav bhaji masala, butter, pav bread, onion, tomato</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>15</td><td>Sarson ka Saag</td><td>Punjabi</td><td>Mustard greens, bathua, spinach, cornmeal, ginger, garlic, green chilli, ghee, butter</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>16</td><td>Macher Jhol</td><td>Bengali</td><td>Fish (rohu/katla), mustard oil, nigella seeds, turmeric, green chilli, tomato, cumin</td><td><span class="badge nv">Non-Veg</span></td></tr>
+                <tr><td>17</td><td>Avial</td><td>Kerala</td><td>Mixed veg (drumstick, raw banana, snake gourd, yam), coconut paste, yogurt, curry leaves, coconut oil</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>18</td><td>Vindaloo</td><td>Goan</td><td>Pork/chicken, vinegar, Kashmiri chilli, garlic, ginger, cumin, mustard seeds, cinnamon, cloves</td><td><span class="badge nv">Non-Veg</span></td></tr>
+            </tbody>
+        </table>
+
+        <h4>Snacks, Breads, Sweets, Beverages (samples)</h4>
+        <table>
+            <thead><tr><th>#</th><th>Dish</th><th>Region</th><th>Base Ingredients</th><th>Type</th></tr></thead>
+            <tbody>
+                <tr><td>19</td><td>Samosa</td><td>North Indian</td><td>Maida (wrapper), potato, peas, cumin, coriander, green chilli, amchur, oil</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>20</td><td>Dosa</td><td>South Indian</td><td>Rice (soaked), urad dal (soaked), fenugreek seeds — fermented batter</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>21</td><td>Vada Pav</td><td>Maharashtrian</td><td>Potato vada (besan-coated), pav, garlic chutney, green chutney, fried green chilli</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>22</td><td>Dhokla</td><td>Gujarati</td><td>Besan/rice-chana batter, yogurt, turmeric, eno, mustard seeds, curry leaves</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>23</td><td>Gulab Jamun</td><td>Pan-Indian</td><td>Khoya (mawa), maida, baking soda, sugar syrup (rose water, cardamom), ghee</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>24</td><td>Rasgulla</td><td>Bengali</td><td>Chhena, sugar syrup, rose water, cardamom</td><td><span class="badge veg">Veg</span></td></tr>
+                <tr><td>25</td><td>Masala Chai</td><td>Pan-Indian</td><td>Black tea, milk, sugar, ginger, cardamom, cinnamon, clove</td><td><span class="badge veg">Veg</span></td></tr>
+            </tbody>
+        </table>
+
+        <h3>3. Regional Coverage</h3>
+        <table>
+            <thead><tr><th>Region</th><th>Dishes Mapped</th><th>Key Dishes</th></tr></thead>
+            <tbody>
+                <tr><td>Punjabi / North Indian</td><td>29</td><td>Butter Chicken, Dal Makhani, Chole, Rajma, Sarson ka Saag</td></tr>
+                <tr><td>South Indian</td><td>18</td><td>Sambar, Rasam, Dosa, Idli, Pongal, Bisi Bele Bath</td></tr>
+                <tr><td>Pan-Indian</td><td>14</td><td>Khichdi, Roti, Raita, Gulab Jamun, Masala Chai</td></tr>
+                <tr><td>Bengali</td><td>7</td><td>Macher Jhol, Kosha Mangsho, Rasgulla, Mishti Doi</td></tr>
+                <tr><td>Gujarati</td><td>6</td><td>Dhokla, Thepla, Undhiyu, Khandvi, Shrikhand</td></tr>
+                <tr><td>Rajasthani</td><td>6</td><td>Laal Maas, Gatte ki Sabzi, Dal Panchmel, Ghevar</td></tr>
+                <tr><td>Maharashtrian</td><td>5</td><td>Pav Bhaji, Misal Pav, Vada Pav, Modak</td></tr>
+                <tr><td>Kerala</td><td>5</td><td>Fish Curry, Avial, Appam, Puttu, Ada Pradhaman</td></tr>
+                <tr><td>Hyderabadi</td><td>3</td><td>Biryani, Haleem, Chicken 65</td></tr>
+                <tr><td>Kashmiri</td><td>3</td><td>Rogan Josh, Dum Aloo</td></tr>
+                <tr><td>Goan</td><td>2</td><td>Vindaloo, Xacuti</td></tr>
+            </tbody>
+        </table>
+
+        <h3>4. Sources</h3>
+        <ul>
+            <li><a href="https://www.nin.res.in/ebooks/IFCT2017.pdf">IFCT 2017 — NIN Official PDF</a></li>
+            <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11277795/">INDB Development Paper (PMC 2024)</a></li>
+            <li><a href="https://figshare.com/s/12a1bce0210a7f031168">INDoRI Dataset (Figshare)</a></li>
+            <li><a href="https://arxiv.org/abs/2309.10403">INDoRI Paper (arXiv)</a></li>
+            <li><a href="https://www.kaggle.com/datasets/kanishk307/6000-indian-food-recipes-dataset">6K Indian Recipes (Kaggle)</a></li>
+            <li><a href="https://cosylab.iiitd.edu.in/culinarydb/">CulinaryDB (IIIT Delhi)</a></li>
+            <li><a href="https://github.com/nodef/ifct2017">IFCT 2017 npm Package</a></li>
+            <li><a href="https://www.fao.org/infoods/infoods/tables-and-databases/india/en/">FAO India Food Tables</a></li>
+        </ul>
+    </div>
+</body>
+</html>

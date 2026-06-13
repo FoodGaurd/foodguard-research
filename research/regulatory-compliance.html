@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regulatory Compliance &amp; Pregnancy Safety — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; z-index: 10; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1300px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 35px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        h4 { color: #fbbf24; margin: 20px 0 10px; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; vertical-align: top; }
+        a { color: #22d3ee; text-decoration: none; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout.success { border-left-color: #22c55e; }
+        .callout.warning { border-left-color: #f87171; }
+        .callout h4 { color: #f1f5f9; margin: 0 0 8px 0; }
+        .callout p { margin: 0; }
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+        .badge.safe { background: #065f46; color: #6ee7b7; }
+        .badge.danger { background: #7f1d1d; color: #fca5a5; }
+        .badge.warn { background: #713f12; color: #fbbf24; }
+        ul { color: #cbd5e1; margin: 8px 0 15px 20px; line-height: 2; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market &amp; Competitors</a>
+            <a href="ai-technology.html">&#129302; AI &amp; Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources &amp; APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features &amp; How</a>
+            <a href="architecture.html">&#128736; Architecture &amp; Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html">&#128203; What We Need</a>
+            <a href="third-party-apis.html">&#128268; Third-Party APIs</a>
+            <a href="integration-strategy.html">&#128279; Integration Strategy</a>
+            <a href="project-phases.html">&#128197; Project Phases &amp; Releases</a>
+            <a href="benchmarks.html">&#128200; Benchmarks &amp; Evaluations</a>
+            <a href="research-gaps.html">&#128269; Research Gaps &amp; Next Steps</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html">&#9888; Risks &amp; Legal</a>
+        </nav>
+        <div class="section-label">Research Findings</div>
+        <nav>
+            <a href="ayurvedic-evidence.html">&#128300; Ayurvedic Evidence</a>
+            <a href="indian-food-database.html">&#127835; Indian Food Database</a>
+            <a href="drug-food-interactions.html">&#128138; Drug-Food Interactions</a>
+            <a href="regulatory-compliance.html" class="active">&#128220; Regulatory Compliance</a>
+            <a href="allergen-map.html">&#9888; Allergens &amp; Cooking Impact</a>
+            <a href="regional-food-names.html">&#127760; Regional Food Names</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>Regulatory Compliance — FDA, FSSAI, EU MDR + Pregnancy Food Safety</h2>
+
+        <div class="callout success">
+            <h4>FoodGuard Is NOT a Medical Device in Any Jurisdiction</h4>
+            <p>FoodGuard provides food safety INFORMATION — not diagnosis, treatment, or monitoring. This keeps it outside medical device regulations in FDA (US), FSSAI/CDSCO (India), and EU MDR (Europe). Must include proper disclaimers.</p>
+        </div>
+
+        <h3>1. Regulatory Comparison: FDA vs FSSAI vs EU MDR</h3>
+        <table>
+            <thead><tr><th>Aspect</th><th>FDA (USA)</th><th>FSSAI / CDSCO (India)</th><th>EU MDR (Europe)</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Governing body</strong></td><td>FDA (CDRH)</td><td>FSSAI (food) + CDSCO (devices)</td><td>European Commission / Notified Bodies</td></tr>
+                <tr><td><strong>Food info app status</strong></td><td><span class="badge safe">NOT a medical device</span></td><td><span class="badge safe">NOT regulated</span> (standalone software excluded from CDSCO)</td><td><span class="badge safe">NOT a medical device</span> unless clinical claims</td></tr>
+                <tr><td><strong>Key threshold</strong></td><td>Does app diagnose/treat/monitor?</td><td>Is it a medical device or making health cure claims?</td><td>Is the purpose medical?</td></tr>
+                <tr><td><strong>Pre-market approval</strong></td><td>None for info apps</td><td>None (FSSAI license only for food businesses)</td><td>CE marking only for medical devices</td></tr>
+                <tr><td><strong>Data privacy</strong></td><td>HIPAA (if health data)</td><td>DPDP Act 2023</td><td>GDPR</td></tr>
+                <tr><td><strong>Penalties</strong></td><td>FDA warning letters, injunctions</td><td>Up to Rs 250 crore (DPDP); FSSAI fines for misleading claims</td><td>Varies; significant GDPR fines</td></tr>
+            </tbody>
+        </table>
+
+        <h3>2. India DPDP Act 2023 Requirements</h3>
+        <table>
+            <thead><tr><th>Requirement</th><th>Details</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Data localization</strong></td><td>No blanket mandate. "Negative list" approach — transfers allowed except to restricted countries.</td></tr>
+                <tr><td><strong>Consent</strong></td><td>Explicit, informed consent required before collecting ANY personal data.</td></tr>
+                <tr><td><strong>Data Protection Officer</strong></td><td>Must appoint DPO.</td></tr>
+                <tr><td><strong>Breach reporting</strong></td><td>72 hours to report data breaches.</td></tr>
+                <tr><td><strong>Impact assessment</strong></td><td>Data Protection Impact Assessment (DPIA) required for high-risk processing.</td></tr>
+                <tr><td><strong>Penalties</strong></td><td>Up to Rs 50 crore per unapproved transfer; Rs 250 crore for security incidents.</td></tr>
+            </tbody>
+        </table>
+
+        <h3>3. Required Disclaimers for FoodGuard</h3>
+        <div class="callout warning">
+            <h4>Mandatory Disclaimers (All Markets)</h4>
+            <p>
+                1. "This app is for informational purposes only. It is not a medical device."<br>
+                2. "Not intended to diagnose, treat, cure, or prevent any disease."<br>
+                3. "Always consult a qualified healthcare professional or registered dietitian before making dietary changes."<br>
+                4. "Drug-food interaction information is not a substitute for pharmacist or physician advice."<br>
+                5. "Food safety data based on FSSAI/FDA/WHO guidelines and published research."<br>
+                6. "Ayurvedic/traditional recommendations are labeled by evidence level."<br>
+                7. Data processing consent notice (DPDP Act 2023 / GDPR).
+            </p>
+        </div>
+
+        <h3>4. Pregnancy Food Safety by Trimester</h3>
+
+        <h4>First Trimester (Weeks 1-12) — Neural Tube Critical Period</h4>
+        <table>
+            <thead><tr><th>Category</th><th>Details</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Foods to avoid</strong></td><td>Raw/undercooked meat, fish, eggs. High-mercury fish (shark, swordfish, king mackerel, tilefish). Raw sprouts. Unpasteurized dairy (brie, camembert, queso fresco). Deli meats (unless heated steaming). Alcohol (zero tolerance). Caffeine &lt;200mg/day.</td></tr>
+                <tr><td><strong>Critical nutrients</strong></td><td><strong>Folate 400-800mcg/day</strong> (reduces neural tube defects 70%). Zinc. Vitamin B6 (helps nausea). B12. Iron (blood volume starts increasing). No extra calories needed.</td></tr>
+                <tr><td><strong>Key risk</strong></td><td>Neural tube closes by day 28. Folate + zinc deficiency = primary risk factors.</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Second Trimester (Weeks 13-26) — Growth Phase</h4>
+        <table>
+            <thead><tr><th>Category</th><th>Details</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Additional needs</strong></td><td><strong>Iron 27mg/day</strong>. <strong>Calcium 1000mg/day</strong> (WHO: reduces preeclampsia). <strong>DHA/Omega-3</strong>: 2-3 servings low-mercury fish/week. +340 calories/day.</td></tr>
+                <tr><td><strong>Limit</strong></td><td>Vitamin A from animal sources (retinol) — excess is teratogenic. Avoid liver pate.</td></tr>
+                <tr><td><strong>FDA/EPA fish advisory</strong></td><td><strong>Best (2-3/week):</strong> salmon, sardines, shrimp, pollock, tilapia, cod. <strong>Good (1/week):</strong> albacore tuna, halibut, mahi-mahi. <strong>Avoid:</strong> shark, swordfish, king mackerel, marlin, bigeye tuna.</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Third Trimester (Weeks 27-40) — Final Growth</h4>
+        <table>
+            <thead><tr><th>Category</th><th>Details</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Gestational diabetes</strong></td><td>Avoid: sugary drinks, processed sweets, fruit juice, simple carbs. Use ADA plate method: half non-starchy veg, quarter protein, quarter whole grains. Regular meals, don't skip.</td></tr>
+                <tr><td><strong>Preeclampsia</strong></td><td>Calcium supplementation (WHO). Fruits, vegetables, whole grains. Limit sodium, processed foods.</td></tr>
+                <tr><td><strong>Extra calories</strong></td><td>+450 calories/day (ACOG).</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Throughout Pregnancy — Universal Restrictions</h4>
+        <table>
+            <thead><tr><th>Category</th><th>Items</th><th>Reason</th></tr></thead>
+            <tbody>
+                <tr><td><span class="badge danger">Alcohol</span></td><td>All types, any amount</td><td>Fetal alcohol spectrum disorders; no safe level</td></tr>
+                <tr><td><span class="badge danger">Raw meat</span></td><td>Rare steak, tartare, carpaccio</td><td>Toxoplasmosis, E. coli, Salmonella</td></tr>
+                <tr><td><span class="badge danger">Raw fish</span></td><td>Sushi (raw), sashimi, raw shellfish</td><td>Parasites, bacteria, vibrio</td></tr>
+                <tr><td><span class="badge danger">High-mercury fish</span></td><td>Shark, swordfish, king mackerel, tilefish, marlin</td><td>Mercury damages fetal brain/nervous system</td></tr>
+                <tr><td><span class="badge danger">Raw eggs</span></td><td>Homemade mayo, raw cookie dough</td><td>Salmonella</td></tr>
+                <tr><td><span class="badge danger">Unpasteurized dairy</span></td><td>Raw milk, soft cheeses (brie, camembert, blue)</td><td>Listeria</td></tr>
+                <tr><td><span class="badge danger">Deli meats (cold)</span></td><td>Bologna, ham, turkey slices, hot dogs</td><td>Listeria (unless heated steaming/165F)</td></tr>
+                <tr><td><span class="badge danger">Raw sprouts</span></td><td>Alfalfa, bean, clover, radish</td><td>E. coli, Salmonella</td></tr>
+                <tr><td><span class="badge warn">Caffeine</span></td><td>&gt;200mg/day</td><td>Miscarriage risk, low birth weight</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Complete Listeria-Risk Food List</h4>
+        <ul>
+            <li>Soft ripened cheeses: Brie, Camembert, Chevre</li>
+            <li>Blue-veined: Danish Blue, Gorgonzola, Roquefort</li>
+            <li>Queso fresco, queso blanco (unless pasteurized)</li>
+            <li>Cold-smoked fish (lox)</li>
+            <li>Refrigerated pate and meat spreads</li>
+            <li>Store-made deli salads (ham, chicken, egg, tuna)</li>
+            <li>Pre-cut melons (cantaloupe especially)</li>
+            <li>Ready-to-eat salads, refrigerated hummus</li>
+            <li>Raw sprouts</li>
+        </ul>
+
+        <h3>5. Sources</h3>
+        <ul>
+            <li><a href="https://fssai.gov.in/">FSSAI Official Site</a></li>
+            <li><a href="https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf">DPDP Act 2023 — MeitY</a></li>
+            <li><a href="https://www.fda.gov/medical-devices/digital-health-center-excellence/device-software-functions-including-mobile-medical-applications">FDA — Mobile Medical Applications</a></li>
+            <li><a href="https://health.ec.europa.eu/latest-updates/mdcg-2025-4-guidance-safe-making-available-medical-device-software-mdsw-apps-online-platforms-june-2025-06-16_en">MDCG 2025-4 — EU MDR Software Guidance</a></li>
+            <li><a href="https://www.acog.org/womens-health/faqs/nutrition-during-pregnancy">ACOG — Nutrition During Pregnancy</a></li>
+            <li><a href="https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/">NHS — Foods to Avoid in Pregnancy</a></li>
+            <li><a href="https://www.fda.gov/food/consumers/advice-about-eating-fish">FDA/EPA — Fish Advisory</a></li>
+            <li><a href="https://www.who.int/publications/b/59023">WHO — Antenatal Nutritional Interventions</a></li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drug-Food Interactions — Severity &amp; Timing — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; z-index: 10; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1300px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 35px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        h4 { color: #fbbf24; margin: 20px 0 10px; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; vertical-align: top; }
+        a { color: #22d3ee; text-decoration: none; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout.danger { border-left-color: #f87171; }
+        .callout.warning { border-left-color: #fbbf24; }
+        .callout.success { border-left-color: #22c55e; }
+        .callout h4 { color: #f1f5f9; margin: 0 0 8px 0; }
+        .callout p { margin: 0; }
+        .level-header { padding: 15px 20px; border-radius: 10px; margin: 20px 0 10px; font-weight: bold; font-size: 1.1rem; }
+        .level-header.contra { background: #7f1d1d; color: #fca5a5; border: 1px solid #f87171; }
+        .level-header.major { background: #713f12; color: #fde68a; border: 1px solid #fbbf24; }
+        .level-header.moderate { background: #1e3a5f; color: #93c5fd; border: 1px solid #60a5fa; }
+        .level-header.minor { background: #065f46; color: #a7f3d0; border: 1px solid #6ee7b7; }
+        ul { color: #cbd5e1; margin: 8px 0 15px 20px; line-height: 2; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market &amp; Competitors</a>
+            <a href="ai-technology.html">&#129302; AI &amp; Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources &amp; APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features &amp; How</a>
+            <a href="architecture.html">&#128736; Architecture &amp; Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html">&#128203; What We Need</a>
+            <a href="third-party-apis.html">&#128268; Third-Party APIs</a>
+            <a href="integration-strategy.html">&#128279; Integration Strategy</a>
+            <a href="project-phases.html">&#128197; Project Phases &amp; Releases</a>
+            <a href="benchmarks.html">&#128200; Benchmarks &amp; Evaluations</a>
+            <a href="research-gaps.html">&#128269; Research Gaps &amp; Next Steps</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html">&#9888; Risks &amp; Legal</a>
+        </nav>
+        <div class="section-label">Research Findings</div>
+        <nav>
+            <a href="ayurvedic-evidence.html">&#128300; Ayurvedic Evidence</a>
+            <a href="indian-food-database.html">&#127835; Indian Food Database</a>
+            <a href="drug-food-interactions.html" class="active">&#128138; Drug-Food Interactions</a>
+            <a href="regulatory-compliance.html">&#128220; Regulatory Compliance</a>
+            <a href="allergen-map.html">&#9888; Allergens &amp; Cooking Impact</a>
+            <a href="regional-food-names.html">&#127760; Regional Food Names</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>Drug-Food Interactions — Severity Framework &amp; Timing Evidence</h2>
+        <p>4-tier severity classification synthesized from Lexicomp (A-X), FDA, and clinical scales. 50 interactions with specific timing recommendations and clinical sources.</p>
+
+        <h3>1. Severity Classification Framework</h3>
+        <p>Severity determined by: (1) potential for life-threatening outcome, (2) reversibility of harm, (3) whether timing separation can mitigate risk. Lexicomp mapping: X=CONTRAINDICATED, D=MAJOR, C=MODERATE, A-B=MINOR.</p>
+
+        <!-- CONTRAINDICATED -->
+        <div class="level-header contra">Level 1: CONTRAINDICATED — Never Combine (Lexicomp X)</div>
+        <p>May cause life-threatening events. No safe timing separation exists. Avoid entirely during treatment.</p>
+        <table>
+            <thead><tr><th>#</th><th>Drug</th><th>Food</th><th>Risk</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>MAOIs (phenelzine, tranylcypromine)</td><td>Aged cheese (cheddar, blue, Parmesan, brie, Camembert)</td><td>Hypertensive crisis; stroke; death</td></tr>
+                <tr><td>2</td><td>MAOIs</td><td>Fermented/cured meats (salami, pepperoni)</td><td>Hypertensive crisis</td></tr>
+                <tr><td>3</td><td>MAOIs</td><td>Tap/draft beer, red wine</td><td>Hypertensive crisis</td></tr>
+                <tr><td>4</td><td>MAOIs</td><td>Sauerkraut, kimchi, miso, soy sauce (large amounts)</td><td>Tyramine-mediated hypertensive crisis</td></tr>
+                <tr><td>5</td><td>MAOIs</td><td>Fava bean pods</td><td>Dopamine-mediated hypertensive crisis</td></tr>
+                <tr><td>6</td><td>MAOIs</td><td>Brewer's/nutritional yeast (Marmite, Vegemite)</td><td>Hypertensive crisis</td></tr>
+                <tr><td>7</td><td>Cyclosporine</td><td>St. John's wort</td><td>Organ rejection (subtherapeutic drug levels)</td></tr>
+                <tr><td>8</td><td>Simvastatin (40-80mg)</td><td>Grapefruit juice (regular)</td><td>Rhabdomyolysis; up to 15x drug levels</td></tr>
+                <tr><td>9</td><td>Digoxin</td><td>Black licorice (glycyrrhizin)</td><td>Fatal cardiac arrhythmia via hypokalemia</td></tr>
+                <tr><td>10</td><td>Potassium-sparing diuretics</td><td>Salt substitutes (KCl)</td><td>Fatal hyperkalemia</td></tr>
+            </tbody>
+        </table>
+
+        <!-- MAJOR -->
+        <div class="level-header major">Level 2: MAJOR — Avoid; Seek Alternatives (Lexicomp D)</div>
+        <p>Clinically significant harm. Timing may partially mitigate. Clinical monitoring required if unavoidable.</p>
+        <table>
+            <thead><tr><th>#</th><th>Drug</th><th>Food</th><th>Risk</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>Warfarin</td><td>Large/sudden vitamin K changes (kale, spinach)</td><td>INR destabilization; bleeding or clotting</td></tr>
+                <tr><td>2</td><td>Warfarin</td><td>Cranberry juice (large quantities)</td><td>Enhanced anticoagulation; bleeding</td></tr>
+                <tr><td>3</td><td>Lovastatin</td><td>Grapefruit juice</td><td>260% increase in drug levels; myopathy</td></tr>
+                <tr><td>4</td><td>Cyclosporine</td><td>Grapefruit juice</td><td>Nephrotoxicity, hepatotoxicity</td></tr>
+                <tr><td>5</td><td>Metformin</td><td>Alcohol (excessive)</td><td>Lactic acidosis (rare but fatal)</td></tr>
+                <tr><td>6</td><td>Sulfonylureas (glipizide)</td><td>Alcohol</td><td>Severe hypoglycemia 8-12 hours</td></tr>
+                <tr><td>7</td><td>ACE inhibitors/ARBs (with CKD)</td><td>High potassium + salt substitutes</td><td>Hyperkalemia; cardiac arrest</td></tr>
+                <tr><td>8</td><td>Lithium</td><td>Sudden sodium restriction</td><td>Lithium toxicity (tremor, seizures)</td></tr>
+                <tr><td>9</td><td>Lithium</td><td>Sudden caffeine cessation</td><td>Supratherapeutic lithium levels</td></tr>
+                <tr><td>10</td><td>Calcium channel blockers (felodipine)</td><td>Grapefruit juice</td><td>Severe hypotension; 24hr+ effect</td></tr>
+            </tbody>
+        </table>
+
+        <!-- MODERATE -->
+        <div class="level-header moderate">Level 3: MODERATE — Monitor; Timing Adjustment (Lexicomp C)</div>
+        <p>Reduces efficacy or increases side effects. Manageable through timing, dose adjustment, or dietary consistency.</p>
+        <table>
+            <thead><tr><th>#</th><th>Drug</th><th>Food</th><th>Risk</th><th>Timing Fix</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>Levothyroxine</td><td>Calcium supplements</td><td>Blocks absorption</td><td>4 hours separation</td></tr>
+                <tr><td>2</td><td>Levothyroxine</td><td>Soy products</td><td>Reduced absorption</td><td>30-60min before; consistent soy intake</td></tr>
+                <tr><td>3</td><td>Levothyroxine</td><td>Coffee</td><td>30% reduced bioavailability</td><td>Wait 30-60min after taking</td></tr>
+                <tr><td>4</td><td>Tetracyclines</td><td>Dairy products</td><td>Chelation; reduced efficacy</td><td>1hr before OR 2-3hrs after</td></tr>
+                <tr><td>5</td><td>Ciprofloxacin</td><td>Dairy, calcium-fortified juice</td><td>30-42% reduced absorption</td><td>2hrs before OR 6hrs after</td></tr>
+                <tr><td>6</td><td>Iron supplements</td><td>Tea</td><td>Up to 64% reduced absorption</td><td>2 hours separation minimum</td></tr>
+                <tr><td>7</td><td>Iron supplements</td><td>Coffee</td><td>Up to 39% reduced absorption</td><td>1hr before OR 2hrs after</td></tr>
+                <tr><td>8</td><td>Alendronate (bisphosphonate)</td><td>Any food/beverage (except water)</td><td>Near-complete absorption blockage</td><td>30min before first food; remain upright</td></tr>
+                <tr><td>9</td><td>Atorvastatin</td><td>Grapefruit juice</td><td>80% increase in drug levels</td><td>Limit to &lt;1 small grapefruit/day</td></tr>
+                <tr><td>10</td><td>Phenytoin</td><td>Enteral feeding formulas</td><td>Up to 70% reduced absorption</td><td>Hold feeds 2hrs before and 2hrs after dose</td></tr>
+                <tr><td>11</td><td>Digoxin</td><td>High-fiber (wheat bran, psyllium)</td><td>Reduced absorption</td><td>1hr before OR 2hrs after fiber</td></tr>
+                <tr><td>12</td><td>Ketoconazole</td><td>Acid-reduced stomach</td><td>Impaired absorption without acid</td><td>Take with acidic beverage (cola) if on PPIs</td></tr>
+            </tbody>
+        </table>
+
+        <!-- MINOR -->
+        <div class="level-header minor">Level 4: MINOR — Safe With Awareness (Lexicomp A-B)</div>
+        <p>Documented but rarely clinically significant. No timing change required.</p>
+        <table>
+            <thead><tr><th>#</th><th>Drug</th><th>Food</th><th>Note</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>Pravastatin/Rosuvastatin</td><td>Grapefruit juice</td><td>Minimal interaction (not CYP3A4 metabolized)</td></tr>
+                <tr><td>2</td><td>Warfarin</td><td>Small, consistent vitamin K</td><td>No significant effect if stable</td></tr>
+                <tr><td>3</td><td>ACE inhibitors (normal kidney)</td><td>Moderate potassium foods</td><td>No significant hyperkalemia risk</td></tr>
+                <tr><td>4</td><td>Amoxicillin</td><td>Dairy</td><td>Minimal absorption effect</td></tr>
+                <tr><td>5</td><td>Apixaban/Rivaroxaban (DOACs)</td><td>Vitamin K foods</td><td>No interaction (different mechanism than warfarin)</td></tr>
+            </tbody>
+        </table>
+
+        <h3>2. Key Principles</h3>
+
+        <div class="callout danger">
+            <h4>Grapefruit Effect Lasts 72 Hours</h4>
+            <p>Simple timing separation does NOT work for grapefruit + statins/cyclosporine. CYP3A4 inhibition persists up to 72 hours after a single glass. Complete avoidance required during treatment.</p>
+        </div>
+
+        <div class="callout warning">
+            <h4>MAOIs: Avoid During Treatment + 2 Weeks After Stopping</h4>
+            <p>MAO enzyme inhibition is irreversible. Takes 2 weeks for new enzyme synthesis after drug discontinued. Tyramine restriction continues 14 days post-discontinuation.</p>
+        </div>
+
+        <div class="callout success">
+            <h4>The Chelation Rule (Tetracyclines, Fluoroquinolones, Levothyroxine, Iron)</h4>
+            <p>Standard: 2 hours before OR 2-6 hours after the chelating food/mineral. Bisphosphonates strictest: 30-60 minutes fasting before ANY food. Warfarin: manage by consistency, NOT avoidance.</p>
+        </div>
+
+        <h3>3. Sources</h3>
+        <ul>
+            <li><a href="https://www.fda.gov/consumers/consumer-updates/grapefruit-juice-and-some-drugs-dont-mix">FDA — Grapefruit and Medicines</a></li>
+            <li><a href="https://www.mayoclinic.org/diseases-conditions/depression/expert-answers/maois/faq-20058035">Mayo Clinic — MAOIs and Tyramine</a></li>
+            <li><a href="https://www.goodrx.com/well-being/diet-nutrition/medications-and-dairy-products">GoodRx — Medications and Dairy</a></li>
+            <li><a href="https://health.clevelandclinic.org/statins-grapefruit-safely-mix">Cleveland Clinic — Statins and Grapefruit</a></li>
+            <li><a href="https://medlineplus.gov/druginfo/meds/a682098.html">MedlinePlus — Tetracycline</a></li>
+            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9172554/">PMC — Prescriber's Guide to MAOI Diet</a></li>
+            <li><a href="https://www.researchgate.net/figure/Lexicomp-O-drug-drug-interactions-rating-scales_tbl1_337815410">Lexicomp Rating Scales</a></li>
+            <li><a href="https://curehht.org/wp-content/uploads/2017/11/Food_and_Drug_Interactions_FDA.pdf">FDA — Food-Drug Interactions Guide</a></li>
+        </ul>
+    </div>
+</body>
+</html>

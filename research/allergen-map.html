@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allergen Cross-Reactivity, Cooking Impact & Dose-Response — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; z-index: 10; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1300px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 35px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; vertical-align: top; }
+        a { color: #22d3ee; text-decoration: none; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout.warning { border-left-color: #f87171; }
+        .callout.success { border-left-color: #22c55e; }
+        .callout h4 { color: #f1f5f9; margin: 0 0 8px 0; }
+        .callout p { margin: 0; }
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+        .badge.mild { background: #065f46; color: #6ee7b7; }
+        .badge.moderate { background: #713f12; color: #fbbf24; }
+        .badge.severe { background: #7f1d1d; color: #fca5a5; }
+        .badge.heat-stable { background: #7f1d1d; color: #fca5a5; }
+        .badge.heat-labile { background: #065f46; color: #6ee7b7; }
+        ul { color: #cbd5e1; margin: 8px 0 15px 20px; line-height: 2; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market & Competitors</a>
+            <a href="ai-technology.html">&#129302; AI & Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources & APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features & How</a>
+            <a href="architecture.html">&#128736; Architecture & Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html">&#128203; What We Need</a>
+            <a href="third-party-apis.html">&#128268; Third-Party APIs</a>
+            <a href="integration-strategy.html">&#128279; Integration Strategy</a>
+            <a href="project-phases.html">&#128197; Project Phases &amp; Releases</a>
+            <a href="benchmarks.html">&#128200; Benchmarks &amp; Evaluations</a>
+            <a href="research-gaps.html">&#128269; Research Gaps &amp; Next Steps</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html">&#9888; Risks &amp; Legal</a>
+        </nav>
+        <div class="section-label">Research Findings</div>
+        <nav>
+            <a href="ayurvedic-evidence.html">&#128300; Ayurvedic Evidence</a>
+            <a href="indian-food-database.html">&#127835; Indian Food Database</a>
+            <a href="drug-food-interactions.html">&#128138; Drug-Food Interactions</a>
+            <a href="regulatory-compliance.html">&#128220; Regulatory Compliance</a>
+            <a href="allergen-map.html" class="active">&#9888; Allergens &amp; Cooking Impact</a>
+            <a href="regional-food-names.html">&#127760; Regional Food Names</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>Allergen Cross-Reactivity, Cooking Impact &amp; Dose-Response</h2>
+        <p>Complete cross-reactivity map (13 syndromes), cooking method safety changes, and dose-response findings for top food interactions. Data from EAACI, FDA, PMC, and clinical literature.</p>
+
+        <h3>1. Complete Allergen Cross-Reactivity Map (13 Syndromes)</h3>
+
+        <div class="callout warning">
+            <h4>Critical: Heat-Stable vs Heat-Labile Allergens</h4>
+            <p><strong>LTP and Tropomyosin are HEAT-STABLE</strong> — cooking does NOT help. Reactions occur with cooked AND raw foods. Anaphylaxis common.<br>
+            <strong>PR-10 and Profilin are HEAT-LABILE</strong> — cooking denatures the protein and eliminates most reactions. Peeling also helps (allergen concentrated near skin).</p>
+        </div>
+
+        <table>
+            <thead><tr><th>#</th><th>Syndrome</th><th>Primary Allergen</th><th>Cross-Reactive Foods</th><th>Prevalence</th><th>Severity</th><th>Heat?</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td><strong>Birch-Fruit (PR-10)</strong></td><td>Birch pollen Bet v 1</td><td>Apple, cherry, peach, pear, plum, apricot, hazelnut, almond, carrot, celery, kiwi, soybean, peanut, walnut, potato, tomato</td><td>50-70% of birch-allergic</td><td><span class="badge mild">Mostly mild OAS</span></td><td><span class="badge heat-labile">Heat-labile</span></td></tr>
+                <tr><td>2</td><td><strong>Latex-Fruit</strong></td><td>Latex hevein (Hev b 6.02)</td><td><strong>High:</strong> Avocado, banana, chestnut, kiwi. <strong>Moderate:</strong> Apple, carrot, celery, melon, potato. <strong>Low:</strong> Mango, fig, papaya, pineapple, strawberry, tomato</td><td>30-50% of latex-allergic</td><td><span class="badge severe">OAS to anaphylaxis</span></td><td>Variable</td></tr>
+                <tr><td>3</td><td><strong>LTP Syndrome</strong></td><td>Peach Pru p 3</td><td>Peach, apple, plum, cherry, grape, strawberry, pomegranate, kiwi, banana, citrus, tomato, lettuce, celery, peanut, walnut, hazelnut, lentil, wheat, corn, beer, wine</td><td>Common in Mediterranean</td><td><span class="badge severe">HIGH — anaphylaxis common</span></td><td><span class="badge heat-stable">Heat-STABLE</span></td></tr>
+                <tr><td>4</td><td><strong>Profilin</strong></td><td>Pollen profilins</td><td>Melon, watermelon, banana, tomato, citrus, pineapple, celery, carrot, peanut, peach</td><td>10-30% of pollen-allergic</td><td><span class="badge mild">Usually mild OAS</span></td><td><span class="badge heat-labile">Heat-labile</span></td></tr>
+                <tr><td>5</td><td><strong>Mugwort-Celery-Spice</strong></td><td>Mugwort pollen</td><td>Celery, carrot, parsley, fennel, coriander, anise, cumin, paprika, pepper, onion, garlic, peach, melon, mustard</td><td>40-60% of mugwort-allergic</td><td><span class="badge moderate">OAS to anaphylaxis</span></td><td>Variable</td></tr>
+                <tr><td>6</td><td><strong>Grass-Pollen Food</strong></td><td>Grass pollens</td><td>Melon, watermelon, tomato, potato, peanut, wheat, orange, kiwi, peach</td><td>10-20% of grass-allergic</td><td><span class="badge mild">Mostly mild</span></td><td><span class="badge heat-labile">Heat-labile</span></td></tr>
+                <tr><td>7</td><td><strong>Shellfish-Dust Mite (Tropomyosin)</strong></td><td>Dust mite Der p 10</td><td>Shrimp, crab, lobster, squid, octopus, snail, cockroach, edible insects (mealworm, cricket)</td><td>75-80% sequence identity</td><td><span class="badge severe">Moderate to severe</span></td><td><span class="badge heat-stable">Heat-STABLE</span></td></tr>
+                <tr><td>8</td><td><strong>Bird-Egg</strong></td><td>Bird serum albumin Gal d 5</td><td>Egg yolk (NOT egg white), chicken meat (less common)</td><td>Rare (bird keepers)</td><td><span class="badge moderate">Moderate</span></td><td>Variable</td></tr>
+                <tr><td>9</td><td><strong>Pork-Cat</strong></td><td>Cat serum albumin Fel d 2</td><td>Pork meat, sometimes beef, lamb</td><td>Rare (cat-sensitized)</td><td><span class="badge severe">Rapid onset, anaphylaxis possible</span></td><td>Variable</td></tr>
+                <tr><td>10</td><td><strong>Alpha-Gal</strong></td><td>Galactose-alpha-1,3 (tick bites)</td><td>All mammalian red meat: beef, pork, lamb, venison, rabbit; gelatin; dairy in some</td><td>Growing, >100K US cases</td><td><span class="badge severe">DELAYED 3-6hrs, anaphylaxis</span></td><td><span class="badge heat-stable">Heat-STABLE</span></td></tr>
+                <tr><td>11</td><td><strong>Tree Nut Clusters</strong></td><td>Storage proteins</td><td><strong>Cashew-Pistachio:</strong> 95% co-reactivity. <strong>Walnut-Pecan:</strong> 90%. Hazelnut-almond moderate.</td><td>50% multi-nut allergy</td><td><span class="badge severe">Anaphylaxis common</span></td><td>Mostly stable</td></tr>
+                <tr><td>12</td><td><strong>Legume Cross-Reactivity</strong></td><td>Storage proteins</td><td><strong>Peanut-Lupine:</strong> highest. <strong>Lentil-Chickpea-Pea:</strong> 60-73%. Peanut-Soy: moderate.</td><td>Variable by geography</td><td><span class="badge moderate">Mild to severe</span></td><td>Variable</td></tr>
+                <tr><td>13</td><td><strong>Seed Cross-Reactivity</strong></td><td>2S albumins, 11S globulins</td><td>Sesame-poppy seed. Mustard-sunflower. Mustard cross-reacts with tree nuts.</td><td>Sesame rising</td><td><span class="badge severe">Anaphylaxis possible</span></td><td>Mostly stable</td></tr>
+            </tbody>
+        </table>
+
+        <h3>2. Cooking Method Impact on Food Safety</h3>
+
+        <table>
+            <thead><tr><th>Food</th><th>Raw Safety</th><th>Cooked Safety</th><th>What Changes</th><th>Threshold</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Eggs</strong></td><td>Salmonella risk (~1/20K). Avidin binds biotin. Protein digestibility 50%.</td><td>Pathogen killed. Avidin denatured. Digestibility rises to 91%.</td><td>Pathogen elimination + protein bioavailability</td><td>71C (160F) instant kill. 60C for 3-5min pasteurizes.</td></tr>
+                <tr><td><strong>Honey</strong></td><td>Safe for adults. Botulism risk for infants &lt;12mo regardless.</td><td>HMF forms >60C. Mutagenic/genotoxic at high concentrations. Enzymes destroyed.</td><td>HMF formation. Codex limit: 40mg/kg. Normal cooking stays below.</td><td>60C (140F) = HMF starts. Avoid prolonged heating above this.</td></tr>
+                <tr><td><strong>Meat</strong></td><td>E.coli, Salmonella, Listeria, parasites. Ground meat riskier than whole cuts.</td><td>Pathogens killed. Maillard reaction. HCAs/PAHs at extreme heat (charring).</td><td>Pathogen elimination. Potential carcinogen formation at extreme temps.</td><td>Whole cuts: 63C+3min rest. Ground: 71C. Poultry: 74C.</td></tr>
+                <tr><td><strong>Spinach</strong></td><td>High oxalates (803mg/100g). Binds calcium/iron. Kidney stone risk.</td><td>Boiling reduces oxalates 87% (803→107mg). Must discard water.</td><td>Dramatically improves mineral bioavailability. Some vitamin C lost.</td><td>Boiling 12-15min, discard water. Even 1min boiling removes 47%.</td></tr>
+                <tr><td><strong>Cruciferous</strong></td><td>Goitrogens interfere with thyroid iodine uptake. Lectins present.</td><td>Steaming 3-5min deactivates 90% goitrogens. Lectins reduced.</td><td>Goitrogen deactivation. Trade-off: sulforaphane reduced.</td><td>1-2 cups cooked/day safe even for thyroid patients.</td></tr>
+                <tr><td><strong>Legumes</strong></td><td>Lectins (kidney beans genuinely toxic raw). Trypsin inhibitors. Phytates.</td><td>Cooking destroys 90% trypsin inhibitors, eliminates lectins, reduces phytates 49%.</td><td>Anti-nutrient destruction. Protein becomes bioavailable.</td><td>Boiling 100C minimum 10min. Kidney beans: 30min. Slow cookers may NOT reach safe temp.</td></tr>
+                <tr><td><strong>Dairy (raw vs pasteurized)</strong></td><td>Salmonella, E.coli O157:H7, Listeria. CDC: 840x more illness than pasteurized.</td><td>Pasteurization kills pathogens. NO nutritional loss. Same protein/calcium/vitamins.</td><td>Pathogen elimination. No meaningful nutrient loss.</td><td>72C/15s (HTST) or 63C/30min (LTLT). Ultra: 138C/2s.</td></tr>
+                <tr><td><strong>Fermented foods</strong></td><td>Live probiotics. Biogenic amines (histamine, tyramine) in some.</td><td>Further cooking kills probiotics but retains nutrition. Fermentation reduces allergenicity.</td><td>Allergenic epitopes broken down. Histamine increases with fermentation age.</td><td>Varies by product. Longer fermentation = more allergen reduction but more amines.</td></tr>
+            </tbody>
+        </table>
+
+        <h3>3. Dose-Response — Top 10 Food Interactions</h3>
+
+        <table>
+            <thead><tr><th>#</th><th>Interaction</th><th>Threshold</th><th>Key Details</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td><strong>Grapefruit + CYP3A4 drugs</strong></td><td><span class="badge severe">NO safe minimum</span></td><td>Single 200mL glass sufficient. Effect lasts 72 hours. 85+ drugs affected. Most CYP3A4 inhibition from 1 glass.</td></tr>
+                <tr><td>2</td><td><strong>Tea (tannins) + Iron</strong></td><td>5mg tannins = 20% inhibition; 100mg = 88%</td><td>1 cup with meal = 64% reduction. 1-hour gap nearly eliminates effect. Only affects non-heme (plant) iron.</td></tr>
+                <tr><td>3</td><td><strong>Caffeine + Pregnancy</strong></td><td>ACOG: ≤200mg/day</td><td>Risk doubles >200mg/day (HR 2.23). ~1 coffee (12oz) or ~2 black teas or ~4 colas = 200mg.</td></tr>
+                <tr><td>4</td><td><strong>Vitamin K + Warfarin</strong></td><td>Consistency, not avoidance</td><td>Up to ~100g spinach/day OK if consistent. Key: eat same amount daily, inform anticoagulation clinic of changes.</td></tr>
+                <tr><td>5</td><td><strong>Tyramine + MAOIs</strong></td><td>6mg = BP rise; 10-25mg = crisis</td><td>50g aged cheese = ~12mg tyramine. Fresh cheese (mozzarella, cottage) very low. Tyramine increases with storage time.</td></tr>
+                <tr><td>6</td><td><strong>Calcium + Iron absorption</strong></td><td>No effect below 40mg calcium</td><td>Above 40mg: up to 50% inhibition in single-meal studies. Solution: separate by 2-4 hours. Over full diet, effect may be less.</td></tr>
+                <tr><td>7</td><td><strong>Dairy + Antibiotics</strong></td><td>One glass milk = 50-80% reduction</td><td>Chelation effect. Applies to tetracycline, doxycycline, ciprofloxacin. Separate by 2hrs before or 6hrs after.</td></tr>
+                <tr><td>8</td><td><strong>Dairy + Levothyroxine</strong></td><td>20-40% absorption reduction</td><td>Take on empty stomach, 30-60min before breakfast. Separate calcium supplements by 4 hours.</td></tr>
+                <tr><td>9</td><td><strong>Alcohol + Medications</strong></td><td><span class="badge severe">No safe threshold with benzos</span></td><td>Lowers fatal alcohol threshold by ~20% with benzodiazepines. Alcohol + acetaminophen: liver risk with 3+ drinks/day chronic.</td></tr>
+                <tr><td>10</td><td><strong>Cruciferous + Thyroid</strong></td><td>Only risk with large raw daily + iodine deficiency</td><td>Cooking reduces goitrogen 30-90%. 1-2 cups cooked/day safe even for hypothyroid patients on medication.</td></tr>
+            </tbody>
+        </table>
+
+        <div class="callout success">
+            <h4>Key Takeaways</h4>
+            <p><strong>Cross-Reactivity:</strong> 13 distinct syndromes. LTP and tropomyosin most dangerous (heat-stable). PR-10/profilin syndromes mild and resolved by cooking.<br>
+            <strong>Cooking:</strong> Single most important food safety intervention. Eliminates pathogens, destroys anti-nutrients, reduces oxalates 87%. Trade-off: modest vitamin loss.<br>
+            <strong>Dose-Response:</strong> Some interactions have NO safe threshold (grapefruit, alcohol+benzos). Others follow clear curves (tea-iron, caffeine-pregnancy). For many, timing matters more than avoidance.</p>
+        </div>
+
+        <h3>4. Sources</h3>
+        <ul>
+            <li><a href="https://onlinelibrary.wiley.com/doi/10.1111/all.12666">EAACI Position Paper — Food Allergy Cross-Reactions</a></li>
+            <li><a href="https://www.jiaci.org/issues/vol21issue3/1.pdf">Cross-reactivity Syndromes in Food Allergy (JIACI)</a></li>
+            <li><a href="https://acaai.org/allergies/allergic-conditions/food/pollen-food-allergy-syndrome/">ACAAI — Oral Allergy Syndrome</a></li>
+            <li><a href="https://latexallergyresources.org/latex-cross-reactive-foods-fact-sheet">Latex Cross-Reactive Foods</a></li>
+            <li><a href="https://www.cuh.nhs.uk/patient-information/lipid-transfer-protein-ltp-allergy-syndrome-patient-information-leaflet/">LTP Allergy — Cambridge University Hospitals</a></li>
+            <li><a href="https://www.thermofisher.com/allergy/us/en/living-with-allergies/food-allergies/10-new-and-surprising-facts-about-alpha-gal-syndrome.html">Alpha-Gal Syndrome Facts</a></li>
+            <li><a href="https://www.fda.gov/food/buy-store-serve-safe-food/dangers-raw-milk-unpasteurized-milk-can-pose-serious-health-risk">FDA — Dangers of Raw Milk</a></li>
+            <li><a href="https://www.cmaj.ca/content/185/4/309">Grapefruit-Medication Interactions (CMAJ)</a></li>
+            <li><a href="https://www.acog.org/womens-health/faqs/nutrition-during-pregnancy">ACOG — Nutrition During Pregnancy</a></li>
+            <li><a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart">USDA Safe Temperature Chart</a></li>
+        </ul>
+    </div>
+</body>
+</html>
