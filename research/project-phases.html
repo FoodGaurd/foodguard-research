@@ -533,6 +533,75 @@
                     <div><span class="deliverable">Deliverable: Any dish auto-decomposes to ingredients</span></div>
                 </div>
 
+                <div class="flow">
+                    <h5>Flow 1.3.5: Confidence Score Engine</h5>
+                    <ol class="steps">
+                        <li>Create <code>app/services/confidence_service.py</code></li>
+                        <li>Confidence score calculation (0-100 scale):
+                            <ol>
+                                <li><strong>Model Agreement (+30):</strong> Claude and Gemini return same severity → +30, differ by 1 level → +15, differ by 2+ → +0</li>
+                                <li><strong>Cache Verification (+20):</strong> Result found in verified cache → +20, unverified cache → +10, no cache → +0</li>
+                                <li><strong>Evidence Source (+25):</strong> Clinical/FDA source → +25, moderate evidence → +15, traditional only → +10, unproven → +5</li>
+                                <li><strong>Query Frequency (+15):</strong> Combo queried 100+ times with consistent result → +15, 10-99 → +10, &lt;10 → +5</li>
+                                <li><strong>Database Match (+10):</strong> Found in DDID/FDA drug interaction DB → +10</li>
+                            </ol>
+                        </li>
+                        <li>Map score to user-facing labels:
+                            <ol>
+                                <li>90-100 → HIGH CONFIDENCE (green ring)</li>
+                                <li>70-89 → MODERATE CONFIDENCE (yellow ring)</li>
+                                <li>50-69 → LOW CONFIDENCE (orange ring + "Limited data" note)</li>
+                                <li>&lt;50 → NEEDS REVIEW (red ring + "Consult professional" disclaimer)</li>
+                            </ol>
+                        </li>
+                        <li>Store confidence score with each AI response in <code>ai_cache</code> table</li>
+                        <li>API response includes: <code>overall_confidence</code> + per-alert <code>confidence</code></li>
+                        <li>Create <code>GET /api/v1/check/{id}/confidence-breakdown</code> — returns detailed scoring breakdown for tap-to-expand UI</li>
+                        <li>Write tests for all confidence calculation scenarios</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Every combo check returns confidence score with breakdown</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.3.6: Benchmarking & Performance Tracking</h5>
+                    <ol class="steps">
+                        <li>Create <code>app/services/benchmark_service.py</code> — tracks performance at every pipeline step</li>
+                        <li>Metrics tracked per request:
+                            <ol>
+                                <li><strong>Food identification latency:</strong> time from input → detected food list (ms)</li>
+                                <li><strong>Dish decomposition latency:</strong> time to break dish → ingredients (ms)</li>
+                                <li><strong>Cache lookup latency:</strong> Redis check + PostgreSQL check (ms)</li>
+                                <li><strong>AI analysis latency:</strong> Claude response time + Gemini response time (ms)</li>
+                                <li><strong>Confidence calculation latency:</strong> score computation time (ms)</li>
+                                <li><strong>Total end-to-end latency:</strong> input → final response (ms)</li>
+                                <li><strong>Cache hit rate:</strong> % of queries served from cache</li>
+                                <li><strong>Model agreement rate:</strong> % of queries where Claude + Gemini agree</li>
+                                <li><strong>Food recognition accuracy:</strong> % correct detections (photo/camera)</li>
+                                <li><strong>NER extraction accuracy:</strong> F1 score for food entity extraction</li>
+                            </ol>
+                        </li>
+                        <li>Store benchmarks in <code>request_benchmarks</code> table</li>
+                        <li>Performance targets:
+                            <table style="margin: 10px 0;">
+                                <tr><th>Metric</th><th>MVP Target</th><th>V2 Target</th><th>V3 Target</th></tr>
+                                <tr><td>End-to-end latency (p95)</td><td>&lt;3s</td><td>&lt;2s</td><td>&lt;1.5s</td></tr>
+                                <tr><td>Photo detection (on-device)</td><td>&lt;2s</td><td>&lt;1s</td><td>&lt;500ms</td></tr>
+                                <tr><td>Voice processing</td><td>&lt;3s</td><td>&lt;2s</td><td>&lt;1.5s</td></tr>
+                                <tr><td>Cache hit rate</td><td>&gt;50%</td><td>&gt;70%</td><td>&gt;85%</td></tr>
+                                <tr><td>Model agreement rate</td><td>&gt;80%</td><td>&gt;85%</td><td>&gt;90%</td></tr>
+                                <tr><td>Food recognition accuracy</td><td>&gt;75% mAP</td><td>&gt;82% mAP</td><td>&gt;88% mAP</td></tr>
+                                <tr><td>NER F1 score</td><td>&gt;90%</td><td>&gt;93%</td><td>&gt;95%</td></tr>
+                                <tr><td>App cold start</td><td>&lt;3s</td><td>&lt;2s</td><td>&lt;1.5s</td></tr>
+                                <tr><td>Camera FPS (live)</td><td>—</td><td>&gt;30fps</td><td>&gt;45fps</td></tr>
+                            </table>
+                        </li>
+                        <li>Admin dashboard widget: real-time benchmark charts</li>
+                        <li>Alert on degradation: if p95 latency &gt; target for 5min, page on-call</li>
+                        <li>Weekly benchmark report auto-generated</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Every request tracked, benchmarks visible in admin, alerts on degradation</span></div>
+                </div>
+
                 <div style="margin-top: 15px;">
                     <strong>Sprint 1.3 Git Tag:</strong> <span class="git-tag">v0.3.0-ai-engine</span>
                 </div>
@@ -611,6 +680,8 @@
                                 <li><code>suggestions[]</code> — alternatives for conflicting items</li>
                                 <li><code>positive_combos[]</code> — beneficial combinations found</li>
                                 <li><code>drug_interactions[]</code> — if applicable</li>
+                                <li><code>overall_confidence</code> — 0-100 score with label (HIGH/MODERATE/LOW)</li>
+                                <li>Each alert includes <code>confidence</code> score + <code>confidence_breakdown</code> (model_agreement, cache_verified, evidence_source, query_frequency)</li>
                             </ol>
                         </li>
                         <li>Store as meal in history</li>
@@ -702,7 +773,7 @@
                                 <li>Receive image (multipart/form-data, max 10MB)</li>
                                 <li>Resize/normalize for model input</li>
                                 <li>Run ViT classification (server-side)</li>
-                                <li>Return detected foods with confidence scores</li>
+                                <li>Return detected foods with recognition confidence % per item (e.g., "Dal Makhani 96%", "Mango Shake 72%")</li>
                                 <li>Store image in S3 (optional, with user consent)</li>
                             </ol>
                         </li>
@@ -733,8 +804,11 @@
                                 <li>Proceed to combo check</li>
                             </ol>
                         </li>
-                        <li>Build confirmation screen: detected items as editable chips</li>
-                        <li>Test with 100+ real meal photos, measure accuracy</li>
+                        <li>Build confirmation screen: detected items as editable chips with recognition % badge on each (e.g., "Biryani 94%")</li>
+                        <li>Items below 70% shown in yellow with "?" — user should verify</li>
+                        <li>Items below 50% shown in orange with "Unsure" — user must confirm or correct</li>
+                        <li>Track recognition benchmark: log each detection's confidence, measure overall mAP</li>
+                        <li>Test with 100+ real meal photos, measure accuracy, benchmark against targets</li>
                     </ol>
                     <div><span class="deliverable">Deliverable: Photo → on-device detection → confirm → check</span></div>
                 </div>

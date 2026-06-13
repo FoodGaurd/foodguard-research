@@ -182,6 +182,47 @@
         </div>
 
         <div class="feature-card">
+            <h4>Confidence Score (Transparency) <span class="badge mvp">MVP — Core Feature</span></h4>
+            <p>Every alert shows a confidence score so users know HOW sure the app is. Builds trust through transparency.</p>
+            <div class="how">
+                <h5>Confidence Levels:</h5>
+                <table>
+                    <tr>
+                        <td style="color: #6ee7b7; font-weight: bold;">90-100% HIGH</td>
+                        <td>Both AI models agree + verified in cache + clinical source cited. Shown as green badge with filled ring.</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #fbbf24; font-weight: bold;">70-89% MODERATE</td>
+                        <td>Single AI response or minor difference between models. Yellow badge with partially filled ring.</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #fb923c; font-weight: bold;">50-69% LOW</td>
+                        <td>Models disagree or novel/rare combo with limited data. Orange badge + "Limited data available" note.</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #f87171; font-weight: bold;">&lt;50% NEEDS REVIEW</td>
+                        <td>Major disagreement or no prior data. Red badge + "Consult a healthcare professional" disclaimer.</td>
+                    </tr>
+                </table>
+                <h5>What Feeds Confidence Score:</h5>
+                <ul style="color: #cbd5e1; margin-left: 15px; line-height: 1.8;">
+                    <li><strong>Model Agreement (+30):</strong> Claude and Gemini return same severity level</li>
+                    <li><strong>Cache Verification (+20):</strong> Result previously verified and stored in knowledge cache</li>
+                    <li><strong>Evidence Source (+25):</strong> Clinical study or FDA/WHO source cited (vs +10 for traditional only)</li>
+                    <li><strong>Query Frequency (+15):</strong> Combo asked 100+ times before with consistent results</li>
+                    <li><strong>Database Match (+30):</strong> Drug-food interaction found in DDID/FDA database (vs AI-only)</li>
+                </ul>
+                <h5>How It Displays:</h5>
+                <ul style="color: #cbd5e1; margin-left: 15px; line-height: 1.8;">
+                    <li><strong>Overall meal confidence:</strong> Circular progress ring on results screen header (e.g., "87% confident")</li>
+                    <li><strong>Per-alert confidence:</strong> Small badge next to each alert card showing individual confidence</li>
+                    <li><strong>Tap for breakdown:</strong> User taps confidence badge to see WHY — shows model agreement, source type, verification count</li>
+                    <li><strong>Low confidence disclaimer:</strong> Below 50% shows "This is a novel combination. Our AI has limited data. Please consult a healthcare professional."</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="feature-card">
             <h4>Drug-Food Interaction Checker <span class="badge mvp">MVP</span></h4>
             <p>Checks user's medications against current meal</p>
             <div class="how">

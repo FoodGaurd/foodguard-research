@@ -208,34 +208,55 @@
                     <div class="screen">
                         <div class="screen-title">Meal Analysis</div>
 
+                        <!-- OVERALL CONFIDENCE SCORE -->
+                        <div style="text-align: center; margin: 8px 0;">
+                            <div style="display: inline-block; width: 56px; height: 56px; border-radius: 50%; border: 3px solid #fbbf24; position: relative; line-height: 50px;">
+                                <span style="font-size: 15px; font-weight: 800; color: #fbbf24;">78%</span>
+                            </div>
+                            <div style="font-size: 9px; color: #fbbf24; margin-top: 3px; font-weight: 600;">MODERATE CONFIDENCE</div>
+                            <div style="font-size: 7px; color: #64748b;">2 AI models &bull; 1 cached &bull; Tap for details</div>
+                        </div>
+
+                        <!-- DETECTED ITEMS WITH RECOGNITION % -->
                         <div style="margin: 8px 0;">
-                            <div style="font-size: 10px; color: #64748b; margin-bottom: 5px;">YOUR ITEMS:</div>
-                            <span class="food-chip">Dal Makhani &#10003;</span>
-                            <span class="food-chip">Steamed Rice &#10003;</span>
-                            <span class="food-chip warning">Raita (Curd) &#9888;</span>
-                            <span class="food-chip warning">Mango Shake &#9888;</span>
+                            <div style="font-size: 10px; color: #64748b; margin-bottom: 5px;">DETECTED ITEMS:</div>
+                            <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+                                <span class="food-chip" style="font-size: 9px;">Dal Makhani <span style="opacity: 0.7; font-size: 8px;">96%</span> &#10003;</span>
+                                <span class="food-chip" style="font-size: 9px;">Steamed Rice <span style="opacity: 0.7; font-size: 8px;">94%</span> &#10003;</span>
+                                <span class="food-chip warning" style="font-size: 9px;">Raita <span style="opacity: 0.7; font-size: 8px;">89%</span> &#9888;</span>
+                                <span class="food-chip warning" style="font-size: 9px;">Mango Shake <span style="opacity: 0.7; font-size: 8px;">72%</span> &#9888;</span>
+                            </div>
                         </div>
 
                         <div class="alert-card danger">
-                            <div class="title danger">&#128308; Curd + Mango</div>
-                            <div class="desc">Ayurvedic texts warn against combining curd with mango — may cause skin issues and heat imbalance. <strong>Evidence: Traditional</strong></div>
-                            <div style="font-size: 8px; color: #22d3ee; margin-top: 4px;">Source: Charaka Samhita &bull; Evidence: Partial</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div class="title danger">&#128308; Curd + Mango</div>
+                                <span style="font-size: 7px; background: #713f12; color: #fbbf24; padding: 2px 6px; border-radius: 4px; font-weight: 600;">65%</span>
+                            </div>
+                            <div class="desc">Ayurvedic texts warn against combining curd with mango — may cause skin issues. <strong>Evidence: Traditional</strong></div>
+                            <div style="font-size: 8px; color: #22d3ee; margin-top: 4px;">Source: Charaka Samhita &bull; AI: Partial agreement</div>
                         </div>
 
                         <div class="alert-card warning">
-                            <div class="title warning">&#128992; Curd at Dinner Time</div>
-                            <div class="desc">Ayurveda suggests avoiding curd at night. May increase mucus in sensitive individuals.</div>
-                            <div style="font-size: 8px; color: #22d3ee; margin-top: 4px;">Evidence: Traditional (Unproven)</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div class="title warning">&#128992; Curd at Night</div>
+                                <span style="font-size: 7px; background: #713f12; color: #fbbf24; padding: 2px 6px; border-radius: 4px; font-weight: 600;">58%</span>
+                            </div>
+                            <div class="desc">May increase mucus in sensitive individuals.</div>
+                            <div style="font-size: 8px; color: #64748b; margin-top: 4px;">Evidence: Traditional (Unproven)</div>
                         </div>
 
                         <div class="alert-card safe">
-                            <div class="title safe">&#9989; Dal + Rice</div>
-                            <div class="desc">Excellent combination! Complete protein (all amino acids). No safety concerns.</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div class="title safe">&#9989; Dal + Rice</div>
+                                <span style="font-size: 7px; background: #065f46; color: #6ee7b7; padding: 2px 6px; border-radius: 4px; font-weight: 600;">97%</span>
+                            </div>
+                            <div class="desc">Complete protein. No safety concerns.</div>
                         </div>
 
                         <div class="alert-card info">
                             <div class="title info">&#128161; Tip: Add Lemon</div>
-                            <div class="desc">Squeeze lemon on dal — Vitamin C boosts iron absorption from lentils by 6x.</div>
+                            <div class="desc">Vitamin C boosts iron absorption from dal by 6x.</div>
                         </div>
 
                         <div class="btn">&#128260; See Alternatives</div>
