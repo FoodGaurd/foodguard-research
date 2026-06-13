@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodGuard — Mobile App Wireframe</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f1f5f9; display: flex; min-height: 100vh; }
+
+        /* Page sidebar */
+        .page-nav {
+            width: 220px; background: #1e293b; padding: 20px; position: fixed; left: 0; top: 0; height: 100vh;
+            overflow-y: auto; flex-shrink: 0;
+        }
+        .page-nav h2 { color: #22d3ee; font-size: 1.1rem; margin-bottom: 4px; }
+        .page-nav .sub { color: #64748b; font-size: 0.75rem; margin-bottom: 20px; }
+        .page-nav .label { color: #475569; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; margin: 15px 0 5px 8px; }
+        .page-nav a {
+            display: block; padding: 8px 12px; margin: 2px 0; border-radius: 6px;
+            color: #94a3b8; text-decoration: none; font-size: 0.82rem; cursor: pointer;
+            transition: all 0.15s;
+        }
+        .page-nav a:hover { background: #334155; color: #e2e8f0; }
+        .page-nav a.active { background: #22C55E; color: #fff; }
+        .page-nav .back { margin-top: 20px; color: #475569; font-size: 0.75rem; }
+        .page-nav .back:hover { color: #22d3ee; }
+
+        /* Main area */
+        .main-area { margin-left: 220px; flex: 1; display: flex; align-items: center; justify-content: center; padding: 30px; }
+
+        /* Phone frame */
+        .phone {
+            width: 375px; height: 812px; background: #fff; border-radius: 44px;
+            border: 8px solid #1e293b; position: relative; overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        .phone .notch {
+            width: 150px; height: 28px; background: #1e293b; border-radius: 0 0 18px 18px;
+            margin: 0 auto; position: relative; z-index: 10;
+        }
+        .phone .status-bar {
+            display: flex; justify-content: space-between; padding: 4px 24px 0;
+            font-size: 11px; color: #111827; font-weight: 600; margin-top: -22px; position: relative; z-index: 5;
+        }
+        .phone .screen { padding: 8px 20px 0; height: calc(100% - 36px); overflow-y: auto; }
+        .phone .screen::-webkit-scrollbar { width: 0; }
+
+        /* Bottom nav */
+        .bottom-nav {
+            position: absolute; bottom: 0; left: 0; right: 0; background: #fff;
+            border-top: 1px solid #e5e7eb; display: flex; padding: 8px 0 24px; z-index: 20;
+        }
+        .bottom-nav a {
+            flex: 1; text-align: center; text-decoration: none; color: #9ca3af; font-size: 9px; cursor: pointer;
+        }
+        .bottom-nav a .icon { font-size: 20px; display: block; margin-bottom: 2px; }
+        .bottom-nav a.active { color: #22C55E; }
+
+        /* App screen - hidden by default */
+        .app-screen { display: none; padding-bottom: 80px; }
+        .app-screen.active { display: block; }
+
+        /* ---- LIGHT THEME APP COMPONENTS ---- */
+        .screen-title { font-size: 22px; font-weight: 800; color: #111827; text-align: center; margin: 8px 0 16px; }
+        .screen-subtitle { font-size: 14px; color: #4b5563; text-align: center; margin-bottom: 16px; }
+
+        .search-bar {
+            display: flex; align-items: center; background: #f3f4f6; border: 1px solid #e5e7eb;
+            border-radius: 12px; padding: 12px 14px; gap: 10px; margin-bottom: 12px;
+        }
+        .search-bar input {
+            flex: 1; border: none; background: transparent; font-size: 15px; color: #111827; outline: none;
+        }
+        .search-bar input::placeholder { color: #9ca3af; }
+        .search-bar .mic { width: 32px; height: 32px; background: #22C55E; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #fff; cursor: pointer; }
+
+        .input-modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+        .input-mode {
+            background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 8px;
+            text-align: center; cursor: pointer; transition: all 0.15s;
+        }
+        .input-mode:hover { border-color: #22C55E; background: #f0fdfa; }
+        .input-mode .icon { font-size: 28px; }
+        .input-mode .label { font-size: 11px; color: #4b5563; margin-top: 4px; }
+
+        .section-label { font-size: 12px; color: #4b5563; text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 8px; font-weight: 600; }
+
+        .meal-card {
+            background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px;
+            margin-bottom: 8px; cursor: pointer; transition: all 0.15s;
+        }
+        .meal-card:hover { border-color: #22C55E; }
+        .meal-card .title { font-size: 15px; color: #111827; font-weight: 600; }
+        .meal-card .items { font-size: 13px; color: #4b5563; margin-top: 2px; }
+        .meal-card .status { font-size: 13px; margin-top: 4px; font-weight: 600; }
+        .meal-card .status.safe { color: #059669; }
+        .meal-card .status.warning { color: #d97706; }
+        .meal-card .status.danger { color: #dc2626; }
+
+        .chip {
+            display: inline-block; padding: 5px 14px; border-radius: 20px; font-size: 12px;
+            font-weight: 600; margin: 2px;
+        }
+        .chip.safe { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
+        .chip.warning { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
+        .chip.danger { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; }
+
+        .alert-card {
+            background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 10px;
+            border-left: 4px solid; border-top: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb;
+        }
+        .alert-card.danger { border-left-color: #dc2626; }
+        .alert-card.warning { border-left-color: #d97706; }
+        .alert-card.safe { border-left-color: #059669; }
+        .alert-card.info { border-left-color: #2563eb; }
+        .alert-card .alert-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+        .alert-card .alert-title.danger { color: #dc2626; }
+        .alert-card .alert-title.warning { color: #d97706; }
+        .alert-card .alert-title.safe { color: #059669; }
+        .alert-card .alert-title.info { color: #2563eb; }
+        .alert-card .alert-desc { font-size: 13px; color: #4b5563; line-height: 1.5; }
+        .alert-card .alert-source { font-size: 11px; color: #22C55E; margin-top: 4px; }
+
+        .btn {
+            display: block; width: 100%; padding: 12px; border: none; border-radius: 10px;
+            font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; margin: 6px 0;
+        }
+        .btn.primary { background: #22C55E; color: #fff; }
+        .btn.secondary { background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb; }
+        .btn.danger { background: #dc2626; color: #fff; }
+
+        .profile-avatar {
+            width: 64px; height: 64px; background: #e0f2fe; border-radius: 50%; margin: 0 auto 8px;
+            display: flex; align-items: center; justify-content: center; font-size: 28px;
+        }
+        .profile-name { text-align: center; font-size: 17px; font-weight: 600; color: #111827; }
+
+        .field-group {
+            background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px;
+            margin-bottom: 10px;
+        }
+        .field-group .field-label { font-size: 12px; color: #4b5563; margin-bottom: 6px; font-weight: 600; }
+        .field-group .field-value { font-size: 14px; color: #111827; }
+
+        .toggle-row {
+            display: flex; justify-content: space-between; align-items: center; padding: 14px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .toggle-row .toggle-label { font-size: 14px; color: #111827; }
+        .toggle-row .toggle-sub { font-size: 11px; color: #6b7280; }
+        .toggle-switch {
+            width: 44px; height: 24px; background: #d1d5db; border-radius: 12px; position: relative; cursor: pointer;
+        }
+        .toggle-switch.on { background: #22C55E; }
+        .toggle-switch .dot {
+            width: 20px; height: 20px; background: #fff; border-radius: 50%;
+            position: absolute; top: 2px; left: 2px; transition: left 0.15s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        }
+        .toggle-switch.on .dot { left: 22px; }
+
+        /* Camera view */
+        .camera-preview {
+            background: #111827; border-radius: 16px; height: 240px; position: relative;
+            margin-bottom: 12px; overflow: hidden;
+        }
+        .camera-preview .detect-box {
+            position: absolute; border: 2px solid; border-radius: 8px; padding: 2px 8px;
+            font-size: 11px; font-weight: 700;
+        }
+        .camera-preview .detect-box.safe { border-color: #059669; color: #059669; background: rgba(5,150,105,0.15); }
+        .camera-preview .detect-box.danger { border-color: #dc2626; color: #dc2626; background: rgba(220,38,38,0.15); }
+        .camera-warning {
+            background: #fef2f2; border: 1px solid #fca5a5; border-radius: 10px; padding: 10px 14px; margin-bottom: 10px;
+        }
+        .camera-warning .cw-title { font-size: 14px; color: #dc2626; font-weight: 700; }
+        .camera-warning .cw-desc { font-size: 12px; color: #4b5563; }
+
+        /* History chart placeholder */
+        .chart-placeholder {
+            background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px;
+            height: 140px; display: flex; align-items: center; justify-content: center;
+            color: #9ca3af; font-size: 12px; margin-bottom: 12px;
+        }
+
+        /* Settings items */
+        .settings-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+            margin-bottom: 6px; cursor: pointer;
+        }
+        .settings-item:hover { border-color: #22C55E; }
+        .settings-item .si-left .si-title { font-size: 14px; color: #111827; }
+        .settings-item .si-left .si-desc { font-size: 11px; color: #6b7280; }
+        .settings-item .si-right { color: #9ca3af; font-size: 16px; }
+
+        /* Onboarding */
+        .onboard-feature {
+            display: flex; align-items: center; gap: 12px; margin: 14px 0;
+        }
+        .onboard-feature .of-icon {
+            width: 40px; height: 40px; border-radius: 10px; display: flex;
+            align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+        }
+        .onboard-feature .of-title { font-size: 15px; color: #111827; font-weight: 600; }
+        .onboard-feature .of-desc { font-size: 12px; color: #4b5563; }
+
+        /* Drug alert special */
+        .drug-alert-banner {
+            background: #fef2f2; border: 2px solid #dc2626; border-radius: 16px;
+            padding: 20px; text-align: center; margin-bottom: 12px;
+        }
+        .drug-alert-banner .dab-icon { font-size: 36px; }
+        .drug-alert-banner .dab-title { font-size: 18px; color: #dc2626; font-weight: 800; margin: 6px 0; }
+        .drug-alert-banner .dab-sub { font-size: 14px; color: #4b5563; }
+    </style>
+</head>
+<body>
+    <!-- Page navigation (research context) -->
+    <div class="page-nav">
+        <h2>FoodGuard</h2>
+        <div class="sub">Mobile App Wireframe</div>
+
+        <div class="label">Screens</div>
+        <a class="active" onclick="showScreen('home')">&#127968; Home</a>
+        <a onclick="showScreen('scan')">&#128247; Scan / Camera</a>
+        <a onclick="showScreen('results')">&#128202; Meal Results</a>
+        <a onclick="showScreen('insights')">&#128200; Nutrition Insights</a>
+        <a onclick="showScreen('suggestions')">&#128161; AI Suggestions</a>
+        <a onclick="showScreen('report')">&#128203; Health Report</a>
+        <a onclick="showScreen('history')">&#128197; History</a>
+        <a onclick="showScreen('profile')">&#128100; Profile</a>
+        <a onclick="showScreen('settings')">&#9881; Settings</a>
+        <a onclick="showScreen('drug-alert')">&#9888; Drug Alert</a>
+        <a onclick="showScreen('onboarding')">&#127858; Onboarding</a>
+
+        <div class="label">Navigate to</div>
+        <a href="web.html">&#128187; Web App Wireframe</a>
+        <a href="index.html" class="back">&larr; Wireframe Home</a>
+        <a href="../index.html" class="back">&larr; Research Portal</a>
+    </div>
+
+    <!-- Phone frame -->
+    <div class="main-area">
+        <div class="phone">
+            <div class="notch"></div>
+            <div class="status-bar"><span>9:41</span><span>&#128267; 100%</span></div>
+            <div class="screen">
+
+                <!-- ============ HOME ============ -->
+                <div class="app-screen active" id="screen-home">
+                    <div class="screen-title">FoodGuard</div>
+                    <div class="screen-subtitle">What are you eating?</div>
+
+                    <div class="search-bar">
+                        <input type="text" placeholder="Type food items...">
+                        <div class="mic" onclick="showScreen('scan')">&#127908;</div>
+                    </div>
+
+                    <div class="input-modes">
+                        <div class="input-mode" onclick="showScreen('scan')">
+                            <div class="icon">&#128247;</div>
+                            <div class="label">Photo</div>
+                        </div>
+                        <div class="input-mode" onclick="showScreen('scan')">
+                            <div class="icon">&#128249;</div>
+                            <div class="label">Camera</div>
+                        </div>
+                        <div class="input-mode">
+                            <div class="icon">&#127908;</div>
+                            <div class="label">Voice</div>
+                        </div>
+                        <div class="input-mode">
+                            <div class="icon">&#128271;</div>
+                            <div class="label">Barcode</div>
+                        </div>
+                    </div>
+
+                    <div class="section-label">Recent Meals</div>
+
+                    <div class="meal-card" onclick="showScreen('results')">
+                        <div class="title">Lunch &mdash; 1:30 PM</div>
+                        <div class="items">Dal Makhani, Rice, Raita, Mango Shake</div>
+                        <div class="status warning">&#9888; 1 warning found</div>
+                    </div>
+
+                    <div class="meal-card">
+                        <div class="title">Breakfast &mdash; 8:00 AM</div>
+                        <div class="items">Oats, Banana, Green Tea</div>
+                        <div class="status safe">&#10003; All combinations safe</div>
+                    </div>
+
+                    <div class="meal-card" onclick="showScreen('drug-alert')">
+                        <div class="title">Yesterday Dinner &mdash; 8:30 PM</div>
+                        <div class="items">Grilled Fish, Salad, Grapefruit Juice</div>
+                        <div class="status danger">&#9888; 1 drug interaction</div>
+                    </div>
+
+                    <div class="section-label">Quick Tips</div>
+                    <div class="alert-card info">
+                        <div class="alert-title info">&#128161; Did you know?</div>
+                        <div class="alert-desc">Lemon squeezed on spinach boosts iron absorption by 6x. Try it next time!</div>
+                    </div>
+                </div>
+
+                <!-- ============ SCAN ============ -->
+                <div class="app-screen" id="screen-scan">
+                    <div class="screen-title">Scan Food</div>
+
+                    <div class="camera-preview">
+                        <div class="detect-box safe" style="top: 30px; left: 20px; width: 100px; height: 70px;">Rice &#10003;</div>
+                        <div class="detect-box safe" style="top: 30px; right: 20px; width: 110px; height: 70px;">Fish Curry &#10003;</div>
+                        <div class="detect-box danger" style="bottom: 40px; left: 30px; width: 90px; height: 65px;">Curd &#9888;</div>
+                        <div class="detect-box danger" style="bottom: 40px; right: 25px; width: 95px; height: 65px;">Mango &#9888;</div>
+                    </div>
+
+                    <div class="camera-warning">
+                        <div class="cw-title">&#9888; 1 Conflict Detected</div>
+                        <div class="cw-desc">Curd + Mango: May cause discomfort. Tap for details.</div>
+                    </div>
+
+                    <div style="font-size: 11px; color: #6b7280; text-align: center; margin-bottom: 10px;">4 items detected &bull; Analyzing in real-time</div>
+
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn primary" style="flex:1" onclick="showScreen('results')">&#128247; Analyze</button>
+                        <button class="btn secondary" style="flex:1" onclick="showScreen('home')">Cancel</button>
+                    </div>
+
+                    <div class="section-label" style="margin-top: 20px;">Or choose input method</div>
+                    <div class="input-modes">
+                        <div class="input-mode"><div class="icon">&#128247;</div><div class="label">Gallery</div></div>
+                        <div class="input-mode"><div class="icon">&#127908;</div><div class="label">Voice</div></div>
+                        <div class="input-mode"><div class="icon">&#9000;</div><div class="label">Type</div></div>
+                        <div class="input-mode"><div class="icon">&#128271;</div><div class="label">Barcode</div></div>
+                    </div>
+                </div>
+
+                <!-- ============ RESULTS ============ -->
+                <div class="app-screen" id="screen-results">
+                    <div class="screen-title">Meal Analysis</div>
+
+                    <div style="margin-bottom: 12px;">
+                        <div style="font-size: 11px; color: #6b7280; margin-bottom: 6px;">YOUR ITEMS:</div>
+                        <span class="chip safe">Dal Makhani &#10003;</span>
+                        <span class="chip safe">Steamed Rice &#10003;</span>
+                        <span class="chip warning">Raita (Curd) &#9888;</span>
+                        <span class="chip warning">Mango Shake &#9888;</span>
+                    </div>
+
+                    <div class="alert-card danger">
+                        <div class="alert-title danger">&#128308; Curd + Mango</div>
+                        <div class="alert-desc">Ayurvedic texts warn this combination may cause skin issues and digestive heat imbalance in sensitive individuals.</div>
+                        <div class="alert-source">Source: Charaka Samhita &bull; Evidence: Traditional (Partial)</div>
+                    </div>
+
+                    <div class="alert-card warning">
+                        <div class="alert-title warning">&#128992; Curd at Dinner</div>
+                        <div class="alert-desc">Ayurveda suggests avoiding curd at night. May increase mucus production in some people.</div>
+                        <div class="alert-source">Evidence: Traditional (Unproven)</div>
+                    </div>
+
+                    <div class="alert-card safe">
+                        <div class="alert-title safe">&#9989; Dal + Rice</div>
+                        <div class="alert-desc">Excellent combination! Complete amino acid profile. Highly recommended.</div>
+                    </div>
+
+                    <div class="alert-card info">
+                        <div class="alert-title info">&#128161; Tip: Add Lemon</div>
+                        <div class="alert-desc">Squeeze lemon on your dal &mdash; Vitamin C boosts iron absorption from lentils by 6x.</div>
+                    </div>
+
+                    <button class="btn primary">&#128260; See Alternatives</button>
+                    <button class="btn secondary" onclick="showScreen('history')">&#128190; Save to History</button>
+                </div>
+
+                <!-- ============ HISTORY ============ -->
+                <div class="app-screen" id="screen-history">
+                    <div class="screen-title">Meal History</div>
+
+                    <div class="section-label">This Week</div>
+                    <div class="chart-placeholder">&#128200; Weekly safety chart (7 days)</div>
+
+                    <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+                        <div style="flex:1; background: #ecfdf5; border-radius: 10px; padding: 12px; text-align: center;">
+                            <div style="font-size: 20px; color: #059669; font-weight: 700;">12</div>
+                            <div style="font-size: 9px; color: #059669;">Safe Meals</div>
+                        </div>
+                        <div style="flex:1; background: #fffbeb; border-radius: 10px; padding: 12px; text-align: center;">
+                            <div style="font-size: 20px; color: #d97706; font-weight: 700;">3</div>
+                            <div style="font-size: 9px; color: #d97706;">Warnings</div>
+                        </div>
+                        <div style="flex:1; background: #fef2f2; border-radius: 10px; padding: 12px; text-align: center;">
+                            <div style="font-size: 20px; color: #dc2626; font-weight: 700;">1</div>
+                            <div style="font-size: 9px; color: #dc2626;">Danger</div>
+                        </div>
+                    </div>
+
+                    <div class="section-label">Today</div>
+                    <div class="meal-card" onclick="showScreen('results')">
+                        <div class="title">Lunch &mdash; 1:30 PM</div>
+                        <div class="items">Dal, Rice, Raita, Mango</div>
+                        <div class="status warning">&#9888; 1 warning</div>
+                    </div>
+                    <div class="meal-card">
+                        <div class="title">Breakfast &mdash; 8:00 AM</div>
+                        <div class="items">Oats, Banana, Green Tea</div>
+                        <div class="status safe">&#10003; All safe</div>
+                    </div>
+
+                    <div class="section-label">Yesterday</div>
+                    <div class="meal-card" onclick="showScreen('drug-alert')">
+                        <div class="title">Dinner &mdash; 8:30 PM</div>
+                        <div class="items">Fish, Salad, Grapefruit Juice</div>
+                        <div class="status danger">&#9888; Drug interaction!</div>
+                    </div>
+                    <div class="meal-card">
+                        <div class="title">Lunch &mdash; 1:00 PM</div>
+                        <div class="items">Chicken Biryani, Raita</div>
+                        <div class="status safe">&#10003; All safe</div>
+                    </div>
+                </div>
+
+                <!-- ============ PROFILE ============ -->
+                <div class="app-screen" id="screen-profile">
+                    <div class="screen-title">Health Profile</div>
+
+                    <div class="profile-avatar">&#128100;</div>
+                    <div class="profile-name">Sourabh Sen</div>
+                    <div style="text-align: center; font-size: 11px; color: #6b7280; margin-bottom: 16px;">sourabh@email.com</div>
+
+                    <div class="section-label">Allergies</div>
+                    <div class="field-group">
+                        <span class="chip danger">Peanuts</span>
+                        <span class="chip danger">Shellfish</span>
+                        <span style="color: #22C55E; font-size: 11px; cursor: pointer; margin-left: 4px;">+ Add</span>
+                    </div>
+
+                    <div class="section-label">Medications</div>
+                    <div class="field-group">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                            <span style="font-size: 12px; color: #111827;">Atorvastatin 20mg</span>
+                            <span style="font-size: 10px; color: #d97706;">3 food conflicts</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="font-size: 12px; color: #111827;">Metformin 500mg</span>
+                            <span style="font-size: 10px; color: #d97706;">1 food conflict</span>
+                        </div>
+                        <div style="color: #22C55E; font-size: 11px; margin-top: 8px; cursor: pointer;">+ Add Medication</div>
+                    </div>
+
+                    <div class="section-label">Health Conditions</div>
+                    <div class="field-group">
+                        <span class="chip" style="background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc;">Type 2 Diabetes</span>
+                        <span style="color: #22C55E; font-size: 11px; cursor: pointer; margin-left: 4px;">+ Add</span>
+                    </div>
+
+                    <div class="section-label">Diet Preference</div>
+                    <div class="field-group">
+                        <div class="field-value">Non-Vegetarian</div>
+                    </div>
+
+                    <div class="section-label">Evidence Mode</div>
+                    <div class="field-group" style="display: flex; gap: 6px;">
+                        <div style="flex:1; background: #22C55E; color: #fff; text-align: center; padding: 8px; border-radius: 8px; font-size: 11px; font-weight: 600;">Science + Traditional</div>
+                        <div style="flex:1; background: #f3f4f6; text-align: center; padding: 8px; border-radius: 8px; font-size: 11px; color: #6b7280;">Science Only</div>
+                    </div>
+                </div>
+
+                <!-- ============ SETTINGS ============ -->
+                <div class="app-screen" id="screen-settings">
+                    <div class="screen-title">Settings</div>
+
+                    <div class="section-label">Account</div>
+                    <div class="settings-item" onclick="showScreen('profile')">
+                        <div class="si-left">
+                            <div class="si-title">Health Profile</div>
+                            <div class="si-desc">Allergies, medications, conditions</div>
+                        </div>
+                        <div class="si-right">&rsaquo;</div>
+                    </div>
+                    <div class="settings-item">
+                        <div class="si-left">
+                            <div class="si-title">Subscription</div>
+                            <div class="si-desc">Free plan &mdash; Upgrade to Premium</div>
+                        </div>
+                        <div class="si-right">&rsaquo;</div>
+                    </div>
+
+                    <div class="section-label">Preferences</div>
+                    <div class="toggle-row">
+                        <div>
+                            <div class="toggle-label">Offline Mode</div>
+                            <div class="toggle-sub">Download rules for offline use</div>
+                        </div>
+                        <div class="toggle-switch on"><div class="dot"></div></div>
+                    </div>
+                    <div class="toggle-row">
+                        <div>
+                            <div class="toggle-label">Ayurvedic Warnings</div>
+                            <div class="toggle-sub">Show traditional medicine alerts</div>
+                        </div>
+                        <div class="toggle-switch on"><div class="dot"></div></div>
+                    </div>
+                    <div class="toggle-row">
+                        <div>
+                            <div class="toggle-label">Drug Interaction Alerts</div>
+                            <div class="toggle-sub">Check meals against medications</div>
+                        </div>
+                        <div class="toggle-switch on"><div class="dot"></div></div>
+                    </div>
+                    <div class="toggle-row">
+                        <div>
+                            <div class="toggle-label">Push Notifications</div>
+                            <div class="toggle-sub">Meal reminders, recall alerts</div>
+                        </div>
+                        <div class="toggle-switch"><div class="dot"></div></div>
+                    </div>
+
+                    <div class="section-label">Data & Privacy</div>
+                    <div class="settings-item">
+                        <div class="si-left">
+                            <div class="si-title">Export My Data</div>
+                            <div class="si-desc">Download all meal history</div>
+                        </div>
+                        <div class="si-right">&rsaquo;</div>
+                    </div>
+                    <div class="settings-item">
+                        <div class="si-left">
+                            <div class="si-title">Delete Account</div>
+                            <div class="si-desc" style="color: #dc2626;">Permanently remove all data</div>
+                        </div>
+                        <div class="si-right">&rsaquo;</div>
+                    </div>
+
+                    <div class="section-label">About</div>
+                    <div class="settings-item">
+                        <div class="si-left"><div class="si-title">App Version</div></div>
+                        <div class="si-right" style="font-size: 12px;">1.0.0</div>
+                    </div>
+                    <div style="text-align: center; margin: 16px 0; padding: 10px; background: #f9fafb; border-radius: 8px;">
+                        <div style="font-size: 9px; color: #9ca3af; line-height: 1.5;">FoodGuard provides food safety information for educational purposes only. Not a substitute for medical advice.</div>
+                    </div>
+                </div>
+
+                <!-- ============ DRUG ALERT ============ -->
+                <div class="app-screen" id="screen-drug-alert">
+                    <div style="text-align: center; font-size: 13px; color: #dc2626; font-weight: 700; margin: 8px 0 12px;">&#9888; Drug Interaction Alert</div>
+
+                    <div class="drug-alert-banner">
+                        <div class="dab-icon">&#9888;&#65039;</div>
+                        <div class="dab-title">CRITICAL WARNING</div>
+                        <div class="dab-sub">Grapefruit + Atorvastatin</div>
+                    </div>
+
+                    <div class="alert-card danger">
+                        <div class="alert-title danger">What Happens:</div>
+                        <div class="alert-desc">Grapefruit blocks CYP3A4 enzyme in your liver. Atorvastatin concentration can increase 2-15x. Risk of severe muscle damage (rhabdomyolysis) and liver damage.</div>
+                    </div>
+
+                    <div class="alert-card info">
+                        <div class="alert-title info">What To Do:</div>
+                        <div class="alert-desc">
+                            &#10006; Remove grapefruit from your meal<br>
+                            &#10003; Safe alternatives: Orange, Apple, Watermelon<br>
+                            &#10003; Consult your doctor if already consumed
+                        </div>
+                    </div>
+
+                    <div class="field-group" style="background: #f9fafb;">
+                        <div style="font-size: 10px; color: #9ca3af;">SOURCE</div>
+                        <div style="font-size: 12px; color: #22C55E;">FDA Drug Label &mdash; Atorvastatin</div>
+                        <div style="font-size: 10px; color: #059669; margin-top: 2px;">Evidence Level: STRONG (Clinical)</div>
+                    </div>
+
+                    <button class="btn danger">Remove Grapefruit</button>
+                    <button class="btn secondary" onclick="showScreen('profile')">View All Drug Conflicts</button>
+
+                    <div style="text-align: center; margin: 10px 0; padding: 8px; background: #f9fafb; border-radius: 8px;">
+                        <div style="font-size: 9px; color: #9ca3af;">This is not medical advice. Consult your doctor.</div>
+                    </div>
+                </div>
+
+                <!-- ============ ONBOARDING ============ -->
+                <div class="app-screen" id="screen-onboarding">
+                    <div style="text-align: center; padding-top: 20px;">
+                        <div style="font-size: 56px; margin-bottom: 8px;">&#127858;</div>
+                        <div style="font-size: 24px; color: #22C55E; font-weight: 800;">FoodGuard</div>
+                        <div style="font-size: 13px; color: #6b7280; margin-bottom: 24px;">Know what's safe to eat together.</div>
+                    </div>
+
+                    <div class="onboard-feature">
+                        <div class="of-icon" style="background: #ecfdf5; color: #059669;">&#128247;</div>
+                        <div>
+                            <div class="of-title">Snap your meal</div>
+                            <div class="of-desc">Photo, camera, text, or voice input</div>
+                        </div>
+                    </div>
+                    <div class="onboard-feature">
+                        <div class="of-icon" style="background: #e0f2fe; color: #22C55E;">&#128300;</div>
+                        <div>
+                            <div class="of-title">Instant AI analysis</div>
+                            <div class="of-desc">Checks all food combinations in seconds</div>
+                        </div>
+                    </div>
+                    <div class="onboard-feature">
+                        <div class="of-icon" style="background: #fef2f2; color: #dc2626;">&#9888;</div>
+                        <div>
+                            <div class="of-title">Safety alerts</div>
+                            <div class="of-desc">Warnings with scientific evidence sources</div>
+                        </div>
+                    </div>
+                    <div class="onboard-feature">
+                        <div class="of-icon" style="background: #fffbeb; color: #d97706;">&#128138;</div>
+                        <div>
+                            <div class="of-title">Drug interactions</div>
+                            <div class="of-desc">Checks food vs your medications</div>
+                        </div>
+                    </div>
+                    <div class="onboard-feature">
+                        <div class="of-icon" style="background: #f0fdf4; color: #059669;">&#128161;</div>
+                        <div>
+                            <div class="of-title">Smart suggestions</div>
+                            <div class="of-desc">Safe alternatives and nutrition tips</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <button class="btn primary" onclick="showScreen('home')">Get Started</button>
+                        <div style="text-align: center; font-size: 11px; color: #6b7280; margin-top: 8px;">
+                            Already have an account? <span style="color: #22C55E; cursor: pointer;" onclick="showScreen('home')">Sign in</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============ INSIGHTS ============ -->
+                <div class="app-screen" id="screen-insights">
+                    <div class="screen-title">Nutrition Insights</div>
+
+                    <!-- Daily Score -->
+                    <div style="text-align: center; margin-bottom: 16px;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; border: 6px solid #22C55E; margin: 0 auto; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                            <div style="font-size: 28px; font-weight: 800; color: #22C55E;">78</div>
+                            <div style="font-size: 9px; color: #6b7280;">/ 100</div>
+                        </div>
+                        <div style="font-size: 15px; font-weight: 700; color: #111827; margin-top: 8px;">Today's Health Score</div>
+                        <div style="font-size: 12px; color: #4b5563;">Good! 12% better than yesterday</div>
+                    </div>
+
+                    <!-- Macros -->
+                    <div class="section-label">Today's Macros</div>
+                    <div class="field-group" style="padding: 16px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <div style="text-align: center; flex: 1;">
+                                <div style="font-size: 18px; font-weight: 700; color: #22C55E;">1,420</div>
+                                <div style="font-size: 11px; color: #4b5563;">Calories</div>
+                                <div style="height: 4px; background: #e5e7eb; border-radius: 2px; margin-top: 4px;"><div style="height: 4px; background: #22C55E; border-radius: 2px; width: 65%;"></div></div>
+                            </div>
+                            <div style="text-align: center; flex: 1;">
+                                <div style="font-size: 18px; font-weight: 700; color: #2563eb;">62g</div>
+                                <div style="font-size: 11px; color: #4b5563;">Protein</div>
+                                <div style="height: 4px; background: #e5e7eb; border-radius: 2px; margin-top: 4px;"><div style="height: 4px; background: #2563eb; border-radius: 2px; width: 78%;"></div></div>
+                            </div>
+                            <div style="text-align: center; flex: 1;">
+                                <div style="font-size: 18px; font-weight: 700; color: #d97706;">45g</div>
+                                <div style="font-size: 11px; color: #4b5563;">Fat</div>
+                                <div style="height: 4px; background: #e5e7eb; border-radius: 2px; margin-top: 4px;"><div style="height: 4px; background: #d97706; border-radius: 2px; width: 55%;"></div></div>
+                            </div>
+                            <div style="text-align: center; flex: 1;">
+                                <div style="font-size: 18px; font-weight: 700; color: #7c3aed;">180g</div>
+                                <div style="font-size: 11px; color: #4b5563;">Carbs</div>
+                                <div style="height: 4px; background: #e5e7eb; border-radius: 2px; margin-top: 4px;"><div style="height: 4px; background: #7c3aed; border-radius: 2px; width: 70%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vitamins/Minerals -->
+                    <div class="section-label">Vitamin & Mineral Gaps</div>
+                    <div class="alert-card warning">
+                        <div class="alert-title warning">&#9888; Low Iron Today</div>
+                        <div class="alert-desc">You've had only 35% of daily iron. Add spinach, lentils, or red meat to dinner.</div>
+                    </div>
+                    <div class="alert-card warning">
+                        <div class="alert-title warning">&#9888; Low Vitamin D</div>
+                        <div class="alert-desc">Consider eggs, fortified milk, or mushrooms. You've been low for 5 days.</div>
+                    </div>
+                    <div class="alert-card safe">
+                        <div class="alert-title safe">&#10003; Vitamin C — Great!</div>
+                        <div class="alert-desc">120% of daily target from your lunch fruits.</div>
+                    </div>
+
+                    <!-- Weekly Trend -->
+                    <div class="section-label">This Week's Trend</div>
+                    <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; height: 100px; display: flex; align-items: center; justify-content: center; color: #9ca3af; font-size: 12px; margin-bottom: 10px;">
+                        &#128200; Weekly nutrition score chart (7 days)
+                    </div>
+
+                    <!-- Streaks -->
+                    <div class="section-label">Streaks</div>
+                    <div class="field-group" style="display: flex; gap: 10px;">
+                        <div style="flex: 1; text-align: center;">
+                            <div style="font-size: 22px;">&#127808;</div>
+                            <div style="font-size: 16px; font-weight: 800; color: #22C55E;">7</div>
+                            <div style="font-size: 10px; color: #4b5563;">Days veggies</div>
+                        </div>
+                        <div style="flex: 1; text-align: center;">
+                            <div style="font-size: 22px;">&#128167;</div>
+                            <div style="font-size: 16px; font-weight: 800; color: #2563eb;">12</div>
+                            <div style="font-size: 10px; color: #4b5563;">Days hydrated</div>
+                        </div>
+                        <div style="flex: 1; text-align: center;">
+                            <div style="font-size: 22px;">&#9989;</div>
+                            <div style="font-size: 16px; font-weight: 800; color: #059669;">5</div>
+                            <div style="font-size: 10px; color: #4b5563;">Days safe combos</div>
+                        </div>
+                    </div>
+
+                    <button class="btn primary" onclick="showScreen('suggestions')">&#128161; Get Meal Suggestions</button>
+                    <button class="btn secondary" onclick="showScreen('report')">&#128203; View Health Report</button>
+                </div>
+
+                <!-- ============ SUGGESTIONS ============ -->
+                <div class="app-screen" id="screen-suggestions">
+                    <div class="screen-title">Meal Suggestions</div>
+                    <div style="font-size: 13px; color: #4b5563; text-align: center; margin-bottom: 14px;">AI-powered, based on what you ate today</div>
+
+                    <!-- What you ate -->
+                    <div class="section-label">What You've Had Today</div>
+                    <div class="field-group" style="font-size: 13px; color: #374151;">
+                        <div>&#127749; Breakfast: Oats, Banana, Green Tea</div>
+                        <div>&#9728; Lunch: Dal, Rice, Raita, Mango Shake</div>
+                    </div>
+
+                    <!-- What's missing -->
+                    <div class="section-label">What You're Missing</div>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px;">
+                        <span class="chip warning" style="background: #fef2f2; color: #dc2626; border-color: #fca5a5;">Iron &#9660;</span>
+                        <span class="chip warning" style="background: #fef2f2; color: #dc2626; border-color: #fca5a5;">Vitamin D &#9660;</span>
+                        <span class="chip warning" style="background: #fffbeb; color: #d97706; border-color: #fde68a;">Fiber &#9660;</span>
+                        <span class="chip safe">Protein &#10003;</span>
+                        <span class="chip safe">Vitamin C &#10003;</span>
+                    </div>
+
+                    <!-- AI Suggestions -->
+                    <div class="section-label">&#129504; AI Suggests for Dinner</div>
+
+                    <div class="meal-card" style="border-left: 4px solid #22C55E;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div class="title">&#127967; Palak Paneer + Roti + Salad</div>
+                            <span style="font-size: 11px; color: #22C55E; font-weight: 700;">Best Match</span>
+                        </div>
+                        <div class="items">Fills: Iron, Vitamin D, Calcium, Fiber</div>
+                        <div style="font-size: 11px; color: #059669; margin-top: 4px;">&#10003; Safe with your lunch &bull; No drug conflicts</div>
+                    </div>
+
+                    <div class="meal-card">
+                        <div class="title">&#127833; Grilled Fish + Brown Rice + Broccoli</div>
+                        <div class="items">Fills: Iron, Vitamin D, Omega-3</div>
+                        <div style="font-size: 11px; color: #059669; margin-top: 4px;">&#10003; Safe &bull; Great for Vitamin D</div>
+                    </div>
+
+                    <div class="meal-card">
+                        <div class="title">&#129388; Chickpea Salad + Quinoa + Avocado</div>
+                        <div class="items">Fills: Iron, Fiber, Healthy fats</div>
+                        <div style="font-size: 11px; color: #059669; margin-top: 4px;">&#10003; Safe &bull; High fiber</div>
+                    </div>
+
+                    <div class="section-label">&#128722; Add to Grocery List</div>
+                    <div class="alert-card info">
+                        <div class="alert-title info">&#128161; This Week You Need</div>
+                        <div class="alert-desc">Spinach, Eggs, Mushrooms, Lentils, Oranges — to fill your recurring nutrient gaps.</div>
+                    </div>
+
+                    <button class="btn secondary" onclick="showScreen('insights')">&#8592; Back to Insights</button>
+                </div>
+
+                <!-- ============ HEALTH REPORT ============ -->
+                <div class="app-screen" id="screen-report">
+                    <div class="screen-title">Weekly Health Report</div>
+                    <div style="font-size: 12px; color: #4b5563; text-align: center; margin-bottom: 14px;">June 1 — June 7, 2026</div>
+
+                    <!-- Overall Score -->
+                    <div class="field-group" style="text-align: center; padding: 16px;">
+                        <div style="font-size: 14px; color: #4b5563; margin-bottom: 4px;">Overall Score</div>
+                        <div style="font-size: 36px; font-weight: 800; color: #22C55E;">82<span style="font-size: 16px; color: #6b7280;">/100</span></div>
+                        <div style="font-size: 13px; color: #059669;">&#9650; 8% better than last week</div>
+                    </div>
+
+                    <!-- Summary Stats -->
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;">
+                        <div class="field-group" style="text-align: center; padding: 10px;">
+                            <div style="font-size: 18px; font-weight: 700; color: #059669;">18</div>
+                            <div style="font-size: 10px; color: #4b5563;">Meals Checked</div>
+                        </div>
+                        <div class="field-group" style="text-align: center; padding: 10px;">
+                            <div style="font-size: 18px; font-weight: 700; color: #d97706;">2</div>
+                            <div style="font-size: 10px; color: #4b5563;">Warnings</div>
+                        </div>
+                        <div class="field-group" style="text-align: center; padding: 10px;">
+                            <div style="font-size: 18px; font-weight: 700; color: #dc2626;">1</div>
+                            <div style="font-size: 10px; color: #4b5563;">Danger Avoided</div>
+                        </div>
+                    </div>
+
+                    <!-- Highlights -->
+                    <div class="section-label">Highlights</div>
+                    <div class="alert-card safe">
+                        <div class="alert-title safe">&#127942; 7-Day Veggie Streak!</div>
+                        <div class="alert-desc">You ate vegetables every day this week. Keep it up!</div>
+                    </div>
+                    <div class="alert-card info">
+                        <div class="alert-title info">&#128200; Protein Improved</div>
+                        <div class="alert-desc">Your average protein intake increased from 48g to 62g/day.</div>
+                    </div>
+                    <div class="alert-card warning">
+                        <div class="alert-title warning">&#9888; Iron Still Low</div>
+                        <div class="alert-desc">You met iron targets only 2 of 7 days. Add more spinach, lentils, or red meat.</div>
+                    </div>
+
+                    <!-- Patterns -->
+                    <div class="section-label">Patterns Detected</div>
+                    <div class="field-group">
+                        <div style="font-size: 13px; color: #374151; line-height: 1.8;">
+                            &#128337; You skip breakfast on weekends<br>
+                            &#127860; Friday dinners are always high-calorie<br>
+                            &#9749; You drink tea with iron-rich meals 4x this week<br>
+                            &#128138; Atorvastatin conflict avoided 1 time (grapefruit)
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="section-label">For Next Week</div>
+                    <div class="field-group">
+                        <div style="font-size: 13px; color: #374151; line-height: 1.8;">
+                            1. Separate tea from iron-rich meals by 1 hour<br>
+                            2. Add iron-rich food to 3+ dinners<br>
+                            3. Don't skip weekend breakfast
+                        </div>
+                    </div>
+
+                    <button class="btn primary">&#128229; Export PDF for Doctor</button>
+                    <button class="btn secondary">&#128232; Share Report</button>
+                    <button class="btn secondary" onclick="showScreen('insights')">&#8592; Back to Insights</button>
+                </div>
+
+            </div>
+
+            <!-- Bottom navigation (5 tabs) -->
+            <div class="bottom-nav">
+                <a class="active" id="nav-home" onclick="showScreen('home')"><span class="icon">&#127968;</span>Home</a>
+                <a id="nav-scan" onclick="showScreen('scan')"><span class="icon">&#128247;</span>Scan</a>
+                <a id="nav-insights" onclick="showScreen('insights')"><span class="icon">&#128200;</span>Insights</a>
+                <a id="nav-history" onclick="showScreen('history')"><span class="icon">&#128202;</span>History</a>
+                <a id="nav-profile" onclick="showScreen('profile')"><span class="icon">&#128100;</span>Profile</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showScreen(name) {
+            // Hide all screens
+            document.querySelectorAll('.app-screen').forEach(s => s.classList.remove('active'));
+            // Show target
+            document.getElementById('screen-' + name).classList.add('active');
+
+            // Update bottom nav
+            document.querySelectorAll('.bottom-nav a').forEach(a => a.classList.remove('active'));
+            const navMap = { home: 'nav-home', scan: 'nav-scan', results: 'nav-home', insights: 'nav-insights', suggestions: 'nav-insights', report: 'nav-insights', history: 'nav-history', profile: 'nav-profile', settings: 'nav-profile', 'drug-alert': 'nav-home', onboarding: 'nav-home' };
+            const navId = navMap[name];
+            if (navId) document.getElementById(navId).classList.add('active');
+
+            // Update page nav
+            document.querySelectorAll('.page-nav a').forEach(a => a.classList.remove('active'));
+            const pageNavMap = {
+                home: 0, scan: 1, results: 2, insights: 3, suggestions: 4, report: 5, history: 6, profile: 7, settings: 8, 'drug-alert': 9, onboarding: 10
+            };
+            const links = document.querySelectorAll('.page-nav a');
+            if (pageNavMap[name] !== undefined && links[pageNavMap[name]]) {
+                links[pageNavMap[name]].classList.add('active');
+            }
+
+            // Scroll screen to top
+            document.querySelector('.phone .screen').scrollTop = 0;
+        }
+    </script>
+</body>
+</html>

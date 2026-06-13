@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodGuard — App Wireframe Prototype</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #111827; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+        .launcher { text-align: center; max-width: 600px; padding: 40px; }
+        .launcher h1 { font-size: 2.5rem; color: #22C55E; margin-bottom: 8px; }
+        .launcher .sub { color: #6b7280; font-size: 1rem; margin-bottom: 40px; }
+        .cards { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+        .card {
+            background: #fff; border: 2px solid #e5e7eb; border-radius: 16px; padding: 30px 40px;
+            text-decoration: none; color: #111827; transition: all 0.2s; min-width: 220px;
+        }
+        .card:hover { border-color: #22C55E; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+        .card .icon { font-size: 48px; margin-bottom: 12px; }
+        .card h3 { color: #22C55E; font-size: 1.1rem; margin-bottom: 6px; }
+        .card p { color: #6b7280; font-size: 0.85rem; }
+        .back-link { display: block; margin-top: 30px; color: #6b7280; font-size: 0.85rem; text-decoration: none; }
+        .back-link:hover { color: #22C55E; }
+    </style>
+</head>
+<body>
+    <div class="launcher">
+        <h1>FoodGuard</h1>
+        <div class="sub">Interactive App Wireframe Prototype — Light Theme</div>
+        <div class="cards">
+            <a href="mobile.html" class="card">
+                <div class="icon">&#128241;</div>
+                <h3>Mobile App</h3>
+                <p>iOS / Android<br>7 screens with navigation</p>
+            </a>
+            <a href="web.html" class="card">
+                <div class="icon">&#128187;</div>
+                <h3>Web App</h3>
+                <p>Dashboard + Admin<br>6 screens with sidebar nav</p>
+            </a>
+        </div>
+        <a href="../index.html" class="back-link">&larr; Back to Research Portal</a>
+    </div>
+</body>
+</html>

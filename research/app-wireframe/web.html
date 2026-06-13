@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodGuard — Admin Dashboard Wireframe</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f1f5f9; display: flex; min-height: 100vh; }
+
+        /* Page nav (research context) */
+        .page-nav {
+            width: 220px; background: #1e293b; padding: 20px; position: fixed; left: 0; top: 0; height: 100vh;
+            overflow-y: auto; flex-shrink: 0; z-index: 50;
+        }
+        .page-nav h2 { color: #22d3ee; font-size: 1.1rem; margin-bottom: 4px; }
+        .page-nav .sub { color: #64748b; font-size: 0.75rem; margin-bottom: 20px; }
+        .page-nav .label { color: #475569; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; margin: 15px 0 5px 8px; }
+        .page-nav a {
+            display: block; padding: 8px 12px; margin: 2px 0; border-radius: 6px;
+            color: #94a3b8; text-decoration: none; font-size: 0.82rem; cursor: pointer; transition: all 0.15s;
+        }
+        .page-nav a:hover { background: #334155; color: #e2e8f0; }
+        .page-nav a.active { background: #22C55E; color: #fff; }
+        .page-nav .back { margin-top: 20px; color: #475569; font-size: 0.75rem; }
+        .page-nav .back:hover { color: #22d3ee; }
+
+        /* Browser frame */
+        .main-area { margin-left: 220px; flex: 1; padding: 20px; }
+        .browser-frame {
+            background: #fff; border-radius: 12px; border: 1px solid #d1d5db; overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08); min-height: calc(100vh - 40px);
+        }
+        .browser-toolbar {
+            background: #f3f4f6; padding: 8px 16px; display: flex; align-items: center; gap: 8px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .browser-toolbar .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .browser-toolbar .dot.r { background: #f87171; }
+        .browser-toolbar .dot.y { background: #fbbf24; }
+        .browser-toolbar .dot.g { background: #34d399; }
+        .browser-toolbar .url-bar {
+            flex: 1; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px;
+            padding: 6px 14px; font-size: 12px; color: #6b7280; margin-left: 8px;
+        }
+
+        /* Web app layout */
+        .web-app { display: flex; min-height: calc(100vh - 80px); }
+
+        /* App sidebar */
+        .app-sidebar {
+            width: 250px; background: #fff; border-right: 1px solid #e5e7eb; padding: 20px 12px;
+            flex-shrink: 0;
+        }
+        .app-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; padding: 0 8px; }
+        .app-logo .logo-icon {
+            width: 36px; height: 36px; background: linear-gradient(135deg, #22C55E, #16a34a);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            font-size: 18px; color: #fff;
+        }
+        .app-logo .logo-text { font-size: 16px; font-weight: 700; color: #111827; }
+        .app-role { font-size: 10px; color: #22C55E; font-weight: 600; background: #f0fdfa; padding: 2px 8px; border-radius: 4px; margin: 0 0 20px 8px; display: inline-block; }
+        .app-sidebar a {
+            display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin: 2px 0;
+            border-radius: 8px; color: #6b7280; text-decoration: none; font-size: 14px;
+            cursor: pointer; transition: all 0.15s;
+        }
+        .app-sidebar a:hover { background: #f3f4f6; color: #111827; }
+        .app-sidebar a.active { background: #f0fdfa; color: #22C55E; font-weight: 600; }
+        .app-sidebar a .nav-icon { font-size: 18px; width: 24px; text-align: center; }
+        .nav-divider { height: 1px; background: #e5e7eb; margin: 12px 8px; }
+        .nav-section { font-size: 11px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px; padding: 0 12px; margin: 14px 0 6px; }
+
+        /* Content area */
+        .app-content { flex: 1; padding: 28px 32px; background: #f8fafc; overflow-y: auto; }
+        .app-screen { display: none; }
+        .app-screen.active { display: block; }
+
+        /* Components */
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .page-title { font-size: 24px; font-weight: 700; color: #111827; }
+        .page-desc { font-size: 14px; color: #4b5563; margin-top: 2px; }
+        .header-actions { display: flex; gap: 8px; }
+
+        .btn {
+            padding: 8px 18px; border: none; border-radius: 8px; font-size: 13px;
+            font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn.primary { background: #22C55E; color: #fff; }
+        .btn.primary:hover { background: #16a34a; }
+        .btn.secondary { background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb; }
+        .btn.danger { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; }
+        .btn.sm { padding: 5px 12px; font-size: 11px; }
+
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+        .stat-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 18px; }
+        .stat-card .stat-num { font-size: 32px; font-weight: 700; }
+        .stat-card .stat-label { font-size: 13px; color: #4b5563; margin-top: 2px; }
+        .stat-card .stat-change { font-size: 12px; margin-top: 4px; }
+        .stat-card .stat-change.up { color: #059669; }
+        .stat-card .stat-change.down { color: #dc2626; }
+
+        .content-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+        .content-card h3 { font-size: 16px; color: #111827; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+
+        /* Table */
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th {
+            text-align: left; padding: 12px 16px; font-size: 12px; color: #4b5563;
+            text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #e5e7eb;
+            background: #f9fafb;
+        }
+        .data-table td {
+            padding: 14px 16px; font-size: 14px; color: #111827; border-bottom: 1px solid #f3f4f6;
+            vertical-align: middle;
+        }
+        .data-table tr:hover { background: #f9fafb; }
+
+        .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .badge.strong { background: #ecfdf5; color: #059669; }
+        .badge.moderate { background: #fffbeb; color: #d97706; }
+        .badge.partial { background: #f3e8ff; color: #7c3aed; }
+        .badge.unproven { background: #fef2f2; color: #dc2626; }
+        .badge.active { background: #ecfdf5; color: #059669; }
+        .badge.inactive { background: #f3f4f6; color: #6b7280; }
+        .badge.ok { background: #ecfdf5; color: #059669; }
+        .badge.err { background: #fef2f2; color: #dc2626; }
+        .badge.admin { background: #e0f2fe; color: #0369a1; }
+        .badge.superadmin { background: #f3e8ff; color: #7c3aed; }
+        .badge.user { background: #f3f4f6; color: #6b7280; }
+        .badge.direct { background: #ecfdf5; color: #059669; }
+        .badge.stackone { background: #e0f2fe; color: #22C55E; }
+
+        /* Form */
+        .form-row { display: flex; gap: 16px; margin-bottom: 14px; }
+        .form-group { flex: 1; }
+        .form-label { font-size: 13px; color: #4b5563; font-weight: 600; margin-bottom: 6px; display: block; }
+        .form-input {
+            width: 100%; padding: 9px 14px; border: 1px solid #e5e7eb; border-radius: 8px;
+            font-size: 14px; color: #111827; outline: none; background: #fff;
+        }
+        .form-input:focus { border-color: #22C55E; box-shadow: 0 0 0 3px rgba(8,145,178,0.1); }
+        .form-select {
+            padding: 9px 14px; border: 1px solid #e5e7eb; border-radius: 8px;
+            font-size: 13px; color: #111827; background: #fff; outline: none;
+        }
+
+        /* Toggle */
+        .toggle { width: 44px; height: 24px; background: #d1d5db; border-radius: 12px; position: relative; cursor: pointer; flex-shrink: 0; }
+        .toggle.on { background: #22C55E; }
+        .toggle .knob { width: 20px; height: 20px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: left 0.15s; }
+        .toggle.on .knob { left: 22px; }
+
+        /* Setting row */
+        .setting-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 16px; background: #fff; border: 1px solid #e5e7eb;
+            border-radius: 8px; margin-bottom: 6px;
+        }
+        .setting-row .sr-label { font-size: 14px; color: #111827; }
+        .setting-row .sr-desc { font-size: 12px; color: #6b7280; }
+
+        /* Integration row */
+        .int-row {
+            display: flex; align-items: center; gap: 14px; padding: 12px 16px;
+            background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; margin-bottom: 6px;
+        }
+        .int-row .int-icon { font-size: 22px; width: 36px; height: 36px; background: #f9fafb; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+        .int-row .int-info { flex: 1; }
+        .int-row .int-name { font-size: 14px; color: #111827; font-weight: 600; }
+        .int-row .int-desc { font-size: 11px; color: #6b7280; }
+        .int-row .int-mode { display: flex; border-radius: 6px; overflow: hidden; border: 1px solid #e5e7eb; }
+        .int-row .int-opt { padding: 4px 10px; font-size: 9px; font-weight: 600; color: #9ca3af; background: #f9fafb; cursor: pointer; }
+        .int-row .int-opt.sel-direct { background: #059669; color: #fff; }
+        .int-row .int-opt.sel-s1 { background: #22C55E; color: #fff; }
+        .int-row .int-opt.sel-off { background: #6b7280; color: #fff; }
+
+        /* Chart placeholder */
+        .chart-box {
+            background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px;
+            height: 180px; display: flex; align-items: center; justify-content: center;
+            color: #9ca3af; font-size: 13px; margin-bottom: 16px;
+        }
+
+        /* Activity feed */
+        .activity-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f3f4f6; }
+        .activity-item:last-child { border: none; }
+        .activity-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+        .activity-dot.green { background: #059669; }
+        .activity-dot.yellow { background: #d97706; }
+        .activity-dot.red { background: #dc2626; }
+        .activity-dot.blue { background: #2563eb; }
+        .activity-text { font-size: 13px; color: #111827; }
+        .activity-time { font-size: 11px; color: #6b7280; }
+
+        /* Search */
+        .search-box {
+            display: flex; gap: 8px; margin-bottom: 16px;
+        }
+        .search-box input {
+            flex: 1; padding: 9px 14px; border: 1px solid #e5e7eb; border-radius: 8px;
+            font-size: 13px; outline: none;
+        }
+        .search-box input:focus { border-color: #22C55E; }
+
+        /* Modal overlay */
+        .modal-preview {
+            background: #fff; border: 2px solid #22C55E; border-radius: 12px; padding: 20px; margin: 16px 0;
+        }
+        .modal-preview h4 { font-size: 14px; color: #111827; margin-bottom: 12px; }
+
+        /* Tabs */
+        .tabs { display: flex; gap: 0; border-bottom: 1px solid #e5e7eb; margin-bottom: 16px; }
+        .tab { padding: 10px 18px; font-size: 13px; color: #6b7280; cursor: pointer; border-bottom: 2px solid transparent; }
+        .tab.active { color: #22C55E; border-bottom-color: #22C55E; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="page-nav">
+        <h2>FoodGuard</h2>
+        <div class="sub">Admin Dashboard Wireframe</div>
+        <div class="label">Admin Screens</div>
+        <a class="active" onclick="showPage('dashboard')">&#128202; Dashboard</a>
+        <a onclick="showPage('rules')">&#129504; AI Knowledge Base</a>
+        <a onclick="showPage('drugs')">&#128138; Drug Interactions</a>
+        <a onclick="showPage('users')">&#128101; User Management</a>
+        <a onclick="showPage('integrations')">&#128268; API Integrations</a>
+        <a onclick="showPage('reports')">&#128200; Reports & Analytics</a>
+        <a onclick="showPage('settings')">&#9881; System Settings</a>
+        <a onclick="showPage('audit')">&#128203; Audit Log</a>
+        <div class="label">Navigate to</div>
+        <a href="mobile.html">&#128241; Mobile App (User)</a>
+        <a href="index.html" class="back">&larr; Wireframe Home</a>
+        <a href="../index.html" class="back">&larr; Research Portal</a>
+    </div>
+
+    <div class="main-area">
+        <div class="browser-frame">
+            <div class="browser-toolbar">
+                <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+                <div class="url-bar" id="url-bar">&#128274; admin.foodguard.io/dashboard</div>
+            </div>
+
+            <div class="web-app">
+                <div class="app-sidebar">
+                    <div class="app-logo">
+                        <div class="logo-icon">&#127858;</div>
+                        <div class="logo-text">FoodGuard</div>
+                    </div>
+                    <div class="app-role">SUPER ADMIN</div>
+
+                    <div class="nav-section">Overview</div>
+                    <a class="active" id="sidebar-dashboard" onclick="showPage('dashboard')"><span class="nav-icon">&#128202;</span> Dashboard</a>
+                    <a id="sidebar-reports" onclick="showPage('reports')"><span class="nav-icon">&#128200;</span> Reports & Analytics</a>
+
+                    <div class="nav-section">Knowledge</div>
+                    <a id="sidebar-rules" onclick="showPage('rules')"><span class="nav-icon">&#129504;</span> AI Knowledge Base</a>
+                    <a id="sidebar-drugs" onclick="showPage('drugs')"><span class="nav-icon">&#128138;</span> Drug Interactions</a>
+
+                    <div class="nav-section">Users</div>
+                    <a id="sidebar-users" onclick="showPage('users')"><span class="nav-icon">&#128101;</span> User Management</a>
+
+                    <div class="nav-section">System</div>
+                    <a id="sidebar-integrations" onclick="showPage('integrations')"><span class="nav-icon">&#128268;</span> API Integrations</a>
+                    <a id="sidebar-settings" onclick="showPage('settings')"><span class="nav-icon">&#9881;</span> System Settings</a>
+                    <a id="sidebar-audit" onclick="showPage('audit')"><span class="nav-icon">&#128203;</span> Audit Log</a>
+
+                    <div class="nav-divider"></div>
+                    <a style="font-size: 11px; color: #9ca3af;">&#128100; Admin Profile</a>
+                    <a style="font-size: 11px; color: #dc2626;">&#128682; Logout</a>
+                </div>
+
+                <div class="app-content">
+
+                    <!-- ============ DASHBOARD ============ -->
+                    <div class="app-screen active" id="page-dashboard">
+                        <div class="page-header">
+                            <div><div class="page-title">Admin Dashboard</div><div class="page-desc">System overview &mdash; Last updated 2 min ago</div></div>
+                            <div class="header-actions">
+                                <button class="btn secondary">&#8635; Refresh</button>
+                                <button class="btn primary">&#128229; Export Report</button>
+                            </div>
+                        </div>
+
+                        <div class="stats-row">
+                            <div class="stat-card">
+                                <div class="stat-num" style="color: #22C55E;">12,847</div>
+                                <div class="stat-label">Total Users</div>
+                                <div class="stat-change up">&#9650; 12% this week</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-num" style="color: #059669;">47,291</div>
+                                <div class="stat-label">Meals Checked (7d)</div>
+                                <div class="stat-change up">&#9650; 8% vs last week</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-num" style="color: #dc2626;">1,847</div>
+                                <div class="stat-label">Dangers Flagged (7d)</div>
+                                <div class="stat-change down">&#9660; 3% (good)</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-num" style="color: #d97706;">4,821</div>
+                                <div class="stat-label">AI Cached Combos</div>
+                                <div class="stat-change up">Auto-growing daily</div>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px;">
+                            <div class="content-card">
+                                <h3>Meals Checked (Last 30 Days)</h3>
+                                <div class="chart-box">&#128200; Line chart &mdash; daily meal checks trend</div>
+                            </div>
+                            <div class="content-card">
+                                <h3>Alert Distribution</h3>
+                                <div class="chart-box" style="height: 140px;">&#128200; Donut chart &mdash; Safe / Warning / Danger</div>
+                                <div style="display: flex; gap: 12px; justify-content: center; font-size: 11px;">
+                                    <span><span style="color: #059669;">&#9679;</span> Safe: 78%</span>
+                                    <span><span style="color: #d97706;">&#9679;</span> Warning: 18%</span>
+                                    <span><span style="color: #dc2626;">&#9679;</span> Danger: 4%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <div class="content-card">
+                                <h3>API Health Status</h3>
+                                <div class="int-row"><div class="int-icon">&#127807;</div><div class="int-info"><div class="int-name">USDA FoodData</div><div class="int-desc">234ms avg &bull; 99.9% uptime</div></div><span class="badge ok">Healthy</span></div>
+                                <div class="int-row"><div class="int-icon">&#128138;</div><div class="int-info"><div class="int-name">FDA DailyMed</div><div class="int-desc">312ms avg &bull; 99.7% uptime</div></div><span class="badge ok">Healthy</span></div>
+                                <div class="int-row"><div class="int-icon">&#127908;</div><div class="int-info"><div class="int-name">OpenAI Whisper</div><div class="int-desc">890ms avg &bull; 99.5% uptime</div></div><span class="badge ok">Healthy</span></div>
+                                <div class="int-row"><div class="int-icon">&#129367;</div><div class="int-info"><div class="int-name">Nutritics</div><div class="int-desc">Connection failed 2h ago</div></div><span class="badge err">Error</span></div>
+                            </div>
+
+                            <div class="content-card">
+                                <h3>Recent Activity</h3>
+                                <div class="activity-item"><div class="activity-dot green"></div><div><div class="activity-text">12 new food rules added by Dr. Patel</div><div class="activity-time">10 min ago</div></div></div>
+                                <div class="activity-item"><div class="activity-dot red"></div><div><div class="activity-text">Nutritics API connection failed</div><div class="activity-time">2 hours ago</div></div></div>
+                                <div class="activity-item"><div class="activity-dot blue"></div><div><div class="activity-text">User report: "Fish + Milk" rule disputed</div><div class="activity-time">3 hours ago</div></div></div>
+                                <div class="activity-item"><div class="activity-dot yellow"></div><div><div class="activity-text">FDA recall alert: Romaine lettuce E.coli</div><div class="activity-time">5 hours ago</div></div></div>
+                                <div class="activity-item"><div class="activity-dot green"></div><div><div class="activity-text">Monthly report auto-generated</div><div class="activity-time">1 day ago</div></div></div>
+                            </div>
+                        </div>
+
+                        <div class="content-card">
+                            <h3>Top Flagged Combinations (This Week)</h3>
+                            <table class="data-table">
+                                <thead><tr><th>Combination</th><th>Times Flagged</th><th>Severity</th><th>Evidence</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Grapefruit + Statins</td><td>342</td><td style="color: #dc2626; font-weight: 600;">Danger</td><td><span class="badge strong">Strong</span></td></tr>
+                                    <tr><td>Tea + Iron-rich food</td><td>287</td><td style="color: #d97706; font-weight: 600;">Warning</td><td><span class="badge strong">Strong</span></td></tr>
+                                    <tr><td>Curd + Mango</td><td>198</td><td style="color: #d97706; font-weight: 600;">Warning</td><td><span class="badge partial">Partial</span></td></tr>
+                                    <tr><td>Dairy + Tetracycline</td><td>156</td><td style="color: #dc2626; font-weight: 600;">Danger</td><td><span class="badge strong">Strong</span></td></tr>
+                                    <tr><td>Milk + Fish</td><td>134</td><td style="color: #6b7280;">Info</td><td><span class="badge unproven">Unproven</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ============ AI KNOWLEDGE BASE ============ -->
+                    <div class="app-screen" id="page-rules">
+                        <div class="page-header">
+                            <div><div class="page-title">AI Knowledge Base</div><div class="page-desc">Auto-populated from user queries. AI analyzes combos in real-time, results cached here.</div></div>
+                            <div class="header-actions">
+                                <button class="btn secondary">&#128229; Export All</button>
+                                <button class="btn secondary">&#8635; Refresh AI Cache</button>
+                            </div>
+                        </div>
+
+                        <!-- How it works -->
+                        <div class="content-card" style="background: #f0fdf4; border-color: #bbf7d0;">
+                            <h3 style="color: #059669;">How It Works</h3>
+                            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; font-size: 13px; color: #374151;">
+                                <div style="text-align: center; padding: 10px;">
+                                    <div style="font-size: 26px; margin-bottom: 6px;">&#129300;</div>
+                                    <div style="font-weight: 700;">1. User Asks</div>
+                                    <div style="font-size: 10px; color: #6b7280;">"Can I eat egg with milk?"</div>
+                                </div>
+                                <div style="text-align: center; padding: 10px;">
+                                    <div style="font-size: 26px; margin-bottom: 6px;">&#129504;</div>
+                                    <div style="font-weight: 700;">2. AI Analyzes</div>
+                                    <div style="font-size: 10px; color: #6b7280;">Claude/Gemini/GPT real-time</div>
+                                </div>
+                                <div style="text-align: center; padding: 10px;">
+                                    <div style="font-size: 26px; margin-bottom: 6px;">&#128451;</div>
+                                    <div style="font-weight: 700;">3. Check DB</div>
+                                    <div style="font-size: 10px; color: #6b7280;">Prior results exist?</div>
+                                </div>
+                                <div style="text-align: center; padding: 10px; background: #fffbeb; border-radius: 8px;">
+                                    <div style="font-size: 26px; margin-bottom: 6px;">&#128260;</div>
+                                    <div style="font-weight: 700; color: #92400e;">4. AI Re-Verify</div>
+                                    <div style="font-size: 10px; color: #92400e;">"Prior said X, now Y — verify"</div>
+                                </div>
+                                <div style="text-align: center; padding: 10px;">
+                                    <div style="font-size: 26px; margin-bottom: 6px;">&#9989;</div>
+                                    <div style="font-weight: 700;">5. Update + Show</div>
+                                    <div style="font-size: 10px; color: #6b7280;">Store verified, respond</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stats-row" style="grid-template-columns: repeat(4, 1fr);">
+                            <div class="stat-card"><div class="stat-num" style="color: #22C55E;">4,821</div><div class="stat-label">Cached Combinations</div><div class="stat-change up">Auto-growing daily</div></div>
+                            <div class="stat-card"><div class="stat-num" style="color: #059669;">12,390</div><div class="stat-label">Total AI Queries</div><div class="stat-change up">&#9650; 23% this week</div></div>
+                            <div class="stat-card"><div class="stat-num" style="color: #d97706;">67%</div><div class="stat-label">Cache Hit Rate</div><div class="stat-change up">&#9650; Improving</div></div>
+                            <div class="stat-card"><div class="stat-num" style="color: #2563eb;">1.2s</div><div class="stat-label">Avg Response Time</div><div class="stat-change">0.3s cached / 2.1s AI</div></div>
+                        </div>
+
+                        <div class="tabs">
+                            <div class="tab active">All Cached (4,821)</div>
+                            <div class="tab">Danger (342)</div>
+                            <div class="tab">Warning (1,205)</div>
+                            <div class="tab">Safe (3,102)</div>
+                            <div class="tab">Needs Review (28)</div>
+                        </div>
+
+                        <div class="search-box">
+                            <input type="text" placeholder="Search cached combinations... (e.g., egg milk, grapefruit statin)">
+                            <select class="form-select" style="width: 150px;"><option>All Severity</option><option>Danger</option><option>Warning</option><option>Caution</option><option>Safe</option></select>
+                            <select class="form-select" style="width: 160px;"><option>All Sources</option><option>AI Generated</option><option>AI + DB Merged</option><option>Admin Verified</option></select>
+                        </div>
+
+                        <div class="content-card" style="padding: 0; overflow: hidden;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th>Food A</th><th>Food B</th><th>Severity</th><th>AI Source</th><th>Queries</th><th>Last Updated</th><th>Status</th><th>Actions</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Grapefruit</strong></td><td><strong>Atorvastatin</strong></td>
+                                        <td><span style="color: #dc2626; font-weight: 700;">Danger</span></td>
+                                        <td><span class="badge" style="background: #e0f2fe; color: #0369a1;">Claude + GPT</span></td>
+                                        <td style="font-weight: 600;">342</td>
+                                        <td style="font-size: 12px; color: #6b7280;">2 hours ago</td>
+                                        <td><span class="badge" style="background: #ecfdf5; color: #059669;">Verified</span></td>
+                                        <td><button class="btn sm secondary">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Egg</strong></td><td><strong>Milk</strong></td>
+                                        <td><span style="color: #059669; font-weight: 700;">Safe</span></td>
+                                        <td><span class="badge" style="background: #f3e8ff; color: #7c3aed;">Gemini</span></td>
+                                        <td style="font-weight: 600;">287</td>
+                                        <td style="font-size: 12px; color: #6b7280;">5 hours ago</td>
+                                        <td><span class="badge" style="background: #ecfdf5; color: #059669;">Verified</span></td>
+                                        <td><button class="btn sm secondary">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Curd</strong></td><td><strong>Mango</strong></td>
+                                        <td><span style="color: #d97706; font-weight: 700;">Warning</span></td>
+                                        <td><span class="badge" style="background: #e0f2fe; color: #0369a1;">Claude</span></td>
+                                        <td style="font-weight: 600;">198</td>
+                                        <td style="font-size: 12px; color: #6b7280;">1 day ago</td>
+                                        <td><span class="badge" style="background: #fffbeb; color: #d97706;">Auto</span></td>
+                                        <td><button class="btn sm secondary">View</button> <button class="btn sm primary">Review</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Tea</strong></td><td><strong>Spinach</strong></td>
+                                        <td><span style="color: #d97706; font-weight: 700;">Warning</span></td>
+                                        <td><span class="badge" style="background: #e0f2fe; color: #0369a1;">Claude + Gemini</span></td>
+                                        <td style="font-weight: 600;">156</td>
+                                        <td style="font-size: 12px; color: #6b7280;">3 days ago</td>
+                                        <td><span class="badge" style="background: #ecfdf5; color: #059669;">Verified</span></td>
+                                        <td><button class="btn sm secondary">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Banana</strong></td><td><strong>Yogurt</strong></td>
+                                        <td><span style="color: #059669; font-weight: 700;">Safe</span></td>
+                                        <td><span class="badge" style="background: #fef3c7; color: #92400e;">GPT-4</span></td>
+                                        <td style="font-weight: 600;">89</td>
+                                        <td style="font-size: 12px; color: #6b7280;">1 week ago</td>
+                                        <td><span class="badge" style="background: #fffbeb; color: #d97706;">Auto</span></td>
+                                        <td><button class="btn sm secondary">View</button></td>
+                                    </tr>
+                                    <tr style="background: #fef2f2;">
+                                        <td><strong>Honey</strong></td><td><strong>Hot Water</strong></td>
+                                        <td><span style="color: #d97706; font-weight: 700;">Caution</span></td>
+                                        <td><span class="badge" style="background: #e0f2fe; color: #0369a1;">Claude</span> <span class="badge" style="background: #fef3c7; color: #92400e;">GPT-4</span></td>
+                                        <td style="font-weight: 600;">67</td>
+                                        <td style="font-size: 12px; color: #6b7280;">2 weeks ago</td>
+                                        <td><span class="badge" style="background: #fef2f2; color: #dc2626;">Conflict</span></td>
+                                        <td><button class="btn sm primary">Resolve</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Expanded view of a cached entry -->
+                        <div class="modal-preview">
+                            <h4>Cached Entry: Grapefruit + Atorvastatin</h4>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div>
+                                    <div class="form-label">AI Response (Latest)</div>
+                                    <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; font-size: 13px; color: #374151; line-height: 1.6;">
+                                        <strong style="color: #dc2626;">DANGER:</strong> Grapefruit contains furanocoumarins that inhibit CYP3A4 enzyme in the liver. This can increase atorvastatin blood levels by 2-15x, leading to risk of rhabdomyolysis (muscle breakdown) and liver damage. Avoid completely.
+                                        <br><br><strong>Evidence:</strong> FDA Drug Label, clinical pharmacology studies. STRONG evidence.
+                                        <br><strong>Source AI:</strong> Claude Opus 4 &bull; Confidence: 98%
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="form-label">Merged DB Record</div>
+                                    <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; font-size: 13px; color: #374151; line-height: 1.6;">
+                                        <strong>Severity:</strong> <span style="color: #dc2626;">Danger</span><br>
+                                        <strong>Category:</strong> Drug-Food Interaction<br>
+                                        <strong>Mechanism:</strong> CYP3A4 inhibition<br>
+                                        <strong>Times Queried:</strong> 342<br>
+                                        <strong>First Cached:</strong> 2026-01-15<br>
+                                        <strong>Last AI Update:</strong> 2 hours ago<br>
+                                        <strong>AI Consensus:</strong> 3/3 AIs agree (Claude, Gemini, GPT)<br>
+                                        <strong>Admin Verified:</strong> Yes (Dr. Patel, 2026-03-01)
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="margin-top: 12px; display: flex; gap: 8px;">
+                                <button class="btn primary sm">Mark as Verified</button>
+                                <button class="btn secondary sm">Force Re-query AI</button>
+                                <button class="btn secondary sm">Edit Response</button>
+                                <button class="btn danger sm">Delete Entry</button>
+                            </div>
+                        </div>
+
+                        <!-- AI Config -->
+                        <div class="content-card" style="margin-top: 16px;">
+                            <h3>AI Provider Configuration</h3>
+                            <div class="setting-row"><div><div class="sr-label">Primary AI Provider</div><div class="sr-desc">Used first for all food combo queries</div></div><select class="form-select"><option selected>Claude (Anthropic)</option><option>Gemini (Google)</option><option>GPT-4 (OpenAI)</option></select></div>
+                            <div class="setting-row"><div><div class="sr-label">Fallback AI Provider</div><div class="sr-desc">Used if primary fails or for cross-validation</div></div><select class="form-select"><option>Claude (Anthropic)</option><option selected>Gemini (Google)</option><option>GPT-4 (OpenAI)</option></select></div>
+                            <div class="setting-row"><div><div class="sr-label">Cross-Validate with Multiple AIs</div><div class="sr-desc">Query 2+ AIs and merge for higher confidence</div></div><div class="toggle on"><div class="knob"></div></div></div>
+                            <div class="setting-row"><div><div class="sr-label">Cache Expiry</div><div class="sr-desc">Re-query AI after this period to get latest info</div></div><select class="form-select"><option>7 days</option><option selected>30 days</option><option>90 days</option><option>Never (manual only)</option></select></div>
+                            <div class="setting-row"><div><div class="sr-label">Auto-Store All Queries</div><div class="sr-desc">Save every user query result to knowledge base</div></div><div class="toggle on"><div class="knob"></div></div></div>
+                        </div>
+                    </div>
+
+                    <!-- ============ DRUG DB MANAGER ============ -->
+                    <div class="app-screen" id="page-drugs">
+                        <div class="page-header">
+                            <div><div class="page-title">Drug-Food Interaction Database</div><div class="page-desc">Manage drug-food interaction rules from DDID, FooDrugs, FDA</div></div>
+                            <div class="header-actions">
+                                <button class="btn secondary">&#8635; Sync FDA DailyMed</button>
+                                <button class="btn primary">+ Add Interaction</button>
+                            </div>
+                        </div>
+
+                        <div class="stats-row" style="grid-template-columns: repeat(3, 1fr);">
+                            <div class="stat-card"><div class="stat-num" style="color: #22C55E;">23,950</div><div class="stat-label">Total Interactions (DDID)</div></div>
+                            <div class="stat-card"><div class="stat-num" style="color: #059669;">1,516</div><div class="stat-label">Drugs Covered</div></div>
+                            <div class="stat-card"><div class="stat-num" style="color: #d97706;">1,338</div><div class="stat-label">Foods/Herbs Mapped</div></div>
+                        </div>
+
+                        <div class="search-box">
+                            <input type="text" placeholder="Search by drug name or food... (e.g., atorvastatin, grapefruit)">
+                            <select class="form-select" style="width: 150px;"><option>All Severity</option><option>Critical</option><option>Major</option><option>Moderate</option><option>Minor</option></select>
+                            <button class="btn primary btn sm">Search</button>
+                        </div>
+
+                        <div class="content-card" style="padding: 0; overflow: hidden;">
+                            <table class="data-table">
+                                <thead><tr><th>Drug</th><th>Food/Herb</th><th>Severity</th><th>Mechanism</th><th>Source</th><th>Actions</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Atorvastatin</strong><br><span style="font-size: 10px; color: #9ca3af;">Statins</span></td>
+                                        <td>Grapefruit</td>
+                                        <td><span style="color: #dc2626; font-weight: 600;">Critical</span></td>
+                                        <td style="font-size: 11px;">CYP3A4 inhibition. Drug level increase 2-15x.</td>
+                                        <td style="font-size: 11px;">FDA Label</td>
+                                        <td><button class="btn sm secondary">Edit</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Warfarin</strong><br><span style="font-size: 10px; color: #9ca3af;">Anticoagulant</span></td>
+                                        <td>Spinach, Kale, Broccoli</td>
+                                        <td><span style="color: #dc2626; font-weight: 600;">Critical</span></td>
+                                        <td style="font-size: 11px;">Vitamin K antagonism. Unpredictable INR.</td>
+                                        <td style="font-size: 11px;">FDA Label</td>
+                                        <td><button class="btn sm secondary">Edit</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Tetracycline</strong><br><span style="font-size: 10px; color: #9ca3af;">Antibiotic</span></td>
+                                        <td>Dairy products</td>
+                                        <td><span style="color: #d97706; font-weight: 600;">Major</span></td>
+                                        <td style="font-size: 11px;">Calcium chelation. 50-65% absorption reduction.</td>
+                                        <td style="font-size: 11px;">Clinical</td>
+                                        <td><button class="btn sm secondary">Edit</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Metformin</strong><br><span style="font-size: 10px; color: #9ca3af;">Diabetes</span></td>
+                                        <td>Alcohol</td>
+                                        <td><span style="color: #dc2626; font-weight: 600;">Critical</span></td>
+                                        <td style="font-size: 11px;">Lactic acidosis risk. Severe hypoglycemia.</td>
+                                        <td style="font-size: 11px;">FDA Label</td>
+                                        <td><button class="btn sm secondary">Edit</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Levothyroxine</strong><br><span style="font-size: 10px; color: #9ca3af;">Thyroid</span></td>
+                                        <td>Soy, Calcium, Coffee</td>
+                                        <td><span style="color: #d97706; font-weight: 600;">Major</span></td>
+                                        <td style="font-size: 11px;">Reduced absorption 30-50%.</td>
+                                        <td style="font-size: 11px;">Clinical</td>
+                                        <td><button class="btn sm secondary">Edit</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+                            <div style="font-size: 12px; color: #6b7280;">Showing 1-5 of 23,950 interactions</div>
+                            <div style="display: flex; gap: 4px;">
+                                <button class="btn sm secondary">Prev</button>
+                                <button class="btn sm primary">1</button>
+                                <button class="btn sm secondary">2</button>
+                                <button class="btn sm secondary">3</button>
+                                <button class="btn sm secondary">Next</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============ USER MANAGEMENT ============ -->
+                    <div class="app-screen" id="page-users">
+                        <div class="page-header">
+                            <div><div class="page-title">User Management</div><div class="page-desc">View and manage registered users</div></div>
+                            <div class="header-actions">
+                                <button class="btn secondary">&#128229; Export Users</button>
+                                <button class="btn primary">+ Invite Admin</button>
+                            </div>
+                        </div>
+
+                        <div class="stats-row" style="grid-template-columns: repeat(4, 1fr);">
+                            <div class="stat-card"><div class="stat-num" style="color: #22C55E;">12,847</div><div class="stat-label">Total Users</div></div>
+                            <div class="stat-card"><div class="stat-num" style="color: #059669;">8,234</div><div class="stat-label">Active (30d)</div></div>
+                            <div class="stat-card"><div class="stat-num" style="color: #d97706;">1,456</div><div class="stat-label">Premium Users</div></div>
+                            <div class="stat-card"><div class="stat-num" style="color: #7c3aed;">3</div><div class="stat-label">Admins</div></div>
+                        </div>
+
+                        <div class="search-box">
+                            <input type="text" placeholder="Search users by name, email, or phone...">
+                            <select class="form-select" style="width: 130px;"><option>All Roles</option><option>User</option><option>Premium</option><option>Admin</option><option>SuperAdmin</option></select>
+                            <select class="form-select" style="width: 130px;"><option>All Status</option><option>Active</option><option>Inactive</option><option>Suspended</option></select>
+                        </div>
+
+                        <div class="content-card" style="padding: 0; overflow: hidden;">
+                            <table class="data-table">
+                                <thead><tr><th>User</th><th>Email</th><th>Role</th><th>Plan</th><th>Meals Checked</th><th>Last Active</th><th>Status</th><th>Actions</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Sourabh Sen</strong></td>
+                                        <td style="font-size: 12px;">sourabh@email.com</td>
+                                        <td><span class="badge superadmin">SuperAdmin</span></td>
+                                        <td>Premium</td>
+                                        <td>47</td>
+                                        <td style="font-size: 11px; color: #6b7280;">2 min ago</td>
+                                        <td><span class="badge active">Active</span></td>
+                                        <td><button class="btn sm secondary">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Dr. Anita Patel</strong></td>
+                                        <td style="font-size: 12px;">anita@email.com</td>
+                                        <td><span class="badge admin">Admin</span></td>
+                                        <td>Premium</td>
+                                        <td>23</td>
+                                        <td style="font-size: 11px; color: #6b7280;">1 hour ago</td>
+                                        <td><span class="badge active">Active</span></td>
+                                        <td><button class="btn sm secondary">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Rahul Sharma</strong></td>
+                                        <td style="font-size: 12px;">rahul@email.com</td>
+                                        <td><span class="badge user">User</span></td>
+                                        <td>Premium</td>
+                                        <td>89</td>
+                                        <td style="font-size: 11px; color: #6b7280;">3 hours ago</td>
+                                        <td><span class="badge active">Active</span></td>
+                                        <td><button class="btn sm secondary">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Priya Gupta</strong></td>
+                                        <td style="font-size: 12px;">priya@email.com</td>
+                                        <td><span class="badge user">User</span></td>
+                                        <td>Free</td>
+                                        <td>12</td>
+                                        <td style="font-size: 11px; color: #6b7280;">2 days ago</td>
+                                        <td><span class="badge active">Active</span></td>
+                                        <td><button class="btn sm secondary">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>John Miller</strong></td>
+                                        <td style="font-size: 12px;">john@email.com</td>
+                                        <td><span class="badge user">User</span></td>
+                                        <td>Free</td>
+                                        <td>3</td>
+                                        <td style="font-size: 11px; color: #6b7280;">2 weeks ago</td>
+                                        <td><span class="badge inactive">Inactive</span></td>
+                                        <td><button class="btn sm secondary">View</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ============ API INTEGRATIONS ============ -->
+                    <div class="app-screen" id="page-integrations">
+                        <div class="page-header">
+                            <div><div class="page-title">API Integrations</div><div class="page-desc">Per-connector switch: Direct API (default) or StackOne. Mix freely.</div></div>
+                            <div class="header-actions">
+                                <button class="btn secondary">&#8635; Test All</button>
+                                <button class="btn primary">&#10003; Save Changes</button>
+                            </div>
+                        </div>
+
+                        <div class="stats-row" style="grid-template-columns: repeat(4, 1fr);">
+                            <div class="stat-card"><div class="stat-num" style="color: #059669;">8</div><div class="stat-label">Direct Active</div></div>
+                            <div class="stat-card"><div class="stat-num" style="color: #22C55E;">3</div><div class="stat-label">StackOne Active</div></div>
+                            <div class="stat-card"><div class="stat-num" style="color: #6b7280;">0</div><div class="stat-label">Disabled</div></div>
+                            <div class="stat-card"><div class="stat-num" style="color: #dc2626;">1</div><div class="stat-label">Error</div></div>
+                        </div>
+
+                        <!-- StackOne Config -->
+                        <div class="content-card" style="border-color: #22C55E;">
+                            <h3 style="color: #22C55E;">StackOne Configuration <span class="badge ok" style="font-size: 10px;">Connected</span></h3>
+                            <div class="form-row">
+                                <div class="form-group"><div class="form-label">StackOne API Key</div><input class="form-input" type="password" value="YOUR_API_KEY_HERE"></div>
+                                <div class="form-group"><div class="form-label">Base URL</div><input class="form-input" value="https://api.stackone.com/v1"></div>
+                            </div>
+                            <div style="font-size: 11px; color: #6b7280;">3 connectors routed through StackOne. <a href="#" style="color: #22C55E;">Open StackOne Dashboard &#8599;</a></div>
+                        </div>
+
+                        <h3 style="font-size: 15px; color: #111827; margin: 20px 0 12px;">Connectors</h3>
+
+                        <div style="font-size: 11px; color: #9ca3af; text-transform: uppercase; margin: 12px 0 6px;">Food & Nutrition</div>
+                        <div class="int-row"><div class="int-icon">&#127807;</div><div class="int-info"><div class="int-name">USDA FoodData Central</div><div class="int-desc">400K+ foods &bull; Free API</div></div><div class="int-mode"><div class="int-opt sel-direct">Direct</div><div class="int-opt">S1</div><div class="int-opt">Off</div></div><input class="form-input" type="password" value="kR7x***" style="width: 120px;"><span class="badge ok">OK</span><button class="btn sm secondary">Test</button></div>
+                        <div class="int-row"><div class="int-icon">&#128271;</div><div class="int-info"><div class="int-name">Open Food Facts</div><div class="int-desc">2.8M products &bull; No auth</div></div><div class="int-mode"><div class="int-opt sel-direct">Direct</div><div class="int-opt">S1</div><div class="int-opt">Off</div></div><span style="font-size: 10px; color: #9ca3af; width: 120px; text-align: center;">No key needed</span><span class="badge ok">OK</span><button class="btn sm secondary">Test</button></div>
+                        <div class="int-row"><div class="int-icon">&#127860;</div><div class="int-info"><div class="int-name">FatSecret Platform</div><div class="int-desc">10 allergens &bull; OAuth 1.0a</div></div><div class="int-mode"><div class="int-opt">Direct</div><div class="int-opt sel-s1">S1</div><div class="int-opt">Off</div></div><span style="font-size: 10px; color: #22C55E; width: 120px; text-align: center;">via StackOne</span><span class="badge stackone">S1</span><button class="btn sm secondary">Test</button></div>
+
+                        <div style="font-size: 11px; color: #9ca3af; text-transform: uppercase; margin: 16px 0 6px;">Drug Interactions</div>
+                        <div class="int-row"><div class="int-icon">&#128138;</div><div class="int-info"><div class="int-name">FDA DailyMed</div><div class="int-desc">Official drug labels &bull; Public</div></div><div class="int-mode"><div class="int-opt sel-direct">Direct</div><div class="int-opt">S1</div><div class="int-opt">Off</div></div><span style="font-size: 10px; color: #9ca3af; width: 120px; text-align: center;">No key needed</span><span class="badge ok">OK</span><button class="btn sm secondary">Test</button></div>
+                        <div class="int-row"><div class="int-icon">&#128137;</div><div class="int-info"><div class="int-name">RxNorm (NIH)</div><div class="int-desc">Drug normalization &bull; Public</div></div><div class="int-mode"><div class="int-opt sel-direct">Direct</div><div class="int-opt">S1</div><div class="int-opt">Off</div></div><span style="font-size: 10px; color: #9ca3af; width: 120px; text-align: center;">No key needed</span><span class="badge ok">OK</span><button class="btn sm secondary">Test</button></div>
+
+                        <div style="font-size: 11px; color: #9ca3af; text-transform: uppercase; margin: 16px 0 6px;">AI / ML</div>
+                        <div class="int-row"><div class="int-icon">&#127908;</div><div class="int-info"><div class="int-name">OpenAI Whisper</div><div class="int-desc">STT &bull; 99 languages</div></div><div class="int-mode"><div class="int-opt sel-direct">Direct</div><div class="int-opt">S1</div><div class="int-opt">Off</div></div><input class="form-input" type="password" value="YOUR_KEY_HERE" style="width: 120px;"><span class="badge ok">OK</span><button class="btn sm secondary">Test</button></div>
+                        <div class="int-row"><div class="int-icon">&#128247;</div><div class="int-info"><div class="int-name">Google Cloud Vision</div><div class="int-desc">Image classification</div></div><div class="int-mode"><div class="int-opt sel-direct">Direct</div><div class="int-opt">S1</div><div class="int-opt">Off</div></div><input class="form-input" type="password" value="AIza***" style="width: 120px;"><span class="badge ok">OK</span><button class="btn sm secondary">Test</button></div>
+                        <div class="int-row"><div class="int-icon">&#129367;</div><div class="int-info"><div class="int-name">Nutritics</div><div class="int-desc">14 EU allergens &bull; Paid</div></div><div class="int-mode"><div class="int-opt">Direct</div><div class="int-opt sel-s1">S1</div><div class="int-opt">Off</div></div><span style="font-size: 10px; color: #22C55E; width: 120px; text-align: center;">via StackOne</span><span class="badge err">Error</span><button class="btn sm secondary">Test</button></div>
+
+                        <div style="font-size: 11px; color: #9ca3af; text-transform: uppercase; margin: 16px 0 6px;">Infrastructure (Direct Only)</div>
+                        <div class="int-row"><div class="int-icon">&#128293;</div><div class="int-info"><div class="int-name">Firebase Auth + FCM</div><div class="int-desc">Auth &bull; Push notifications</div></div><div class="int-mode"><div class="int-opt sel-direct">Direct</div><div class="int-opt" style="color: #d1d5db;">N/A</div><div class="int-opt">Off</div></div><input class="form-input" value="foodguard-prod" style="width: 120px;"><span class="badge ok">OK</span><button class="btn sm secondary">Test</button></div>
+                        <div class="int-row"><div class="int-icon">&#128027;</div><div class="int-info"><div class="int-name">Sentry</div><div class="int-desc">Error tracking</div></div><div class="int-mode"><div class="int-opt sel-direct">Direct</div><div class="int-opt" style="color: #d1d5db;">N/A</div><div class="int-opt">Off</div></div><input class="form-input" type="password" value="https://***@sentry" style="width: 120px;"><span class="badge ok">OK</span><button class="btn sm secondary">Test</button></div>
+                    </div>
+
+                    <!-- ============ REPORTS ============ -->
+                    <div class="app-screen" id="page-reports">
+                        <div class="page-header">
+                            <div><div class="page-title">Reports & Analytics</div><div class="page-desc">System-wide analytics and report generation</div></div>
+                            <div class="header-actions">
+                                <select class="form-select"><option>Last 7 days</option><option>Last 30 days</option><option>Last 90 days</option><option>Custom range</option></select>
+                                <button class="btn primary">&#128229; Export PDF</button>
+                            </div>
+                        </div>
+
+                        <div class="stats-row">
+                            <div class="stat-card"><div class="stat-num" style="color: #22C55E;">47,291</div><div class="stat-label">Total Meal Checks</div></div>
+                            <div class="stat-card"><div class="stat-num" style="color: #059669;">78%</div><div class="stat-label">Safe Rate</div></div>
+                            <div class="stat-card"><div class="stat-num" style="color: #d97706;">18%</div><div class="stat-label">Warning Rate</div></div>
+                            <div class="stat-card"><div class="stat-num" style="color: #dc2626;">4%</div><div class="stat-label">Danger Rate</div></div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <div class="content-card"><h3>Daily Active Users</h3><div class="chart-box">&#128200; Line chart &mdash; DAU trend</div></div>
+                            <div class="content-card"><h3>Meal Checks Per Day</h3><div class="chart-box">&#128200; Bar chart &mdash; daily checks</div></div>
+                            <div class="content-card"><h3>Top Input Modes</h3><div class="chart-box">&#128200; Pie chart &mdash; Text 45% / Photo 30% / Voice 15% / Camera 10%</div></div>
+                            <div class="content-card"><h3>Most Checked Foods</h3><div class="chart-box">&#128200; Horizontal bar &mdash; Rice, Dal, Chicken, Milk, Tea</div></div>
+                        </div>
+
+                        <div class="content-card">
+                            <h3>User-Reported Issues <span class="badge" style="background: #fffbeb; color: #d97706;">5 pending</span></h3>
+                            <table class="data-table">
+                                <thead><tr><th>Report</th><th>User</th><th>Rule</th><th>Type</th><th>Date</th><th>Action</th></tr></thead>
+                                <tbody>
+                                    <tr><td>"Fish + Milk is safe in my culture"</td><td>Rahul S.</td><td>#004</td><td>Dispute</td><td>Today</td><td><button class="btn sm primary">Review</button></td></tr>
+                                    <tr><td>"App didn't detect biryani correctly"</td><td>Priya G.</td><td>N/A</td><td>AI Bug</td><td>Yesterday</td><td><button class="btn sm primary">Review</button></td></tr>
+                                    <tr><td>"Missing interaction: Warfarin + Cranberry"</td><td>John M.</td><td>N/A</td><td>Missing Rule</td><td>2 days ago</td><td><button class="btn sm primary">Review</button></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ============ SYSTEM SETTINGS ============ -->
+                    <div class="app-screen" id="page-settings">
+                        <div class="page-header">
+                            <div><div class="page-title">System Settings</div><div class="page-desc">Global app configuration and admin controls</div></div>
+                            <button class="btn primary">&#10003; Save All</button>
+                        </div>
+
+                        <div class="content-card">
+                            <h3>App Configuration</h3>
+                            <div class="setting-row"><div><div class="sr-label">Ayurvedic Rules Enabled</div><div class="sr-desc">Show traditional medicine warnings to users</div></div><div class="toggle on"><div class="knob"></div></div></div>
+                            <div class="setting-row"><div><div class="sr-label">Drug Interaction Module</div><div class="sr-desc">Enable drug-food interaction checking</div></div><div class="toggle on"><div class="knob"></div></div></div>
+                            <div class="setting-row"><div><div class="sr-label">Free Tier Limit</div><div class="sr-desc">Max combo checks per day for free users</div></div><input class="form-input" type="number" value="5" style="width: 80px;"></div>
+                            <div class="setting-row"><div><div class="sr-label">Evidence Required for Rules</div><div class="sr-desc">Minimum evidence level to show to users</div></div><select class="form-select"><option>All (including Unproven)</option><option>Partial and above</option><option>Moderate and above</option><option>Strong only</option></select></div>
+                        </div>
+
+                        <div class="content-card">
+                            <h3>Notifications</h3>
+                            <div class="setting-row"><div><div class="sr-label">FDA Recall Auto-Push</div><div class="sr-desc">Push food recall alerts to affected users</div></div><div class="toggle on"><div class="knob"></div></div></div>
+                            <div class="setting-row"><div><div class="sr-label">New Rule Notification</div><div class="sr-desc">Notify admins when new rules need review</div></div><div class="toggle on"><div class="knob"></div></div></div>
+                            <div class="setting-row"><div><div class="sr-label">API Failure Alert</div><div class="sr-desc">Alert admins on API connection failures</div></div><div class="toggle on"><div class="knob"></div></div></div>
+                        </div>
+
+                        <div class="content-card">
+                            <h3>Security</h3>
+                            <div class="setting-row"><div><div class="sr-label">Credential Encryption</div><div class="sr-desc">AES-256 encryption at rest</div></div><span class="badge ok">Active</span></div>
+                            <div class="setting-row"><div><div class="sr-label">Health Check Interval</div><div class="sr-desc">API connection verification frequency</div></div><select class="form-select"><option>Every 5 min</option><option selected>Every 15 min</option><option>Every hour</option></select></div>
+                            <div class="setting-row"><div><div class="sr-label">API Call Logging</div><div class="sr-desc">Store logs for debugging (7 days retention)</div></div><div class="toggle on"><div class="knob"></div></div></div>
+                            <div class="setting-row"><div><div class="sr-label">2FA Required for Admins</div><div class="sr-desc">Enforce two-factor authentication</div></div><div class="toggle on"><div class="knob"></div></div></div>
+                        </div>
+
+                        <div class="content-card">
+                            <h3 style="color: #dc2626;">Danger Zone</h3>
+                            <div class="setting-row"><div><div class="sr-label">Reset All Rules to Default</div><div class="sr-desc">Restore factory rules database</div></div><button class="btn danger btn sm">Reset</button></div>
+                            <div class="setting-row"><div><div class="sr-label">Purge All User Data</div><div class="sr-desc">Permanently delete all user meal history</div></div><button class="btn danger btn sm">Purge</button></div>
+                        </div>
+                    </div>
+
+                    <!-- ============ AUDIT LOG ============ -->
+                    <div class="app-screen" id="page-audit">
+                        <div class="page-header">
+                            <div><div class="page-title">Audit Log</div><div class="page-desc">Track all admin actions and system events</div></div>
+                            <div class="header-actions">
+                                <select class="form-select"><option>All Actions</option><option>Rule Changes</option><option>User Actions</option><option>API Events</option><option>Settings</option></select>
+                                <button class="btn secondary">&#128229; Export</button>
+                            </div>
+                        </div>
+
+                        <div class="content-card" style="padding: 0; overflow: hidden;">
+                            <table class="data-table">
+                                <thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Details</th><th>IP</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="font-size: 11px; color: #6b7280;">2026-06-07 14:32:01</td>
+                                        <td><span class="badge superadmin">Sourabh</span></td>
+                                        <td>Rule Updated</td>
+                                        <td style="font-size: 11px;">Changed #003 (Curd+Mango) severity: Caution &rarr; Warning</td>
+                                        <td style="font-size: 11px; color: #9ca3af;">192.168.1.x</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-size: 11px; color: #6b7280;">2026-06-07 14:15:44</td>
+                                        <td><span class="badge admin">Dr. Patel</span></td>
+                                        <td>Rules Added</td>
+                                        <td style="font-size: 11px;">Added 12 new nutrient blocking rules (#512-#523)</td>
+                                        <td style="font-size: 11px; color: #9ca3af;">10.0.0.x</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-size: 11px; color: #6b7280;">2026-06-07 12:05:22</td>
+                                        <td><span style="color: #dc2626; font-size: 11px;">SYSTEM</span></td>
+                                        <td>API Error</td>
+                                        <td style="font-size: 11px;">Nutritics connector: AUTH_FAILED (StackOne)</td>
+                                        <td style="font-size: 11px; color: #9ca3af;">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-size: 11px; color: #6b7280;">2026-06-07 09:00:00</td>
+                                        <td><span style="color: #059669; font-size: 11px;">SYSTEM</span></td>
+                                        <td>Auto Report</td>
+                                        <td style="font-size: 11px;">Weekly report generated: 47,291 checks, 92% safe rate</td>
+                                        <td style="font-size: 11px; color: #9ca3af;">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-size: 11px; color: #6b7280;">2026-06-06 22:14:11</td>
+                                        <td><span class="badge superadmin">Sourabh</span></td>
+                                        <td>Integration Changed</td>
+                                        <td style="font-size: 11px;">Switched FatSecret: Direct &rarr; StackOne</td>
+                                        <td style="font-size: 11px; color: #9ca3af;">192.168.1.x</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-size: 11px; color: #6b7280;">2026-06-06 18:30:55</td>
+                                        <td><span class="badge superadmin">Sourabh</span></td>
+                                        <td>Credential Viewed</td>
+                                        <td style="font-size: 11px;">Viewed OpenAI Whisper API key (masked)</td>
+                                        <td style="font-size: 11px; color: #9ca3af;">192.168.1.x</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-size: 11px; color: #6b7280;">2026-06-06 15:20:03</td>
+                                        <td><span class="badge admin">Dr. Patel</span></td>
+                                        <td>User Suspended</td>
+                                        <td style="font-size: 11px;">Suspended user #4521 (spam reports)</td>
+                                        <td style="font-size: 11px; color: #9ca3af;">10.0.0.x</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+                            <div style="font-size: 12px; color: #6b7280;">Showing latest 7 of 1,247 entries</div>
+                            <div style="display: flex; gap: 4px;">
+                                <button class="btn sm secondary">Prev</button>
+                                <button class="btn sm primary">1</button>
+                                <button class="btn sm secondary">2</button>
+                                <button class="btn sm secondary">3</button>
+                                <button class="btn sm secondary">Next</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(name) {
+            document.querySelectorAll('.app-screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('page-' + name).classList.add('active');
+
+            document.querySelectorAll('.app-sidebar a').forEach(a => a.classList.remove('active'));
+            const el = document.getElementById('sidebar-' + name);
+            if (el) el.classList.add('active');
+
+            document.querySelectorAll('.page-nav a').forEach(a => a.classList.remove('active'));
+            const map = { dashboard: 0, rules: 1, drugs: 2, users: 3, integrations: 4, reports: 5, settings: 6, audit: 7 };
+            const links = document.querySelectorAll('.page-nav a');
+            if (map[name] !== undefined && links[map[name]]) links[map[name]].classList.add('active');
+
+            const urlMap = {
+                dashboard: 'admin.foodguard.io/dashboard',
+                rules: 'admin.foodguard.io/rules',
+                drugs: 'admin.foodguard.io/drug-database',
+                users: 'admin.foodguard.io/users',
+                integrations: 'admin.foodguard.io/settings/integrations',
+                reports: 'admin.foodguard.io/reports',
+                settings: 'admin.foodguard.io/settings',
+                audit: 'admin.foodguard.io/audit-log'
+            };
+            document.getElementById('url-bar').innerHTML = '&#128274; ' + (urlMap[name] || 'admin.foodguard.io');
+        }
+    </script>
+</body>
+</html>

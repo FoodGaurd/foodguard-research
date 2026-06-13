@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodGuard — Research Portal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; }
+
+        /* Navigation */
+        .sidebar {
+            position: fixed; left: 0; top: 0; width: 280px; height: 100vh;
+            background: #1e293b; border-right: 1px solid #334155;
+            padding: 20px; overflow-y: auto; z-index: 100;
+        }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a {
+            display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px;
+            color: #cbd5e1; text-decoration: none; font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .sidebar nav a:hover, .sidebar nav a.active {
+            background: #334155; color: #22d3ee;
+        }
+        .sidebar nav a .icon { margin-right: 8px; }
+        .sidebar .section-label {
+            font-size: 0.7rem; color: #64748b; text-transform: uppercase;
+            letter-spacing: 1px; margin: 20px 0 8px 15px;
+        }
+
+        /* Main Content */
+        .main { margin-left: 280px; padding: 40px; max-width: 1100px; }
+
+        .hero {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+            border: 1px solid #334155; border-radius: 16px;
+            padding: 60px 40px; margin-bottom: 40px; text-align: center;
+        }
+        .hero h2 { font-size: 2.5rem; color: #22d3ee; margin-bottom: 12px; }
+        .hero p { font-size: 1.1rem; color: #94a3b8; max-width: 600px; margin: 0 auto 30px; }
+        .hero .stats {
+            display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+        }
+        .hero .stat { text-align: center; }
+        .hero .stat .num { font-size: 2rem; font-weight: 700; color: #f87171; }
+        .hero .stat .label { font-size: 0.8rem; color: #94a3b8; }
+
+        /* Cards Grid */
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 30px 0; }
+        .card {
+            background: #1e293b; border: 1px solid #334155; border-radius: 12px;
+            padding: 24px; transition: transform 0.2s, border-color 0.2s;
+        }
+        .card:hover { transform: translateY(-2px); border-color: #22d3ee; }
+        .card h3 { color: #22d3ee; font-size: 1.1rem; margin-bottom: 8px; }
+        .card p { color: #94a3b8; font-size: 0.9rem; line-height: 1.6; }
+        .card a { color: #22d3ee; text-decoration: none; font-size: 0.85rem; }
+        .card a:hover { text-decoration: underline; }
+        .card .badge {
+            display: inline-block; padding: 2px 8px; border-radius: 4px;
+            font-size: 0.7rem; font-weight: 600; margin-top: 12px;
+        }
+        .badge.done { background: #065f46; color: #6ee7b7; }
+        .badge.progress { background: #713f12; color: #fbbf24; }
+        .badge.todo { background: #3b0764; color: #c084fc; }
+
+        h2.section-title {
+            font-size: 1.4rem; color: #f1f5f9; margin: 40px 0 20px;
+            padding-bottom: 8px; border-bottom: 1px solid #334155;
+        }
+
+        .footer {
+            margin-top: 60px; padding: 20px; text-align: center;
+            color: #cbd5e1; font-size: 0.8rem; border-top: 1px solid #1e293b;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html" class="active"><span class="icon">&#127968;</span> Home / Overview</a>
+            <a href="science.html"><span class="icon">&#128300;</span> Scientific Evidence</a>
+            <a href="guidelines.html"><span class="icon">&#127973;</span> WHO / FDA / Medical</a>
+            <a href="competitors.html"><span class="icon">&#128202;</span> Market & Competitors</a>
+            <a href="ai-technology.html"><span class="icon">&#129302;</span> AI & Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html"><span class="icon">&#128451;</span> Data Sources & APIs</a>
+        </nav>
+
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html"><span class="icon">&#9889;</span> Features & How</a>
+            <a href="architecture.html"><span class="icon">&#128736;</span> Architecture & Diagrams</a>
+            <a href="wireframes.html"><span class="icon">&#128241;</span> UI/UX Wireframes</a>
+        </nav>
+
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html"><span class="icon">&#128203;</span> What We Need</a>
+            <a href="third-party-apis.html"><span class="icon">&#128268;</span> Third-Party APIs</a>
+            <a href="integration-strategy.html"><span class="icon">&#128279;</span> Integration Strategy</a>
+            (            <a href="app-wireframe/index.html"><span class="icon">&#128241;</span> App Wireframe</a>
+<a href="risks.html"><span class="icon">&#9888;</span> Risks & Legal</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <div class="hero">
+            <h2>FoodGuard Research</h2>
+            <p>Comprehensive research for building the world's first real-time food combination safety checker app.</p>
+            <div class="stats">
+                <div class="stat">
+                    <div class="num">600M</div>
+                    <div class="label">People sick from food annually (WHO)</div>
+                </div>
+                <div class="stat">
+                    <div class="num">420K</div>
+                    <div class="label">Deaths per year (WHO)</div>
+                </div>
+                <div class="stat">
+                    <div class="num">3.4M</div>
+                    <div class="label">Known food-drug interactions</div>
+                </div>
+                <div class="stat">
+                    <div class="num">0</div>
+                    <div class="label">Apps that check combos</div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Research Sections</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Scientific Evidence</h3>
+                <p>Proven harmful food combinations, Ayurvedic Viruddha Ahara validation, drug-food interactions, and evidence classification (Proven vs Traditional vs Myth).</p>
+                <a href="science.html">View Research &rarr;</a>
+                <br><span class="badge done">Complete</span>
+            </div>
+
+            <div class="card">
+                <h3>WHO / FDA / Medical Guidelines</h3>
+                <p>World Health Organization, FDA, CDC, EFSA, Codex Alimentarius, and respected medical institution guidelines on food safety and combinations.</p>
+                <a href="guidelines.html">View Guidelines &rarr;</a>
+                <br><span class="badge done">Complete</span>
+            </div>
+
+            <div class="card">
+                <h3>Market & Competitors</h3>
+                <p>$4.56B nutrition app market analysis, competitor feature gaps, blue ocean opportunity identification, and monetization strategies.</p>
+                <a href="competitors.html">View Analysis &rarr;</a>
+                <br><span class="badge done">Complete</span>
+            </div>
+
+            <div class="card">
+                <h3>AI & Food Detection</h3>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+                <p>Image recognition models (YOLOv8, ConvNeXt, ViT), datasets (Khana, Food-101), real-time camera feasibility, on-device inference, and multi-dish detection.</p>
+                <a href="ai-technology.html">View Technology &rarr;</a>
+                <br><span class="badge done">Complete</span>
+            </div>
+
+            <div class="card">
+                <h3>Data Sources & APIs</h3>
+                <p>USDA FoodData Central, Open Food Facts, FooDrugs, DDID, allergen databases, and nutrition APIs for app development.</p>
+                <a href="data-sources.html">View Sources &rarr;</a>
+                <br><span class="badge done">Complete</span>
+            </div>
+
+            <div class="card">
+                <h3>Expanded Vision</h3>
+                <p>From safety checker to complete food health companion. AI-first architecture, nutrition insights, meal suggestions, health reports, streaks, grocery lists, family dashboard.</p>
+                <a href="expanded-vision.html">View Vision &rarr;</a>
+                <br><span class="badge done">Complete</span>
+            </div>
+
+            <div class="card">
+                <h3>Features & How</h3>
+                <p>All four input modes (Photo, Text, Voice, Camera), risk assessment engine, alert system, and feature roadmap with implementation approach.</p>
+                <a href="features.html">View Features &rarr;</a>
+                <br><span class="badge done">Complete</span>
+            </div>
+
+            <div class="card">
+                <h3>Architecture & Diagrams</h3>
+                <p>System architecture, data flow diagrams, AI pipeline, food identification flow, risk assessment engine, and tech stack diagrams.</p>
+                <a href="architecture.html">View Diagrams &rarr;</a>
+                <br><span class="badge done">Complete</span>
+            </div>
+
+            <div class="card">
+                <h3>UI/UX Wireframes</h3>
+                <p>Mobile app screens, live camera AR overlay, alert designs, onboarding flow, and web dashboard wireframes.</p>
+                <a href="wireframes.html">View Wireframes &rarr;</a>
+                <br><span class="badge done">Complete</span>
+            </div>
+
+            <div class="card">
+                <h3>What We Need</h3>
+                <p>Complete requirements list — data, technology, team, infrastructure, budget estimates, and timeline.</p>
+                <a href="requirements.html">View Requirements &rarr;</a>
+                <br><span class="badge done">Complete</span>
+            </div>
+
+            <div class="card">
+                <h3>Third-Party APIs</h3>
+                <p>Complete inventory of all 19 external APIs needed — endpoints, pricing, rate limits, authentication, and exactly what each one is used for. Cost summary: ~$8/month for MVP.</p>
+                <a href="third-party-apis.html">View APIs &rarr;</a>
+                <br><span class="badge done">Complete</span>
+            </div>
+
+            <div class="card">
+                <h3>Integration Strategy</h3>
+                <p>Flexible per-connector routing: Direct API (primary) + StackOne (optional). Admin Settings page wireframe with per-connector toggle, credential management, health monitoring.</p>
+                <a href="integration-strategy.html">View Strategy &rarr;</a>
+            <a href="project-phases.html">&#128197; Project Phases &amp; Releases</a>
+                <br><span class="badge done">Complete</span>
+            </div>
+
+            <div class="card">
+                <h3>App Wireframe Prototype</h3>
+                <p>Clickable light-theme prototype of the actual FoodGuard app. Mobile (8 screens) + Web (6 screens) with working navigation and realistic UI.</p>
+                <a href="app-wireframe/index.html">Launch Prototype &rarr;</a>
+                <br><span class="badge done">Complete</span>
+            </div>
+
+            <div class="card">
+                <h3>Risks & Legal</h3>
+                <p>Medical liability, FDA compliance, AI accuracy risks, cultural sensitivity, and mitigation strategies.</p>
+                <a href="risks.html">View Risks &rarr;</a>
+                <br><span class="badge done">Complete</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            FoodGuard Research Portal &mdash; June 2026 &mdash; All sources authenticated and cited
+        </div>
+    </div>
+</body>
+</html>

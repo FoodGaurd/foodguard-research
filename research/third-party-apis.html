@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Third-Party APIs — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1100px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        h4 { color: #94a3b8; font-size: 1rem; margin: 20px 0 10px; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; vertical-align: top; }
+        tr:hover { background: #1e293b; }
+        a { color: #22d3ee; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .api-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin: 15px 0; }
+        .api-card h4 { color: #22d3ee; margin: 0 0 5px; font-size: 1.1rem; }
+        .api-card .url { color: #6ee7b7; font-family: monospace; font-size: 0.82rem; margin-bottom: 8px; word-break: break-all; }
+        .api-card .meta { display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+        .api-card .tag { padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: 600; }
+        .tag.free { background: #065f46; color: #6ee7b7; }
+        .tag.paid { background: #713f12; color: #fbbf24; }
+        .tag.research { background: #3b0764; color: #c084fc; }
+        .tag.mvp { background: #7f1d1d; color: #fca5a5; }
+        .tag.v2 { background: #1e3a5f; color: #93c5fd; }
+        .tag.v3 { background: #334155; color: #94a3b8; }
+        .api-card .details { color: #94a3b8; font-size: 0.85rem; line-height: 1.7; }
+        .api-card .use-for { background: #0f172a; border-radius: 6px; padding: 8px 12px; margin-top: 10px; font-size: 0.82rem; color: #cbd5e1; }
+        .api-card .use-for strong { color: #fbbf24; }
+        .api-card .links { margin-top: 10px; font-size: 0.82rem; }
+
+        .cost-summary { background: #1e293b; border: 2px solid #22d3ee; border-radius: 12px; padding: 24px; margin: 25px 0; }
+        .cost-summary h4 { color: #22d3ee; margin-bottom: 15px; font-size: 1.1rem; }
+        .cost-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #0f172a; font-size: 0.85rem; }
+        .cost-row .label { color: #cbd5e1; }
+        .cost-row .amount { color: #6ee7b7; font-weight: 600; font-family: monospace; }
+        .cost-row.total { border-top: 2px solid #334155; margin-top: 5px; padding-top: 10px; }
+        .cost-row.total .label { color: #22d3ee; font-weight: 700; }
+        .cost-row.total .amount { color: #22d3ee; font-size: 1rem; }
+
+        .diagram { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 30px; margin: 20px 0; text-align: center; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout h4 { color: #f1f5f9; margin-bottom: 8px; }
+        .callout p { margin: 0; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market & Competitors</a>
+            <a href="ai-technology.html">&#129302; AI & Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources & APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features & How</a>
+            <a href="architecture.html">&#128736; Architecture & Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html">&#128203; What We Need</a>
+            <a href="third-party-apis.html" class="active">&#128268; Third-Party APIs</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html">&#9888; Risks & Legal</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>Third-Party APIs — Complete Inventory</h2>
+        <p>Every external API and data source FoodGuard needs, with endpoints, pricing, rate limits, data coverage, and exactly what we use each one for. Organized by function, prioritized by release phase.</p>
+
+        <!-- OVERVIEW DIAGRAM -->
+        <div class="diagram">
+            <h4 style="color: #22d3ee; text-align: left; margin-bottom: 15px;">API Integration Map</h4>
+            <svg width="750" height="380" viewBox="0 0 750 380">
+                <!-- Center: FoodGuard -->
+                <rect x="275" y="150" width="200" height="70" rx="12" fill="#1e3a5f" stroke="#22d3ee" stroke-width="2.5"/>
+                <text x="375" y="180" text-anchor="middle" fill="#22d3ee" font-size="16" font-weight="bold">FoodGuard</text>
+                <text x="375" y="200" text-anchor="middle" fill="#94a3b8" font-size="10">Backend API Server</text>
+
+                <!-- Food & Nutrition APIs (top left) -->
+                <rect x="10" y="10" width="140" height="35" rx="6" fill="#065f46" stroke="#6ee7b7" stroke-width="1"/>
+                <text x="80" y="32" text-anchor="middle" fill="#e2e8f0" font-size="9">USDA FoodData</text>
+                <line x1="150" y1="27" x2="275" y2="165" stroke="#6ee7b7" stroke-width="1" opacity="0.5"/>
+
+                <rect x="10" y="55" width="140" height="35" rx="6" fill="#065f46" stroke="#6ee7b7" stroke-width="1"/>
+                <text x="80" y="77" text-anchor="middle" fill="#e2e8f0" font-size="9">Open Food Facts</text>
+                <line x1="150" y1="72" x2="275" y2="170" stroke="#6ee7b7" stroke-width="1" opacity="0.5"/>
+
+                <rect x="10" y="100" width="140" height="35" rx="6" fill="#065f46" stroke="#6ee7b7" stroke-width="1"/>
+                <text x="80" y="122" text-anchor="middle" fill="#e2e8f0" font-size="9">FatSecret API</text>
+                <line x1="150" y1="117" x2="275" y2="175" stroke="#6ee7b7" stroke-width="1" opacity="0.5"/>
+
+                <text x="80" y="155" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">Food &amp; Nutrition</text>
+
+                <!-- Drug Interaction APIs (top right) -->
+                <rect x="600" y="10" width="140" height="35" rx="6" fill="#7f1d1d" stroke="#f87171" stroke-width="1"/>
+                <text x="670" y="32" text-anchor="middle" fill="#e2e8f0" font-size="9">FDA DailyMed</text>
+                <line x1="600" y1="27" x2="475" y2="165" stroke="#f87171" stroke-width="1" opacity="0.5"/>
+
+                <rect x="600" y="55" width="140" height="35" rx="6" fill="#7f1d1d" stroke="#f87171" stroke-width="1"/>
+                <text x="670" y="77" text-anchor="middle" fill="#e2e8f0" font-size="9">DDID Database</text>
+                <line x1="600" y1="72" x2="475" y2="170" stroke="#f87171" stroke-width="1" opacity="0.5"/>
+
+                <rect x="600" y="100" width="140" height="35" rx="6" fill="#7f1d1d" stroke="#f87171" stroke-width="1"/>
+                <text x="670" y="122" text-anchor="middle" fill="#e2e8f0" font-size="9">RxNorm (NIH)</text>
+                <line x1="600" y1="117" x2="475" y2="175" stroke="#f87171" stroke-width="1" opacity="0.5"/>
+
+                <text x="670" y="155" text-anchor="middle" fill="#f87171" font-size="10" font-weight="bold">Drug Interactions</text>
+
+                <!-- AI/ML APIs (bottom left) -->
+                <rect x="10" y="260" width="140" height="35" rx="6" fill="#713f12" stroke="#fbbf24" stroke-width="1"/>
+                <text x="80" y="282" text-anchor="middle" fill="#e2e8f0" font-size="9">Google ML Kit</text>
+                <line x1="150" y1="277" x2="275" y2="200" stroke="#fbbf24" stroke-width="1" opacity="0.5"/>
+
+                <rect x="10" y="305" width="140" height="35" rx="6" fill="#713f12" stroke="#fbbf24" stroke-width="1"/>
+                <text x="80" y="327" text-anchor="middle" fill="#e2e8f0" font-size="9">OpenAI Whisper</text>
+                <line x1="150" y1="322" x2="275" y2="205" stroke="#fbbf24" stroke-width="1" opacity="0.5"/>
+
+                <rect x="10" y="350" width="140" height="22" rx="6" fill="#334155" stroke="#64748b" stroke-width="1"/>
+                <text x="80" y="365" text-anchor="middle" fill="#94a3b8" font-size="8">Cloud Vision (fallback)</text>
+
+                <text x="80" y="252" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">AI / ML</text>
+
+                <!-- Infrastructure APIs (bottom right) -->
+                <rect x="600" y="260" width="140" height="35" rx="6" fill="#3b0764" stroke="#c084fc" stroke-width="1"/>
+                <text x="670" y="282" text-anchor="middle" fill="#e2e8f0" font-size="9">Firebase Auth + FCM</text>
+                <line x1="600" y1="277" x2="475" y2="200" stroke="#c084fc" stroke-width="1" opacity="0.5"/>
+
+                <rect x="600" y="305" width="140" height="35" rx="6" fill="#3b0764" stroke="#c084fc" stroke-width="1"/>
+                <text x="670" y="327" text-anchor="middle" fill="#e2e8f0" font-size="9">Sentry + Analytics</text>
+                <line x1="600" y1="322" x2="475" y2="205" stroke="#c084fc" stroke-width="1" opacity="0.5"/>
+
+                <rect x="600" y="350" width="140" height="22" rx="6" fill="#334155" stroke="#64748b" stroke-width="1"/>
+                <text x="670" y="365" text-anchor="middle" fill="#94a3b8" font-size="8">RevenueCat (subs)</text>
+
+                <text x="670" y="252" text-anchor="middle" fill="#c084fc" font-size="10" font-weight="bold">Infrastructure</text>
+
+                <!-- Safety Alerts (bottom center) -->
+                <rect x="290" y="280" width="170" height="30" rx="6" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1"/>
+                <text x="375" y="300" text-anchor="middle" fill="#93c5fd" font-size="9">OpenFDA Recalls + EFSA RASFF</text>
+                <line x1="375" y1="280" x2="375" y2="220" stroke="#60a5fa" stroke-width="1" opacity="0.5"/>
+                <text x="375" y="325" text-anchor="middle" fill="#60a5fa" font-size="10" font-weight="bold">Safety Alerts (V2)</text>
+            </svg>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: FOOD & NUTRITION -->
+        <!-- ============================================================ -->
+        <h3>1. Food & Nutrition APIs</h3>
+
+        <div class="api-card">
+            <h4>USDA FoodData Central API <span class="tag mvp">MVP</span> <span class="tag free">FREE</span></h4>
+            <div class="url">https://api.nal.usda.gov/fdc/v1/</div>
+            <div class="meta">
+                <span class="tag free">Free API key</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">REST</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">JSON</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">400K+ foods</span>
+            </div>
+            <div class="details">
+                <strong>Data coverage:</strong> 400,000+ food entries. Foundation Foods (~8,000) with 150+ nutrients each — gold standard. Branded Foods (~380,000) from product labels with 15-20 nutrients.<br>
+                <strong>Rate limits:</strong> DEMO_KEY = 30 req/hour. Signed key = 1,000 req/hour.<br>
+                <strong>Authentication:</strong> API key (query parameter <code>api_key</code>)<br>
+                <strong>Key endpoints:</strong><br>
+                &bull; <code>GET /fdc/v1/food/{fdcId}</code> — single food by ID<br>
+                &bull; <code>GET /fdc/v1/foods/search?query=chicken</code> — search foods<br>
+                &bull; <code>POST /fdc/v1/foods</code> — batch retrieve multiple foods by ID<br>
+                &bull; <code>GET /fdc/v1/foods/list</code> — paginated list with filters<br>
+                <strong>License:</strong> Public domain. No restrictions on commercial use.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Nutrient profiles of ingredients, nutrient interaction calculations (iron-calcium, tannin-iron), calorie data, micronutrient content for blocking/boosting alerts.
+            </div>
+            <div class="links">
+                <a href="https://fdc.nal.usda.gov/api-guide/" target="_blank">API Guide</a> &bull;
+                <a href="https://fdc.nal.usda.gov/api-spec/fdc_api.html" target="_blank">OpenAPI Spec</a> &bull;
+                <a href="https://fdc.nal.usda.gov/api-key-signup/" target="_blank">Get API Key</a>
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>Open Food Facts API <span class="tag mvp">MVP</span> <span class="tag free">FREE</span></h4>
+            <div class="url">https://world.openfoodfacts.org/api/v2/</div>
+            <div class="meta">
+                <span class="tag free">No key needed</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">REST</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">2.8M products</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">150 countries</span>
+            </div>
+            <div class="details">
+                <strong>Data coverage:</strong> 2.8 million packaged food products from 150+ countries. Includes: barcode, name, ingredients list, allergens, nutrition facts, additives, Nutri-Score, NOVA group, images.<br>
+                <strong>Rate limits:</strong> No hard limit but requests should include User-Agent header. Be reasonable.<br>
+                <strong>Authentication:</strong> None required. Set <code>User-Agent</code> to your app name.<br>
+                <strong>Key endpoints:</strong><br>
+                &bull; <code>GET /api/v2/product/{barcode}</code> — product by barcode<br>
+                &bull; <code>GET /cgi/search.pl?search_terms=nutella&json=1</code> — search<br>
+                &bull; <code>GET /api/v2/search?allergens_tags=en:milk</code> — filter by allergen<br>
+                <strong>License:</strong> Open Database License (ODbL). Free for commercial use with attribution.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Barcode scanning (packaged food lookup), ingredient lists for packaged items, allergen detection, additive warnings.
+            </div>
+            <div class="links">
+                <a href="https://world.openfoodfacts.org/" target="_blank">Website</a> &bull;
+                <a href="https://wiki.openfoodfacts.org/API" target="_blank">API Docs</a>
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>FatSecret Platform API <span class="tag mvp">MVP</span> <span class="tag free">FREE tier</span></h4>
+            <div class="url">https://platform.fatsecret.com/rest/server.api</div>
+            <div class="meta">
+                <span class="tag free">Free (5,000 calls/day)</span>
+                <span class="tag paid">Premium plans available</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">OAuth 1.0</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">10 allergens</span>
+            </div>
+            <div class="details">
+                <strong>Data coverage:</strong> Comprehensive food database. 10 allergen categories: Egg, Fish, Gluten, Lactose, Milk, Nuts, Peanuts, Sesame, Shellfish, Soy.<br>
+                <strong>Rate limits:</strong> Free = 5,000 calls/day. Premier = higher limits.<br>
+                <strong>Authentication:</strong> OAuth 1.0a (consumer key + secret)<br>
+                <strong>Key endpoints:</strong><br>
+                &bull; <code>foods.search</code> — search food database<br>
+                &bull; <code>food.get.v4</code> — detailed food with allergens<br>
+                &bull; <code>recipe.search</code> — search recipes<br>
+                <strong>Used by:</strong> 50,000+ developers, 700M+ calls/month globally.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Food search autocomplete, allergen information per food item, recipe ingredient decomposition.
+            </div>
+            <div class="links">
+                <a href="https://platform.fatsecret.com/platform-api" target="_blank">Developer Portal</a>
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>Nutritics API <span class="tag v2">V2</span> <span class="tag paid">PAID</span></h4>
+            <div class="url">https://api.nutritics.com/</div>
+            <div class="meta">
+                <span class="tag paid">Custom pricing</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">REST</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">1M+ foods</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">14 EU allergens</span>
+            </div>
+            <div class="details">
+                <strong>Data coverage:</strong> 1 million+ foods. Full 14 EU-mandated allergen coverage (celery, cereals/gluten, crustaceans, eggs, fish, lupin, milk, molluscs, mustard, nuts, peanuts, sesame, soy, sulphites). Real-time nutrition calculation engine.<br>
+                <strong>Authentication:</strong> API key + OAuth2<br>
+                <strong>Format:</strong> HTTP REST, GET + POST, JSON responses.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> EU market compliance (14 allergens mandatory), restaurant/canteen B2B integrations, premium nutrition analysis.
+            </div>
+            <div class="links">
+                <a href="https://www.nutritics.com/en/product/food-data-api/" target="_blank">API Info</a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: DRUG-FOOD INTERACTIONS -->
+        <!-- ============================================================ -->
+        <h3>2. Drug-Food Interaction APIs & Databases</h3>
+
+        <div class="api-card">
+            <h4>FDA DailyMed API <span class="tag mvp">MVP</span> <span class="tag free">FREE</span></h4>
+            <div class="url">https://dailymed.nlm.nih.gov/dailymed/services/</div>
+            <div class="meta">
+                <span class="tag free">Free, no key needed</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">REST</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">XML + JSON</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">Official FDA labels</span>
+            </div>
+            <div class="details">
+                <strong>Data coverage:</strong> All FDA-approved drug product labels (SPL format). Contains official food interaction warnings, contraindications, clinical pharmacology sections describing food effects.<br>
+                <strong>Rate limits:</strong> Reasonable use. No published hard limit.<br>
+                <strong>Key endpoints:</strong><br>
+                &bull; <code>GET /v2/spls.json?drug_name=atorvastatin</code> — search drugs<br>
+                &bull; <code>GET /v2/spls/{setid}.json</code> — full drug label<br>
+                &bull; SPL sections include: Drug Interactions, Food Effects, Clinical Pharmacology<br>
+                <strong>Ground truth:</strong> This is the definitive source for drug-food interaction validation.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Ground-truth drug-food interaction data, official FDA warnings, validation of DDID/FooDrugs data, drug label text for user-facing alerts.
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>RxNorm API (NLM/NIH) <span class="tag mvp">MVP</span> <span class="tag free">FREE</span></h4>
+            <div class="url">https://rxnav.nlm.nih.gov/REST/</div>
+            <div class="meta">
+                <span class="tag free">Free, no key needed</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">REST</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">Drug normalization</span>
+            </div>
+            <div class="details">
+                <strong>Data coverage:</strong> Standardized drug naming system. Maps brand names to generic names, ingredients, drug classes. Essential for normalizing user's medication input ("Lipitor" → "atorvastatin").<br>
+                <strong>Rate limits:</strong> 20 requests/second<br>
+                <strong>Key endpoints:</strong><br>
+                &bull; <code>GET /REST/drugs.json?name=lipitor</code> — drug name search<br>
+                &bull; <code>GET /REST/rxcui/{rxcui}/related.json?tty=IN</code> — active ingredients<br>
+                &bull; <code>GET /REST/interaction/list.json?rxcuis=...</code> — drug interactions<br>
+                &bull; <code>GET /REST/spellingsuggestions.json?name=...</code> — spelling corrections
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Drug name normalization (brand → generic), medication autocomplete, active ingredient lookup, drug class identification for interaction rules.
+            </div>
+            <div class="links">
+                <a href="https://lhncbc.nlm.nih.gov/RxNav/APIs/RxNormAPIs.html" target="_blank">API Docs</a>
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>DDID — Diet-Drug Interactions Database <span class="tag mvp">MVP</span> <span class="tag free">PUBLIC</span></h4>
+            <div class="meta">
+                <span class="tag free">Public web platform</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">23,950 interactions</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">1,338 foods × 1,516 drugs</span>
+            </div>
+            <div class="details">
+                <strong>Data coverage:</strong> 23,950 documented diet-drug interaction records. Maps 1,338 foods/herbs against 1,516 widely-used drugs. Includes interaction mechanisms and severity.<br>
+                <strong>Access:</strong> Web platform with visualization tools. Data extraction needed for integration (web scraping or direct academic collaboration).<br>
+                <strong>Note:</strong> No formal REST API. Data needs to be ETL'd into our database.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Primary drug-food interaction reference. Fed to AI as context for richer analysis. Cached results auto-populate knowledge base.
+            </div>
+            <div class="links">
+                <a href="https://academic.oup.com/bib/article/25/3/bbae212/7665589" target="_blank">Paper (Oxford Academic)</a>
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>FooDrugs Database <span class="tag mvp">MVP</span> <span class="tag research">RESEARCH</span></h4>
+            <div class="meta">
+                <span class="tag research">Research access</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">3.4M interactions</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">NLP-extracted + molecular</span>
+            </div>
+            <div class="details">
+                <strong>Data coverage:</strong> 3,430,062 potential food-drug interactions. Two sources:<br>
+                &bull; 1,108,429 extracted from scientific documents via NLP pipeline<br>
+                &bull; 2,321,633 inferred from molecular similarity (gene expression alterations)<br>
+                <strong>Access:</strong> Academic/research. May need collaboration agreement or licensing.<br>
+                <strong>Note:</strong> Largest FDI database. Many interactions are "potential" (inferred) not "confirmed" — need confidence scoring.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Expanding beyond DDID's curated set. Flag high-confidence inferred interactions. Research validation layer.
+            </div>
+            <div class="links">
+                <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10640380/" target="_blank">Paper (PMC)</a>
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>FARFOOD Database <span class="tag v2">V2</span> <span class="tag research">RESEARCH</span></h4>
+            <div class="meta">
+                <span class="tag research">Research access (2024)</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">Molecular-level</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">Food compound × drug</span>
+            </div>
+            <div class="details">
+                <strong>Data coverage:</strong> Maps specific molecules/compounds within foods to drug interactions. More granular than whole-food databases — identifies exactly which compound (e.g., furanocoumarins in grapefruit) causes interaction.<br>
+                <strong>Access:</strong> Research publication, 2024. Academic collaboration needed.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Advanced "why" explanations ("Grapefruit contains furanocoumarins which block CYP3A4..."), finding safe food alternatives that lack the problematic compound.
+            </div>
+            <div class="links">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12645732/" target="_blank">Paper (PMC)</a>
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>OpenFDA API <span class="tag v2">V2</span> <span class="tag free">FREE</span></h4>
+            <div class="url">https://api.fda.gov/</div>
+            <div class="meta">
+                <span class="tag free">Free (API key optional)</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">REST</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">Drug events + Recalls</span>
+            </div>
+            <div class="details">
+                <strong>Data coverage:</strong> Drug adverse event reports, drug labeling, food recalls, food enforcement actions.<br>
+                <strong>Rate limits:</strong> No key = 40 req/min. With key = 240 req/min.<br>
+                <strong>Key endpoints:</strong><br>
+                &bull; <code>GET /drug/label.json?search=openfda.brand_name:"lipitor"</code> — drug labels<br>
+                &bull; <code>GET /food/enforcement.json?search=status:"ongoing"</code> — active food recalls<br>
+                &bull; <code>GET /drug/event.json</code> — adverse event reports
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Real-time food recall alerts, drug adverse event data, supplementary drug labeling information.
+            </div>
+            <div class="links">
+                <a href="https://open.fda.gov/apis/" target="_blank">OpenFDA API</a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: AI / ML -->
+        <!-- ============================================================ -->
+        <h3>3. AI / Machine Learning APIs</h3>
+
+        <div class="api-card">
+            <h4>Google ML Kit <span class="tag mvp">MVP</span> <span class="tag free">FREE</span></h4>
+            <div class="meta">
+                <span class="tag free">Free (on-device)</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">iOS + Android SDK</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">Object detection + OCR + Barcode</span>
+            </div>
+            <div class="details">
+                <strong>Capabilities:</strong> On-device object detection and tracking, barcode scanning (all formats), text recognition (OCR for menu scanning), image labeling. All runs locally — no cloud calls needed.<br>
+                <strong>Integration:</strong> Flutter via <code>google_mlkit_object_detection</code>, <code>google_mlkit_barcode_scanning</code>, <code>google_mlkit_text_recognition</code> packages.<br>
+                <strong>Performance:</strong> Real-time on modern devices. No latency from network calls.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Barcode scanning (Open Food Facts lookup), menu text recognition (OCR), base object detection before our custom food model classifies.
+            </div>
+            <div class="links">
+                <a href="https://developers.google.com/ml-kit" target="_blank">ML Kit Docs</a>
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>OpenAI Whisper API <span class="tag mvp">MVP</span> <span class="tag paid">PAID</span></h4>
+            <div class="url">https://api.openai.com/v1/audio/transcriptions</div>
+            <div class="meta">
+                <span class="tag paid">$0.006 / minute</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">REST</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">99 languages</span>
+            </div>
+            <div class="details">
+                <strong>Capabilities:</strong> Speech-to-text in 99 languages including Hindi, Tamil, Telugu, Bengali, Marathi. Best accuracy among STT services. Handles accented English, code-switching (Hindi-English mix).<br>
+                <strong>On-device option:</strong> Whisper.cpp or whisper-rs can run Whisper small/medium models on-device (no API call needed). Slightly lower accuracy but works offline.<br>
+                <strong>Rate limits:</strong> Standard OpenAI rate limits (50 RPM for free tier).<br>
+                <strong>Authentication:</strong> Bearer token (OpenAI API key).
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Voice input mode. User speaks food names → transcription → NLP food entity extraction. Cloud API for high accuracy, on-device for offline mode.
+            </div>
+            <div class="links">
+                <a href="https://platform.openai.com/docs/guides/speech-to-text" target="_blank">Whisper API Docs</a>
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>Google Cloud Vision API <span class="tag mvp">MVP</span> <span class="tag paid">PAID</span></h4>
+            <div class="url">https://vision.googleapis.com/v1/images:annotate</div>
+            <div class="meta">
+                <span class="tag paid">$1.50 / 1,000 images</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">REST</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">Server-side fallback</span>
+            </div>
+            <div class="details">
+                <strong>Capabilities:</strong> Image classification, object detection, label detection, OCR. Pre-trained on massive dataset. Good general food recognition. Not food-specialized but reliable as fallback when our custom on-device model has low confidence.<br>
+                <strong>Rate limits:</strong> 1,800 req/min<br>
+                <strong>Authentication:</strong> Google Cloud API key or service account<br>
+                <strong>First 1,000 images/month free.</strong>
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Server-side fallback when on-device YOLO model confidence is &lt;70%. Secondary validation of food identification. OCR for packaged food labels.
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>Google Speech-to-Text API <span class="tag mvp">MVP</span> <span class="tag paid">PAID (alternative to Whisper)</span></h4>
+            <div class="url">https://speech.googleapis.com/v1/speech:recognize</div>
+            <div class="meta">
+                <span class="tag paid">$0.006 / 15 seconds</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">REST + gRPC</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">125+ languages</span>
+            </div>
+            <div class="details">
+                <strong>Capabilities:</strong> Real-time streaming transcription, 125+ languages, speaker diarization, automatic punctuation, word-level timestamps. Better for real-time streaming than Whisper API.<br>
+                <strong>Streaming:</strong> Supports real-time audio streaming via gRPC — user speaks and sees words appear instantly.<br>
+                <strong>First 60 minutes/month free.</strong>
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Alternative to Whisper. Better for real-time streaming voice input. Can be used alongside Whisper (streaming for UX, Whisper for accuracy).
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>Google Translate API <span class="tag v2">V2</span> <span class="tag paid">PAID</span></h4>
+            <div class="url">https://translation.googleapis.com/language/translate/v2</div>
+            <div class="meta">
+                <span class="tag paid">$20 / 1M characters</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">100+ languages</span>
+            </div>
+            <div class="details">
+                <strong>Capabilities:</strong> Text translation, language detection, glossary support for domain-specific terms.<br>
+                <strong>Food context:</strong> Custom glossary can ensure "dal" stays "dal" instead of being translated, while UI text gets properly translated.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Multi-language UI translation, food name translation for cross-cultural database matching, regional food name → English standardization.
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: AUTH & INFRASTRUCTURE -->
+        <!-- ============================================================ -->
+        <h3>4. Authentication & Infrastructure APIs</h3>
+
+        <div class="api-card">
+            <h4>Firebase Authentication <span class="tag mvp">MVP</span> <span class="tag free">FREE</span></h4>
+            <div class="meta">
+                <span class="tag free">Free up to 10K verifications/mo</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">iOS + Android + Web SDK</span>
+            </div>
+            <div class="details">
+                <strong>Methods:</strong> Email/password, Google Sign-In, Apple Sign-In, Phone OTP, Anonymous auth.<br>
+                <strong>Free tier:</strong> 10,000 phone verifications/month. Unlimited email/social.<br>
+                <strong>Flutter integration:</strong> <code>firebase_auth</code> package. Well-documented, battle-tested.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> User registration, login, session management. Social login for frictionless onboarding. Phone OTP for Indian market (primary auth method).
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>Firebase Cloud Messaging (FCM) <span class="tag mvp">MVP</span> <span class="tag free">FREE</span></h4>
+            <div class="meta">
+                <span class="tag free">Free (unlimited)</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">Push notifications</span>
+            </div>
+            <div class="details">
+                <strong>Capabilities:</strong> Push notifications to iOS, Android, Web. Topic messaging, device group messaging, rich notifications with images.<br>
+                <strong>No cost limits.</strong> Entirely free regardless of scale.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Food recall alerts (FDA/EFSA), medication reminder notifications, meal check reminders, new feature announcements.
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>Sentry <span class="tag mvp">MVP</span> <span class="tag free">FREE tier</span></h4>
+            <div class="url">https://sentry.io/</div>
+            <div class="meta">
+                <span class="tag free">Free: 5K events/mo</span>
+                <span class="tag paid">Team: $26/mo</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">Error tracking</span>
+            </div>
+            <div class="details">
+                <strong>Capabilities:</strong> Real-time error tracking, crash reporting, performance monitoring. Flutter SDK, Next.js SDK, Python SDK available. Stack traces, breadcrumbs, user context.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Crash reporting, error tracking, performance monitoring across all platforms (mobile + web + backend).
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>RevenueCat <span class="tag mvp">MVP</span> <span class="tag free">FREE tier</span></h4>
+            <div class="url">https://api.revenuecat.com/v1/</div>
+            <div class="meta">
+                <span class="tag free">Free up to $2.5K MRR</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">iOS + Android + Web</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">Subscription management</span>
+            </div>
+            <div class="details">
+                <strong>Capabilities:</strong> In-app subscription management across iOS, Android, and web. Handles receipt validation, entitlement checking, analytics, A/B testing of pricing. Single SDK for all platforms.<br>
+                <strong>Flutter:</strong> <code>purchases_flutter</code> package.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Managing Free/Premium/Family subscription tiers. Paywall management. Cross-platform subscription sync.
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>Mixpanel / Amplitude <span class="tag mvp">MVP</span> <span class="tag free">FREE tier</span></h4>
+            <div class="meta">
+                <span class="tag free">Free: 20M events/mo (Mixpanel)</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">Product analytics</span>
+            </div>
+            <div class="details">
+                <strong>Capabilities:</strong> User behavior tracking, funnel analysis, retention, cohort analysis. Event-based analytics. Flutter + Web + Backend SDKs.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Tracking which input mode users prefer, most common food combinations checked, alert engagement rate, conversion funnel (free → premium).
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: FOOD SAFETY ALERTS -->
+        <!-- ============================================================ -->
+        <h3>5. Food Safety Alert APIs</h3>
+
+        <div class="api-card">
+            <h4>OpenFDA — Food Recall & Enforcement <span class="tag v2">V2</span> <span class="tag free">FREE</span></h4>
+            <div class="url">https://api.fda.gov/food/enforcement.json</div>
+            <div class="meta">
+                <span class="tag free">Free</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">REST</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">US food recalls</span>
+            </div>
+            <div class="details">
+                <strong>Data:</strong> All FDA food recall and enforcement actions. Includes: product description, reason for recall, distribution area, classification (Class I/II/III).<br>
+                <strong>Rate limits:</strong> 240 req/min with API key.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> Push alerts when a food product user has scanned/consumed is recalled. "The Romaine lettuce you had yesterday has been recalled due to E.coli."
+            </div>
+        </div>
+
+        <div class="api-card">
+            <h4>EFSA RASFF Portal <span class="tag v2">V2</span> <span class="tag free">FREE</span></h4>
+            <div class="meta">
+                <span class="tag free">Public data</span>
+                <span class="tag" style="background:#334155;color:#94a3b8;">EU food alerts</span>
+            </div>
+            <div class="details">
+                <strong>Data:</strong> EU Rapid Alert System for Food and Feed. Reports on food safety issues: contamination, undeclared allergens, foreign bodies, border rejections.<br>
+                <strong>Access:</strong> RSS feed + downloadable data. No formal REST API — needs scraping or RSS integration.
+            </div>
+            <div class="use-for">
+                <strong>We use for:</strong> EU market food safety alerts. Push notifications for recalled/contaminated products.
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- COST SUMMARY -->
+        <!-- ============================================================ -->
+        <h3>6. Cost Summary</h3>
+
+        <div class="cost-summary">
+            <h4>MVP Monthly API Costs (Estimated at 10K users)</h4>
+            <div class="cost-row"><span class="label">USDA FoodData Central</span><span class="amount">$0</span></div>
+            <div class="cost-row"><span class="label">Open Food Facts</span><span class="amount">$0</span></div>
+            <div class="cost-row"><span class="label">FatSecret (free tier)</span><span class="amount">$0</span></div>
+            <div class="cost-row"><span class="label">FDA DailyMed</span><span class="amount">$0</span></div>
+            <div class="cost-row"><span class="label">RxNorm (NIH)</span><span class="amount">$0</span></div>
+            <div class="cost-row"><span class="label">Google ML Kit (on-device)</span><span class="amount">$0</span></div>
+            <div class="cost-row"><span class="label">Firebase Auth + FCM</span><span class="amount">$0</span></div>
+            <div class="cost-row"><span class="label">Sentry (free tier)</span><span class="amount">$0</span></div>
+            <div class="cost-row"><span class="label">RevenueCat (free tier)</span><span class="amount">$0</span></div>
+            <div class="cost-row"><span class="label">Mixpanel (free tier)</span><span class="amount">$0</span></div>
+            <div class="cost-row"><span class="label">OpenAI Whisper API (~500 min/mo)</span><span class="amount">$3</span></div>
+            <div class="cost-row"><span class="label">Google Cloud Vision (fallback, ~2K images/mo)</span><span class="amount">$3</span></div>
+            <div class="cost-row"><span class="label">Google Speech-to-Text (backup, ~100 min/mo)</span><span class="amount">$2.40</span></div>
+            <div class="cost-row total"><span class="label">TOTAL MVP API COST</span><span class="amount">~$8.40/month</span></div>
+        </div>
+
+        <div class="cost-summary">
+            <h4>At Scale (100K users)</h4>
+            <div class="cost-row"><span class="label">All free-tier APIs</span><span class="amount">$0</span></div>
+            <div class="cost-row"><span class="label">Whisper API (~5,000 min/mo)</span><span class="amount">$30</span></div>
+            <div class="cost-row"><span class="label">Cloud Vision (~20K images/mo)</span><span class="amount">$30</span></div>
+            <div class="cost-row"><span class="label">Google Speech-to-Text (~1,000 min/mo)</span><span class="amount">$24</span></div>
+            <div class="cost-row"><span class="label">Sentry (Team plan)</span><span class="amount">$26</span></div>
+            <div class="cost-row"><span class="label">Nutritics API (V2, estimated)</span><span class="amount">$100</span></div>
+            <div class="cost-row"><span class="label">Google Translate (~5M chars/mo)</span><span class="amount">$100</span></div>
+            <div class="cost-row total"><span class="label">TOTAL AT SCALE</span><span class="amount">~$310/month</span></div>
+        </div>
+
+        <div class="callout">
+            <h4>Key Insight: Most APIs Are Free</h4>
+            <p style="color: #cbd5e1;">13 out of 19 APIs needed are completely free or have generous free tiers. Total MVP API cost is under $10/month. The biggest expense is infrastructure (hosting, database) not API calls. This makes the app very cost-efficient to build and scale.</p>
+        </div>
+
+        <!-- PRIORITY TABLE -->
+        <h3>7. Priority Summary</h3>
+        <table>
+            <thead><tr><th>Phase</th><th>API Count</th><th>APIs</th><th>Monthly Cost</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td style="color: #f87171; font-weight: 600;">MVP</td>
+                    <td>12</td>
+                    <td>USDA, Open Food Facts, FatSecret, FDA DailyMed, RxNorm, DDID, FooDrugs, Google ML Kit, Whisper, Cloud Vision, Firebase, Sentry</td>
+                    <td style="color: #6ee7b7;">~$8/mo</td>
+                </tr>
+                <tr>
+                    <td style="color: #fbbf24; font-weight: 600;">V2</td>
+                    <td>+5</td>
+                    <td>Nutritics, FARFOOD, OpenFDA Recalls, EFSA RASFF, Google Translate</td>
+                    <td style="color: #fbbf24;">+$200/mo</td>
+                </tr>
+                <tr>
+                    <td style="color: #c084fc; font-weight: 600;">V3</td>
+                    <td>+2</td>
+                    <td>Google Places, Edamam</td>
+                    <td style="color: #94a3b8;">+$50/mo</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

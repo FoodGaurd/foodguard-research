@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What We Need — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1100px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; }
+        .req-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin: 12px 0; }
+        .req-card h4 { color: #22d3ee; margin-bottom: 10px; }
+        .checklist { list-style: none; margin: 0; padding: 0; }
+        .checklist li { padding: 6px 0; font-size: 0.9rem; color: #cbd5e1; border-bottom: 1px solid #0f172a; }
+        .checklist li:before { content: "[ ] "; color: #64748b; font-family: monospace; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout h4 { color: #f1f5f9; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market & Competitors</a>
+            <a href="ai-technology.html">&#129302; AI & Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources & APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features & How</a>
+            <a href="architecture.html">&#128736; Architecture & Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html" class="active">&#128203; What We Need</a>
+            <a href="third-party-apis.html">&#128268; Third-Party APIs</a>
+            <a href="integration-strategy.html">&#128279; Integration Strategy</a>
+            <a href="project-phases.html">&#128197; Project Phases &amp; Releases</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html">&#9888; Risks & Legal</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>What We Need — Complete Requirements</h2>
+
+        <h3>1. Data Requirements</h3>
+        <div class="req-card">
+            <h4>Core Databases to Build</h4>
+            <ul class="checklist">
+                <li>AI provider integration (Claude/Gemini/GPT) for real-time food combo analysis</li>
+                <li>Dish-to-ingredient mapping — 5,000+ dishes across Indian, Western, Asian, Middle Eastern cuisines</li>
+                <li>Drug-food interaction dataset — integrate DDID (23,950 records) + FooDrugs</li>
+                <li>Allergen cross-reactivity rules — 14 EU allergens + custom</li>
+                <li>Nutrient interaction rules — blocking and boosting combinations</li>
+                <li>Multi-language food name dictionary — Hindi, Tamil, Telugu, Spanish, French at minimum</li>
+                <li>Food image training dataset — 50K+ labeled images for custom model (combine Food-101 + Khana + custom)</li>
+            </ul>
+        </div>
+
+        <h3>2. Technology Requirements</h3>
+        <div class="req-card">
+            <h4>AI / Machine Learning</h4>
+            <ul class="checklist">
+                <li>Food image recognition model — fine-tuned YOLO11 or ConvNeXt on custom food dataset</li>
+                <li>On-device model optimization — CoreML (iOS) + TFLite (Android) export with INT8 quantization</li>
+                <li>NLP food entity extraction — custom spaCy NER model trained on food entities</li>
+                <li>Speech-to-text integration — OpenAI Whisper on-device or Google Speech API</li>
+                <li>OCR for menu scanning — for restaurant menu feature (V2)</li>
+            </ul>
+        </div>
+
+        <div class="req-card">
+            <h4>Backend & Infrastructure</h4>
+            <ul class="checklist">
+                <li>REST API backend — FastAPI (Python) with async support</li>
+                <li>PostgreSQL database — users, meals, rules, food data</li>
+                <li>Knowledge cache DB (PostgreSQL) — stores AI responses, auto-grows from queries</li>
+                <li>Redis cache — sub-ms lookups for common combo checks</li>
+                <li>Cloud hosting — AWS (ECS/Lambda) or GCP (Cloud Run), auto-scaling</li>
+                <li>CDN — CloudFlare or AWS CloudFront for static assets + model delivery</li>
+                <li>Object storage — S3/R2 for images, ML models</li>
+                <li>CI/CD pipeline — GitHub Actions for automated testing + deployment</li>
+                <li>Monitoring — Sentry (errors) + DataDog (performance)</li>
+            </ul>
+        </div>
+
+        <div class="req-card">
+            <h4>Frontend & Mobile</h4>
+            <ul class="checklist">
+                <li>Flutter app — single codebase for iOS + Android</li>
+                <li>Camera integration — photo capture, gallery access, live preview</li>
+                <li>AR overlay — ARKit (iOS) / ARCore (Android) for live detection display</li>
+                <li>On-device ML runtime — tflite_flutter package for Android, CoreML for iOS</li>
+                <li>Offline storage — SQLite for cached AI responses + food dictionary</li>
+                <li>Next.js web app — dashboard, meal history, reports, profile management</li>
+                <li>Responsive design — works on desktop, tablet, mobile browsers</li>
+            </ul>
+        </div>
+
+        <h3>3. Team Requirements</h3>
+        <table>
+            <thead><tr><th>Role</th><th>Count</th><th>Responsibility</th><th>Priority</th></tr></thead>
+            <tbody>
+                <tr><td><strong>ML Engineer</strong></td><td>1-2</td><td>Food recognition model training, optimization, deployment</td><td style="color: #f87171;">Critical</td></tr>
+                <tr><td><strong>Full-Stack Developer</strong></td><td>2-3</td><td>Backend API, database, web frontend</td><td style="color: #f87171;">Critical</td></tr>
+                <tr><td><strong>Flutter Developer</strong></td><td>1-2</td><td>Mobile app, camera integration, on-device ML</td><td style="color: #f87171;">Critical</td></tr>
+                <tr><td><strong>Nutritionist / Dietitian</strong></td><td>1</td><td>Validate rules, review content, evidence classification</td><td style="color: #f87171;">Critical</td></tr>
+                <tr><td><strong>Pharmacist / Clinical Advisor</strong></td><td>1</td><td>Drug-food interaction validation, medical accuracy</td><td style="color: #fbbf24;">High</td></tr>
+                <tr><td><strong>UI/UX Designer</strong></td><td>1</td><td>App design, user experience, wireframes to production</td><td style="color: #fbbf24;">High</td></tr>
+                <tr><td><strong>Data Engineer</strong></td><td>1</td><td>ETL pipelines, data cleaning, database management</td><td style="color: #fbbf24;">High</td></tr>
+                <tr><td><strong>Legal Counsel</strong></td><td>1 (contract)</td><td>FDA compliance, medical disclaimers, ToS, privacy policy</td><td style="color: #fbbf24;">High</td></tr>
+                <tr><td><strong>QA Engineer</strong></td><td>1</td><td>Testing, quality assurance, edge cases</td><td style="color: #6ee7b7;">Medium</td></tr>
+                <tr><td><strong>DevOps</strong></td><td>1</td><td>Infrastructure, CI/CD, monitoring, scaling</td><td style="color: #6ee7b7;">Medium</td></tr>
+                <tr><td><strong>Product Manager</strong></td><td>1</td><td>Roadmap, priorities, stakeholder management</td><td style="color: #6ee7b7;">Medium</td></tr>
+            </tbody>
+        </table>
+
+        <div class="callout">
+            <h4>Minimum Viable Team (MVP): 4-5 people</h4>
+            <p>1 ML Engineer + 2 Full-Stack/Flutter Devs + 1 Nutritionist + 1 Designer. This team can build MVP in focused sprint. Legal can be contracted. DevOps can be handled by full-stack devs initially.</p>
+        </div>
+
+        <h3>4. External Services & APIs</h3>
+        <table>
+            <thead><tr><th>Service</th><th>Cost</th><th>Use</th></tr></thead>
+            <tbody>
+                <tr><td>USDA FoodData Central API</td><td>Free</td><td>Nutrition data</td></tr>
+                <tr><td>Open Food Facts API</td><td>Free</td><td>Packaged food + barcodes</td></tr>
+                <tr><td>FatSecret API</td><td>Free tier (paid premium)</td><td>Allergen data</td></tr>
+                <tr><td>Firebase Auth</td><td>Free up to 10K users/mo</td><td>Authentication</td></tr>
+                <tr><td>Google Speech-to-Text</td><td>$0.006/15 sec</td><td>Voice input (cloud fallback)</td></tr>
+                <tr><td>AWS / GCP hosting</td><td>$200-500/mo initially</td><td>Backend infrastructure</td></tr>
+                <tr><td>Sentry</td><td>Free tier (5K events/mo)</td><td>Error tracking</td></tr>
+                <tr><td>Apple Developer Account</td><td>$99/year</td><td>iOS App Store</td></tr>
+                <tr><td>Google Play Developer</td><td>$25 one-time</td><td>Play Store</td></tr>
+                <tr><td>Domain + SSL</td><td>$15-50/year</td><td>foodguard.io</td></tr>
+            </tbody>
+        </table>
+
+        <h3>5. Compliance & Legal Requirements</h3>
+        <ul class="checklist" style="margin: 15px 0;">
+            <li>Medical disclaimer on every screen (FDA requirement)</li>
+            <li>Privacy policy (GDPR + CCPA compliant) — health data is sensitive</li>
+            <li>Terms of Service</li>
+            <li>Data encryption at rest and in transit (AES-256, TLS 1.3)</li>
+            <li>HIPAA considerations if storing health data on server</li>
+            <li>Cookie consent for web app</li>
+            <li>App Store review guidelines compliance</li>
+            <li>Accessibility (WCAG 2.1 AA) for inclusive design</li>
+        </ul>
+
+        <h3>6. Content & Research Requirements</h3>
+        <ul class="checklist" style="margin: 15px 0;">
+            <li>500+ combination rules with evidence citations (for MVP)</li>
+            <li>Source verification — every rule linked to WHO/FDA/NIH/peer-reviewed paper</li>
+            <li>Evidence classification system (STRONG/MODERATE/PARTIAL/UNPROVEN)</li>
+            <li>Myth debunking content with sources</li>
+            <li>Educational content for each alert type</li>
+            <li>Multi-language translation of all content</li>
+            <li>Regular updates as new research emerges</li>
+        </ul>
+    </div>
+</body>
+</html>

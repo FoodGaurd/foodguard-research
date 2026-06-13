@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & Food Detection Technology — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1100px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout h4 { color: #f1f5f9; margin-bottom: 8px; }
+        .callout p { margin: 0; }
+        .diagram { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 30px; margin: 20px 0; text-align: center; }
+        a { color: #22d3ee; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .tech-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin: 15px 0; }
+        .tech-card h4 { color: #22d3ee; margin-bottom: 10px; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market & Competitors</a>
+            <a href="ai-technology.html" class="active">&#129302; AI & Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources & APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features & How</a>
+            <a href="architecture.html">&#128736; Architecture & Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html">&#128203; What We Need</a>
+            <a href="third-party-apis.html">&#128268; Third-Party APIs</a>
+            <a href="integration-strategy.html">&#128279; Integration Strategy</a>
+            <a href="project-phases.html">&#128197; Project Phases &amp; Releases</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html">&#9888; Risks & Legal</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>AI & Food Detection Technology</h2>
+        <p>Comprehensive analysis of image recognition models, datasets, real-time detection feasibility, NLP food extraction, and voice processing for all four input modes.</p>
+
+        <!-- AI Pipeline Diagram -->
+        <h3>1. Complete AI Pipeline</h3>
+        <div class="diagram">
+            <svg width="750" height="500" viewBox="0 0 750 500">
+                <!-- Input Layer -->
+                <text x="375" y="25" text-anchor="middle" fill="#22d3ee" font-size="14" font-weight="bold">INPUT LAYER</text>
+
+                <rect x="20" y="40" width="160" height="60" rx="8" fill="#1e3a5f" stroke="#22d3ee" stroke-width="1.5"/>
+                <text x="100" y="65" text-anchor="middle" fill="#e2e8f0" font-size="11">Photo Upload</text>
+                <text x="100" y="82" text-anchor="middle" fill="#64748b" font-size="9">Gallery image</text>
+
+                <rect x="200" y="40" width="160" height="60" rx="8" fill="#1e3a5f" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="280" y="65" text-anchor="middle" fill="#e2e8f0" font-size="11">Live Camera</text>
+                <text x="280" y="82" text-anchor="middle" fill="#64748b" font-size="9">Real-time stream</text>
+
+                <rect x="380" y="40" width="160" height="60" rx="8" fill="#1e3a5f" stroke="#6ee7b7" stroke-width="1.5"/>
+                <text x="460" y="65" text-anchor="middle" fill="#e2e8f0" font-size="11">Text Input</text>
+                <text x="460" y="82" text-anchor="middle" fill="#64748b" font-size="9">Typed food names</text>
+
+                <rect x="560" y="40" width="160" height="60" rx="8" fill="#1e3a5f" stroke="#c084fc" stroke-width="1.5"/>
+                <text x="640" y="65" text-anchor="middle" fill="#e2e8f0" font-size="11">Voice Input</text>
+                <text x="640" y="82" text-anchor="middle" fill="#64748b" font-size="9">Speech audio</text>
+
+                <!-- Arrows down -->
+                <line x1="100" y1="100" x2="100" y2="140" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+                <line x1="280" y1="100" x2="280" y2="140" stroke="#334155" stroke-width="1.5"/>
+                <line x1="460" y1="100" x2="460" y2="140" stroke="#334155" stroke-width="1.5"/>
+                <line x1="640" y1="100" x2="640" y2="140" stroke="#334155" stroke-width="1.5"/>
+
+                <!-- Processing Layer -->
+                <text x="375" y="135" text-anchor="middle" fill="#22d3ee" font-size="14" font-weight="bold">PROCESSING LAYER</text>
+
+                <rect x="20" y="145" width="160" height="80" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
+                <text x="100" y="170" text-anchor="middle" fill="#e2e8f0" font-size="11">Image Classification</text>
+                <text x="100" y="190" text-anchor="middle" fill="#a7f3d0" font-size="9">ConvNeXt / ViT</text>
+                <text x="100" y="205" text-anchor="middle" fill="#a7f3d0" font-size="9">86-99% accuracy</text>
+
+                <rect x="200" y="145" width="160" height="80" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
+                <text x="280" y="170" text-anchor="middle" fill="#e2e8f0" font-size="11">Object Detection</text>
+                <text x="280" y="190" text-anchor="middle" fill="#a7f3d0" font-size="9">YOLOv8 / YOLO11</text>
+                <text x="280" y="205" text-anchor="middle" fill="#a7f3d0" font-size="9">85 FPS on-device</text>
+
+                <rect x="380" y="145" width="160" height="80" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
+                <text x="460" y="170" text-anchor="middle" fill="#e2e8f0" font-size="11">NLP Food NER</text>
+                <text x="460" y="190" text-anchor="middle" fill="#a7f3d0" font-size="9">Custom spaCy model</text>
+                <text x="460" y="205" text-anchor="middle" fill="#a7f3d0" font-size="9">Entity extraction</text>
+
+                <rect x="560" y="145" width="160" height="80" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
+                <text x="640" y="170" text-anchor="middle" fill="#e2e8f0" font-size="11">Speech-to-Text</text>
+                <text x="640" y="190" text-anchor="middle" fill="#a7f3d0" font-size="9">Whisper / Google STT</text>
+                <text x="640" y="205" text-anchor="middle" fill="#a7f3d0" font-size="9">Multi-language</text>
+
+                <!-- Converge arrows -->
+                <line x1="100" y1="225" x2="375" y2="270" stroke="#334155" stroke-width="1.5"/>
+                <line x1="280" y1="225" x2="375" y2="270" stroke="#334155" stroke-width="1.5"/>
+                <line x1="460" y1="225" x2="375" y2="270" stroke="#334155" stroke-width="1.5"/>
+                <line x1="640" y1="225" x2="375" y2="270" stroke="#334155" stroke-width="1.5"/>
+
+                <!-- Unified layer -->
+                <rect x="200" y="270" width="350" height="60" rx="10" fill="#713f12" stroke="#fbbf24" stroke-width="2"/>
+                <text x="375" y="295" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="bold">Food Identification + Confirmation</text>
+                <text x="375" y="315" text-anchor="middle" fill="#fde68a" font-size="10">Dish decomposition to base ingredients</text>
+
+                <!-- Arrow down -->
+                <line x1="375" y1="330" x2="375" y2="360" stroke="#334155" stroke-width="2"/>
+
+                <!-- Rules Engine -->
+                <rect x="150" y="360" width="450" height="60" rx="10" fill="#7f1d1d" stroke="#f87171" stroke-width="2"/>
+                <text x="375" y="385" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="bold">AI Analysis Engine</text>
+                <text x="375" y="405" text-anchor="middle" fill="#fca5a5" font-size="10">AI real-time analysis | Drug check | Allergen check | Nutrition calc|AI real-time analysis | Drug check | Allergen check | Nutrition calc|AI real-time analysis | Drug check | Allergen check | Nutrition calc|AI real-time analysis | Drug check | Allergen check | Nutrition calc</text>
+
+                <!-- Arrow down -->
+                <line x1="375" y1="420" x2="375" y2="450" stroke="#334155" stroke-width="2"/>
+
+                <!-- Output -->
+                <rect x="200" y="450" width="350" height="40" rx="8" fill="#1e3a5f" stroke="#22d3ee" stroke-width="2"/>
+                <text x="375" y="475" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="bold">Risk Assessment + Alerts + Suggestions</text>
+            </svg>
+        </div>
+
+        <!-- Models Comparison -->
+        <h3>2. Image Recognition Models Comparison</h3>
+
+        <table>
+            <thead>
+                <tr><th>Model</th><th>Accuracy</th><th>Speed</th><th>Mobile Ready</th><th>Best For</th><th>Source</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>YOLOv8 / YOLO11</strong></td>
+                    <td>60+ mAP</td>
+                    <td>85 FPS (iOS CoreML)</td>
+                    <td style="color: #6ee7b7;">Excellent</td>
+                    <td>Live camera, real-time detection, multi-item</td>
+                    <td><a href="https://docs.ultralytics.com/integrations/tflite" target="_blank">Ultralytics</a></td>
+                </tr>
+                <tr>
+                    <td><strong>ConvNeXt</strong></td>
+                    <td>86% (239 Indian classes)</td>
+                    <td>Medium</td>
+                    <td style="color: #fbbf24;">Good</td>
+                    <td>Indian cuisine specifically</td>
+                    <td><a href="https://medium.com/@kashyapkumar1234567890/training-a-convnext-model-to-recognize-239-classes-of-indian-foods-25ff8ce3ec56" target="_blank">Medium</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Vision Transformer (ViT)</strong></td>
+                    <td>99.83% (hybrid)</td>
+                    <td>Slower</td>
+                    <td style="color: #fbbf24;">Moderate</td>
+                    <td>Server-side high-accuracy classification</td>
+                    <td><a href="https://www.nature.com/articles/s41598-025-90244-4" target="_blank">Nature (2025)</a></td>
+                </tr>
+                <tr>
+                    <td><strong>InceptionV3</strong></td>
+                    <td>95.3%</td>
+                    <td>Medium</td>
+                    <td style="color: #fbbf24;">Good</td>
+                    <td>General food classification</td>
+                    <td><a href="https://www.sciencedirect.com/science/article/abs/pii/S2214785322014444" target="_blank">ScienceDirect</a></td>
+                </tr>
+                <tr>
+                    <td><strong>RF-DETR (2025)</strong></td>
+                    <td>60+ mAP (domain adapt)</td>
+                    <td>Real-time on edge</td>
+                    <td style="color: #6ee7b7;">Excellent</td>
+                    <td>Production mobile deployment</td>
+                    <td><a href="https://blog.roboflow.com/best-ios-object-detection-models/" target="_blank">Roboflow</a></td>
+                </tr>
+                <tr>
+                    <td><strong>MobileNetV2</strong></td>
+                    <td>Good</td>
+                    <td>Very fast</td>
+                    <td style="color: #6ee7b7;">Best</td>
+                    <td>Low-end devices, minimal latency</td>
+                    <td><a href="https://arxiv.org/pdf/2405.11621" target="_blank">arXiv</a></td>
+                </tr>
+                <tr>
+                    <td><strong>EfficientDet</strong></td>
+                    <td>84% precision</td>
+                    <td>Medium</td>
+                    <td style="color: #fbbf24;">Good</td>
+                    <td>Multi-dish recognition on single plate</td>
+                    <td><a href="https://www.mdpi.com/2079-9292/11/10/1626" target="_blank">MDPI</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="callout">
+            <h4>Recommended Approach: Hybrid Model Strategy</h4>
+            <p><strong>On-device (mobile):</strong> YOLO11 via CoreML (iOS) / TFLite (Android) for real-time camera detection at 85 FPS.<br>
+            <strong>Server-side fallback:</strong> Vision Transformer hybrid for high-accuracy classification when on-device confidence is low.<br>
+            <strong>Specialized:</strong> ConvNeXt fine-tuned for Indian cuisine on top of base model for regional accuracy.</p>
+        </div>
+
+        <!-- Datasets -->
+        <h3>3. Available Food Datasets</h3>
+
+        <table>
+            <thead>
+                <tr><th>Dataset</th><th>Size</th><th>Classes</th><th>Coverage</th><th>License</th><th>Source</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Khana (2025)</strong></td>
+                    <td>131K images</td>
+                    <td>80 Indian labels</td>
+                    <td>Indian cuisine</td>
+                    <td>Research</td>
+                    <td><a href="https://arxiv.org/html/2509.06006v1" target="_blank">arXiv</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Food-101</strong></td>
+                    <td>101K images</td>
+                    <td>101 classes</td>
+                    <td>Western food</td>
+                    <td>Research</td>
+                    <td><a href="https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/" target="_blank">ETH Zurich</a></td>
+                </tr>
+                <tr>
+                    <td><strong>ISIA Food-500</strong></td>
+                    <td>Large-scale</td>
+                    <td>500 classes</td>
+                    <td>Global</td>
+                    <td>Research</td>
+                    <td>Academic</td>
+                </tr>
+                <tr>
+                    <td><strong>FoodAI</strong></td>
+                    <td>400K images</td>
+                    <td>Large</td>
+                    <td>Global (largest)</td>
+                    <td>Research</td>
+                    <td><a href="https://arxiv.org/pdf/1909.11946" target="_blank">arXiv</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Open Food Facts</strong></td>
+                    <td>2.8M products</td>
+                    <td>Packaged food</td>
+                    <td>150 countries</td>
+                    <td>Open Database</td>
+                    <td><a href="https://world.openfoodfacts.org/" target="_blank">OFF</a></td>
+                </tr>
+                <tr>
+                    <td><strong>FoodFake-30K (2026)</strong></td>
+                    <td>30K images</td>
+                    <td>Real vs AI</td>
+                    <td>Validation</td>
+                    <td>Research</td>
+                    <td><a href="https://ieee-dataport.org/documents/foodfake-30k-dataset-real-vs-ai-generated-food-image-detection" target="_blank">IEEE</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Real-time Camera -->
+        <h3>4. Real-Time Camera Detection — Feasibility</h3>
+
+        <div class="cards">
+            <div class="tech-card">
+                <h4>On-Device Inference</h4>
+                <ul style="color: #cbd5e1; margin-left: 15px; line-height: 2;">
+                    <li>YOLO11 + CoreML = 85 FPS on iPhone (Apple Neural Engine)</li>
+                    <li>YOLOv8 + TFLite = 30-60 FPS on Android</li>
+                    <li>INT8 quantization: 4x smaller model, minimal accuracy loss</li>
+                    <li>No internet required for detection</li>
+                    <li>Model size: 5-15 MB after quantization</li>
+                </ul>
+            </div>
+
+            <div class="tech-card">
+                <h4>AR Overlay Capability</h4>
+                <ul style="color: #cbd5e1; margin-left: 15px; line-height: 2;">
+                    <li>ARKit (iOS) / ARCore (Android) for overlay rendering</li>
+                    <li>Bounding boxes with color-coded safety status</li>
+                    <li>Green = safe, Yellow = caution, Red = danger</li>
+                    <li>Labels float above detected food items</li>
+                    <li>Smooth 60fps rendering achievable</li>
+                </ul>
+            </div>
+
+            <div class="tech-card">
+                <h4>Multi-Dish Challenge</h4>
+                <ul style="color: #cbd5e1; margin-left: 15px; line-height: 2;">
+                    <li>YOLOv8-seg for instance segmentation (per-item detection)</li>
+                    <li>Each detected region classified independently</li>
+                    <li>Handles thali plates, buffet spreads, restaurant tables</li>
+                    <li>Tested: 5-8 items per frame with good accuracy</li>
+                    <li>Challenge: overlapping items, partial occlusion</li>
+                </ul>
+            </div>
+
+            <div class="tech-card">
+                <h4>Voice + NLP Pipeline</h4>
+                <ul style="color: #cbd5e1; margin-left: 15px; line-height: 2;">
+                    <li>OpenAI Whisper: supports 99 languages, runs on-device</li>
+                    <li>Google Speech-to-Text: cloud-based, faster response</li>
+                    <li>Custom food NER model with spaCy for entity extraction</li>
+                    <li>Handles: "I'm having dal, rice, curd and mango"</li>
+                    <li>Fuzzy matching to food database (handles typos, variants)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Dish Decomposition -->
+        <h3>5. Dish-to-Ingredient Decomposition</h3>
+
+        <div class="callout">
+            <h4>Critical Component: Every dish must break into base ingredients</h4>
+            <p>User sees "Biryani" — app must know it contains: rice, meat (chicken/mutton/veg), yogurt, onions, tomatoes, ghee, saffron, bay leaf, cardamom, cinnamon, cloves. Each ingredient then gets checked against combination rules.</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr><th>Dish</th><th>Decomposed Ingredients</th><th>Cuisine</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Chicken Biryani</td><td>rice, chicken, yogurt, onion, tomato, ghee, saffron, whole spices</td><td>Indian</td></tr>
+                <tr><td>Caesar Salad</td><td>romaine lettuce, parmesan cheese, croutons, egg, anchovy, olive oil, garlic</td><td>Western</td></tr>
+                <tr><td>Sushi Roll</td><td>raw fish (salmon/tuna), rice, seaweed (nori), wasabi, soy sauce</td><td>Japanese</td></tr>
+                <tr><td>Pizza Margherita</td><td>wheat flour, mozzarella cheese, tomato sauce, basil, olive oil</td><td>Italian</td></tr>
+                <tr><td>Dal Makhani</td><td>black lentils, kidney beans, butter, cream, tomato, garlic, spices</td><td>Indian</td></tr>
+                <tr><td>Pad Thai</td><td>rice noodles, shrimp/tofu, peanuts, egg, bean sprouts, tamarind, fish sauce</td><td>Thai</td></tr>
+            </tbody>
+        </table>
+
+        <p>We need a database of <strong>5,000+ dishes</strong> mapped to their ingredients across Indian, Western, Asian, Middle Eastern, and African cuisines. This is manually curated + AI-assisted using recipe databases.</p>
+
+    </div>
+</body>
+</html>

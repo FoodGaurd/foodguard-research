@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risks & Legal — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1100px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; }
+        .risk-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin: 12px 0; }
+        .risk-card h4 { margin-bottom: 8px; }
+        .risk-card .severity { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; margin-left: 8px; }
+        .risk-card .high { background: #7f1d1d; color: #fca5a5; }
+        .risk-card .medium { background: #713f12; color: #fde68a; }
+        .risk-card .low { background: #065f46; color: #a7f3d0; }
+        .callout { background: #1e293b; border-left: 4px solid #f87171; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout h4 { color: #f1f5f9; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market & Competitors</a>
+            <a href="ai-technology.html">&#129302; AI & Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources & APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features & How</a>
+            <a href="architecture.html">&#128736; Architecture & Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html">&#128203; What We Need</a>
+            <a href="third-party-apis.html">&#128268; Third-Party APIs</a>
+            <a href="integration-strategy.html">&#128279; Integration Strategy</a>
+            <a href="project-phases.html">&#128197; Project Phases &amp; Releases</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html" class="active">&#9888; Risks & Legal</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>Risks & Legal Considerations</h2>
+        <p>Comprehensive risk assessment and legal requirements for building a health-related food safety app.</p>
+
+        <h3>1. Risk Matrix</h3>
+
+        <table>
+            <thead>
+                <tr><th>Risk</th><th>Impact</th><th>Likelihood</th><th>Severity</th><th>Mitigation</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Medical liability</strong> — wrong advice causes harm</td>
+                    <td>Legal action, financial loss, app removal</td>
+                    <td>Medium</td>
+                    <td style="color: #f87171; font-weight: 600;">CRITICAL</td>
+                    <td>Mandatory disclaimers, expert review, evidence labeling, liability insurance</td>
+                </tr>
+                <tr>
+                    <td><strong>AI misidentifies food</strong></td>
+                    <td>Wrong safety assessment, user eats harmful combo</td>
+                    <td>Medium-High</td>
+                    <td style="color: #f87171; font-weight: 600;">HIGH</td>
+                    <td>User confirmation step before analysis, confidence scores, "Not sure? Edit items" prompt</td>
+                </tr>
+                <tr>
+                    <td><strong>Unproven claims in database</strong></td>
+                    <td>Credibility damage, misinformation</td>
+                    <td>Medium</td>
+                    <td style="color: #fbbf24; font-weight: 600;">MEDIUM</td>
+                    <td>Separate "Proven" vs "Traditional" categories, always cite sources, expert review board</td>
+                </tr>
+                <tr>
+                    <td><strong>Cultural backlash</strong></td>
+                    <td>Calling traditional combos "unsafe" offends users</td>
+                    <td>High</td>
+                    <td style="color: #fbbf24; font-weight: 600;">MEDIUM</td>
+                    <td>Respectful language, "Traditional belief" vs "Scientific evidence", user-choice mode</td>
+                </tr>
+                <tr>
+                    <td><strong>Data privacy breach</strong></td>
+                    <td>Health data leaked, regulatory fines, trust loss</td>
+                    <td>Low</td>
+                    <td style="color: #f87171; font-weight: 600;">CRITICAL</td>
+                    <td>Encryption at rest + transit, minimal data collection, local-first storage, GDPR/CCPA compliance</td>
+                </tr>
+                <tr>
+                    <td><strong>Model accuracy for diverse cuisines</strong></td>
+                    <td>Poor UX for underrepresented cuisines</td>
+                    <td>High</td>
+                    <td style="color: #fbbf24; font-weight: 600;">MEDIUM</td>
+                    <td>Continuous training, user feedback loop, regional datasets, community contributions</td>
+                </tr>
+                <tr>
+                    <td><strong>Drug interaction data outdated</strong></td>
+                    <td>Missing new drug interactions, false safety</td>
+                    <td>Medium</td>
+                    <td style="color: #f87171; font-weight: 600;">HIGH</td>
+                    <td>Automated FDA DailyMed sync, quarterly expert review, version tracking</td>
+                </tr>
+                <tr>
+                    <td><strong>Regulatory changes</strong></td>
+                    <td>App classified as medical device</td>
+                    <td>Low</td>
+                    <td style="color: #fbbf24; font-weight: 600;">MEDIUM</td>
+                    <td>Legal advisory board, stay "informational" not "diagnostic", regular compliance audits</td>
+                </tr>
+                <tr>
+                    <td><strong>User over-reliance</strong></td>
+                    <td>Users trust app over doctors</td>
+                    <td>Medium</td>
+                    <td style="color: #fbbf24; font-weight: 600;">MEDIUM</td>
+                    <td>"Consult your doctor" prompts, never replace medical advice, emergency disclaimers</td>
+                </tr>
+                <tr>
+                    <td><strong>Competitor copies concept</strong></td>
+                    <td>MyFitnessPal/Zoe adds combo checking</td>
+                    <td>Medium (post-success)</td>
+                    <td style="color: #6ee7b7; font-weight: 600;">LOW</td>
+                    <td>First-mover advantage, deeper specialization, AI knowledge cache, first-mover data advantage, patent filings</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>2. Legal Requirements</h3>
+
+        <div class="risk-card">
+            <h4 style="color: #f87171;">Medical Disclaimer (Required Everywhere)</h4>
+            <div style="background: #0f172a; border: 1px solid #f87171; border-radius: 8px; padding: 15px; margin: 10px 0; font-size: 0.85rem; color: #fca5a5;">
+                "FoodGuard provides food safety information for educational and informational purposes only. This app is not intended to diagnose, treat, cure, or prevent any disease or medical condition. The information provided should not be used as a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician, pharmacist, or other qualified health provider with any questions you may have regarding food safety, medication interactions, or medical conditions. In case of a medical emergency, contact your local emergency services immediately. The developers of FoodGuard are not liable for any health outcomes resulting from the use of this application."
+            </div>
+            <p style="color: #94a3b8; font-size: 0.85rem;">This disclaimer must appear: during onboarding (acceptance required), in app settings, on every drug interaction alert, in the About section, in Terms of Service, and on the website.</p>
+        </div>
+
+        <div class="risk-card">
+            <h4 style="color: #22d3ee;">Privacy Policy Requirements</h4>
+            <ul style="color: #cbd5e1; margin: 10px 0 0 20px; line-height: 2;">
+                <li><strong>GDPR (EU):</strong> Right to access, rectify, delete health data. Data processing consent. DPO appointment if processing health data at scale.</li>
+                <li><strong>CCPA (California):</strong> Right to know, delete, opt-out of data sale. Must disclose categories of personal info collected.</li>
+                <li><strong>HIPAA:</strong> If we store health data on servers (medications, conditions), may need HIPAA compliance. Local-first storage avoids this.</li>
+                <li><strong>Data minimization:</strong> Collect only what's needed. Health profile stored locally by default. Server sync opt-in only.</li>
+                <li><strong>Data retention:</strong> Clear policy on how long meal data is kept. Auto-delete after configurable period.</li>
+                <li><strong>Children's privacy:</strong> COPPA compliance if users under 13. Parental consent required.</li>
+            </ul>
+        </div>
+
+        <div class="risk-card">
+            <h4 style="color: #22d3ee;">FDA Classification Strategy</h4>
+            <p style="color: #cbd5e1;">To avoid FDA medical device classification:</p>
+            <ul style="color: #cbd5e1; margin: 10px 0 0 20px; line-height: 2;">
+                <li>Position as <strong>"informational/educational wellness tool"</strong> — NOT diagnostic</li>
+                <li>Never claim to "diagnose" food poisoning or "treat" any condition</li>
+                <li>Never claim to "prevent disease" — use "may help you make informed choices"</li>
+                <li>Drug-food interaction feature shows <strong>"general information"</strong> — not personalized medical advice</li>
+                <li>Always include: "Consult your healthcare provider"</li>
+                <li>Reference: FDA's <a href="https://www.fda.gov/media/121313/download" target="_blank" style="color: #22d3ee;">Digital Health Policy</a> — general wellness apps are NOT regulated</li>
+            </ul>
+        </div>
+
+        <h3>3. Intellectual Property</h3>
+
+        <div class="risk-card">
+            <h4 style="color: #22d3ee;">What We Can Protect</h4>
+            <ul style="color: #cbd5e1; margin: 10px 0 0 20px; line-height: 2;">
+                <li><strong>Trademark:</strong> "FoodGuard" name, logo, brand identity</li>
+                <li><strong>Trade secret:</strong> AI knowledge cache — auto-built from millions of user queries (our core IP)</li>
+                <li><strong>Trade secret:</strong> Dish-to-ingredient mapping database</li>
+                <li><strong>Patent (possible):</strong> Real-time AR food safety overlay method</li>
+                <li><strong>Patent (possible):</strong> Multi-input food combination safety assessment system</li>
+                <li><strong>Copyright:</strong> App code, UI designs, educational content</li>
+            </ul>
+        </div>
+
+        <h3>4. App Store Compliance</h3>
+
+        <table>
+            <thead><tr><th>Platform</th><th>Requirement</th><th>Our Approach</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td>Apple App Store</td>
+                    <td>Health apps must not make unsupported medical claims</td>
+                    <td>All claims sourced, disclaimers present, no diagnostic language</td>
+                </tr>
+                <tr>
+                    <td>Apple App Store</td>
+                    <td>HealthKit integration guidelines</td>
+                    <td>Optional health data sync, user-initiated only</td>
+                </tr>
+                <tr>
+                    <td>Google Play Store</td>
+                    <td>Health & fitness app policies</td>
+                    <td>Clear disclaimers, no misleading health claims</td>
+                </tr>
+                <tr>
+                    <td>Both</td>
+                    <td>Camera/microphone permission justification</td>
+                    <td>Clear explanation: "Camera is used to identify food items in your meal"</td>
+                </tr>
+                <tr>
+                    <td>Both</td>
+                    <td>Data collection transparency</td>
+                    <td>Privacy nutrition label, minimal permissions, local-first storage</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>5. Ethical Considerations</h3>
+
+        <div class="risk-card">
+            <h4 style="color: #fbbf24;">Responsible AI Practices</h4>
+            <ul style="color: #cbd5e1; margin: 10px 0 0 20px; line-height: 2;">
+                <li><strong>Transparency:</strong> Always show WHY a combination is flagged + the evidence source</li>
+                <li><strong>No fear-mongering:</strong> Don't create unnecessary anxiety about normal food</li>
+                <li><strong>Cultural respect:</strong> Don't present traditional food practices as "wrong" — present science alongside tradition</li>
+                <li><strong>Bias awareness:</strong> Ensure AI model works equally well across all cuisines, not just Western food</li>
+                <li><strong>User autonomy:</strong> Users decide what to eat — app informs, never commands</li>
+                <li><strong>Inclusivity:</strong> Accessible to people with disabilities (screen readers, high contrast, voice-first)</li>
+                <li><strong>No addiction design:</strong> No dark patterns, no unnecessary notifications, no gamification of health anxiety</li>
+            </ul>
+        </div>
+
+        <div class="callout">
+            <h4>Bottom Line</h4>
+            <p style="color: #cbd5e1;">Key legal strategy: Position as <strong>informational wellness tool</strong>, not medical device. Robust disclaimers everywhere. Evidence transparency (always show source + confidence level). Local-first health data storage. Expert review board for content. Regular legal compliance audits.</p>
+        </div>
+    </div>
+</body>
+</html>

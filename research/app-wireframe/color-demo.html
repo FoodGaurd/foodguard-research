@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodGuard — Primary Color Demo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; padding: 30px; }
+        h1 { text-align: center; color: #111827; font-size: 1.5rem; margin-bottom: 8px; }
+        .sub { text-align: center; color: #6b7280; font-size: 0.9rem; margin-bottom: 30px; }
+
+        .demos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; }
+
+        .demo-card { background: #fff; border-radius: 16px; overflow: hidden; border: 2px solid #e5e7eb; transition: border-color 0.2s; }
+        .demo-card:hover { border-color: #111; }
+        .demo-card .color-name { padding: 14px 20px; font-size: 14px; font-weight: 700; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+        .demo-card .color-name .hex { font-size: 12px; font-weight: 400; opacity: 0.8; }
+
+        /* Mini phone mockup */
+        .mini-phone { width: 220px; margin: 16px auto; background: #f8fafc; border-radius: 24px; border: 4px solid #1e293b; padding: 8px; }
+        .mini-phone .notch { width: 70px; height: 14px; background: #1e293b; border-radius: 0 0 10px 10px; margin: 0 auto 6px; }
+        .mini-phone .screen { background: #fff; border-radius: 14px; padding: 10px; min-height: 300px; }
+        .mini-phone .app-title { text-align: center; font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+        .mini-phone .app-sub { text-align: center; font-size: 9px; color: #6b7280; margin-bottom: 10px; }
+        .mini-phone .search-bar { display: flex; background: #f3f4f6; border-radius: 8px; padding: 7px 10px; margin-bottom: 8px; gap: 6px; align-items: center; }
+        .mini-phone .search-bar .placeholder { flex: 1; font-size: 10px; color: #9ca3af; }
+        .mini-phone .search-bar .mic { width: 22px; height: 22px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; }
+        .mini-phone .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 10px; }
+        .mini-phone .mode { border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px 2px; text-align: center; }
+        .mini-phone .mode .m-icon { font-size: 16px; }
+        .mini-phone .mode .m-label { font-size: 7px; color: #6b7280; margin-top: 2px; }
+        .mini-phone .section-lbl { font-size: 8px; color: #6b7280; text-transform: uppercase; margin: 8px 0 4px; }
+        .mini-phone .meal { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px; margin-bottom: 4px; }
+        .mini-phone .meal .m-title { font-size: 10px; color: #111827; font-weight: 600; }
+        .mini-phone .meal .m-items { font-size: 8px; color: #9ca3af; }
+        .mini-phone .meal .m-status { font-size: 8px; font-weight: 700; margin-top: 2px; }
+        .mini-phone .btn { display: block; padding: 8px; border-radius: 8px; text-align: center; font-size: 10px; font-weight: 700; color: #fff; margin-top: 8px; }
+        .mini-phone .chip { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 8px; font-weight: 600; margin: 1px; }
+        .mini-phone .alert { border-radius: 6px; padding: 6px 8px; margin-bottom: 4px; border-left: 3px solid; }
+        .mini-phone .alert .a-title { font-size: 9px; font-weight: 700; }
+        .mini-phone .alert .a-desc { font-size: 7px; color: #6b7280; }
+        .mini-phone .bottom-nav { display: flex; border-top: 1px solid #e5e7eb; margin-top: 8px; padding-top: 6px; }
+        .mini-phone .bottom-nav .nav-item { flex: 1; text-align: center; font-size: 7px; color: #9ca3af; }
+        .mini-phone .bottom-nav .nav-item .ni { font-size: 14px; display: block; }
+
+        .vote-btn {
+            display: block; margin: 16px auto; padding: 10px 30px; border-radius: 10px;
+            font-size: 14px; font-weight: 700; color: #fff; border: none; cursor: pointer;
+            transition: transform 0.15s;
+        }
+        .vote-btn:hover { transform: scale(1.05); }
+        .vote-label { text-align: center; font-size: 11px; color: #6b7280; margin-top: 4px; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+    <h1>Pick the Primary Color for FoodGuard</h1>
+    <div class="sub">Each demo shows the same app screens with different primary colors. White + WhiteSmoke as secondary.</div>
+
+    <div class="demos">
+
+        <!-- ============ OPTION 1: Warm Orange #F97316 ============ -->
+        <div class="demo-card">
+            <div class="color-name" style="background: #F97316;">Option 1: Warm Orange <span class="hex">#F97316</span></div>
+            <div class="mini-phone">
+                <div class="notch"></div>
+                <div class="screen">
+                    <div class="app-title" style="color: #F97316;">FoodGuard</div>
+                    <div class="app-sub">What are you eating?</div>
+                    <div class="search-bar">
+                        <div class="placeholder">Type food items...</div>
+                        <div class="mic" style="background: #F97316;">&#127908;</div>
+                    </div>
+                    <div class="modes">
+                        <div class="mode" style="border-color: #fed7aa;"><div class="m-icon">&#128247;</div><div class="m-label">Photo</div></div>
+                        <div class="mode" style="border-color: #fed7aa;"><div class="m-icon">&#128249;</div><div class="m-label">Camera</div></div>
+                        <div class="mode" style="border-color: #fed7aa;"><div class="m-icon">&#127908;</div><div class="m-label">Voice</div></div>
+                        <div class="mode" style="border-color: #fed7aa;"><div class="m-icon">&#128271;</div><div class="m-label">Barcode</div></div>
+                    </div>
+                    <div class="section-lbl">Recent Meals</div>
+                    <div class="meal"><div class="m-title">Lunch</div><div class="m-items">Dal, Rice, Raita, Mango</div><div class="m-status" style="color: #d97706;">&#9888; 1 warning</div></div>
+                    <div class="meal"><div class="m-title">Breakfast</div><div class="m-items">Oats, Banana, Tea</div><div class="m-status" style="color: #059669;">&#10003; All safe</div></div>
+                    <div class="section-lbl" style="margin-top: 6px;">Analysis Preview</div>
+                    <div>
+                        <span class="chip" style="background: #ecfdf5; color: #059669;">Dal &#10003;</span>
+                        <span class="chip" style="background: #ecfdf5; color: #059669;">Rice &#10003;</span>
+                        <span class="chip" style="background: #fffbeb; color: #d97706;">Curd &#9888;</span>
+                    </div>
+                    <div class="alert" style="border-left-color: #dc2626; background: #fef2f2; margin-top: 6px;">
+                        <div class="a-title" style="color: #dc2626;">&#128308; Curd + Mango</div>
+                        <div class="a-desc">May cause digestive discomfort</div>
+                    </div>
+                    <div class="btn" style="background: #F97316;">&#128269; Check Safety</div>
+                    <div class="bottom-nav">
+                        <div class="nav-item" style="color: #F97316;"><span class="ni">&#127968;</span>Home</div>
+                        <div class="nav-item"><span class="ni">&#128247;</span>Scan</div>
+                        <div class="nav-item"><span class="ni">&#128202;</span>History</div>
+                        <div class="nav-item"><span class="ni">&#128100;</span>Profile</div>
+                    </div>
+                </div>
+            </div>
+            <div class="vote-label">Zomato / Swiggy vibes — appetizing, warm, food-first</div>
+        </div>
+
+        <!-- ============ OPTION 2: Tomato Red-Orange #FF6B35 ============ -->
+        <div class="demo-card">
+            <div class="color-name" style="background: #FF6B35;">Option 2: Tomato Red-Orange <span class="hex">#FF6B35</span></div>
+            <div class="mini-phone">
+                <div class="notch"></div>
+                <div class="screen">
+                    <div class="app-title" style="color: #FF6B35;">FoodGuard</div>
+                    <div class="app-sub">What are you eating?</div>
+                    <div class="search-bar">
+                        <div class="placeholder">Type food items...</div>
+                        <div class="mic" style="background: #FF6B35;">&#127908;</div>
+                    </div>
+                    <div class="modes">
+                        <div class="mode" style="border-color: #fdd0b5;"><div class="m-icon">&#128247;</div><div class="m-label">Photo</div></div>
+                        <div class="mode" style="border-color: #fdd0b5;"><div class="m-icon">&#128249;</div><div class="m-label">Camera</div></div>
+                        <div class="mode" style="border-color: #fdd0b5;"><div class="m-icon">&#127908;</div><div class="m-label">Voice</div></div>
+                        <div class="mode" style="border-color: #fdd0b5;"><div class="m-icon">&#128271;</div><div class="m-label">Barcode</div></div>
+                    </div>
+                    <div class="section-lbl">Recent Meals</div>
+                    <div class="meal"><div class="m-title">Lunch</div><div class="m-items">Dal, Rice, Raita, Mango</div><div class="m-status" style="color: #d97706;">&#9888; 1 warning</div></div>
+                    <div class="meal"><div class="m-title">Breakfast</div><div class="m-items">Oats, Banana, Tea</div><div class="m-status" style="color: #059669;">&#10003; All safe</div></div>
+                    <div class="section-lbl" style="margin-top: 6px;">Analysis Preview</div>
+                    <div>
+                        <span class="chip" style="background: #ecfdf5; color: #059669;">Dal &#10003;</span>
+                        <span class="chip" style="background: #ecfdf5; color: #059669;">Rice &#10003;</span>
+                        <span class="chip" style="background: #fffbeb; color: #d97706;">Curd &#9888;</span>
+                    </div>
+                    <div class="alert" style="border-left-color: #dc2626; background: #fef2f2; margin-top: 6px;">
+                        <div class="a-title" style="color: #dc2626;">&#128308; Curd + Mango</div>
+                        <div class="a-desc">May cause digestive discomfort</div>
+                    </div>
+                    <div class="btn" style="background: #FF6B35;">&#128269; Check Safety</div>
+                    <div class="bottom-nav">
+                        <div class="nav-item" style="color: #FF6B35;"><span class="ni">&#127968;</span>Home</div>
+                        <div class="nav-item"><span class="ni">&#128247;</span>Scan</div>
+                        <div class="nav-item"><span class="ni">&#128202;</span>History</div>
+                        <div class="nav-item"><span class="ni">&#128100;</span>Profile</div>
+                    </div>
+                </div>
+            </div>
+            <div class="vote-label">Energetic, bold — stands out, tomato-fresh feel</div>
+        </div>
+
+        <!-- ============ OPTION 3: Fresh Green #22C55E ============ -->
+        <div class="demo-card">
+            <div class="color-name" style="background: #22C55E;">Option 3: Fresh Green <span class="hex">#22C55E</span></div>
+            <div class="mini-phone">
+                <div class="notch"></div>
+                <div class="screen">
+                    <div class="app-title" style="color: #22C55E;">FoodGuard</div>
+                    <div class="app-sub">What are you eating?</div>
+                    <div class="search-bar">
+                        <div class="placeholder">Type food items...</div>
+                        <div class="mic" style="background: #22C55E;">&#127908;</div>
+                    </div>
+                    <div class="modes">
+                        <div class="mode" style="border-color: #bbf7d0;"><div class="m-icon">&#128247;</div><div class="m-label">Photo</div></div>
+                        <div class="mode" style="border-color: #bbf7d0;"><div class="m-icon">&#128249;</div><div class="m-label">Camera</div></div>
+                        <div class="mode" style="border-color: #bbf7d0;"><div class="m-icon">&#127908;</div><div class="m-label">Voice</div></div>
+                        <div class="mode" style="border-color: #bbf7d0;"><div class="m-icon">&#128271;</div><div class="m-label">Barcode</div></div>
+                    </div>
+                    <div class="section-lbl">Recent Meals</div>
+                    <div class="meal"><div class="m-title">Lunch</div><div class="m-items">Dal, Rice, Raita, Mango</div><div class="m-status" style="color: #d97706;">&#9888; 1 warning</div></div>
+                    <div class="meal"><div class="m-title">Breakfast</div><div class="m-items">Oats, Banana, Tea</div><div class="m-status" style="color: #059669;">&#10003; All safe</div></div>
+                    <div class="section-lbl" style="margin-top: 6px;">Analysis Preview</div>
+                    <div>
+                        <span class="chip" style="background: #ecfdf5; color: #059669;">Dal &#10003;</span>
+                        <span class="chip" style="background: #ecfdf5; color: #059669;">Rice &#10003;</span>
+                        <span class="chip" style="background: #fffbeb; color: #d97706;">Curd &#9888;</span>
+                    </div>
+                    <div class="alert" style="border-left-color: #dc2626; background: #fef2f2; margin-top: 6px;">
+                        <div class="a-title" style="color: #dc2626;">&#128308; Curd + Mango</div>
+                        <div class="a-desc">May cause digestive discomfort</div>
+                    </div>
+                    <div class="btn" style="background: #22C55E;">&#128269; Check Safety</div>
+                    <div class="bottom-nav">
+                        <div class="nav-item" style="color: #22C55E;"><span class="ni">&#127968;</span>Home</div>
+                        <div class="nav-item"><span class="ni">&#128247;</span>Scan</div>
+                        <div class="nav-item"><span class="ni">&#128202;</span>History</div>
+                        <div class="nav-item"><span class="ni">&#128100;</span>Profile</div>
+                    </div>
+                </div>
+            </div>
+            <div class="vote-label">Healthy, natural, safe — "good for you" feel</div>
+        </div>
+
+        <!-- ============ OPTION 4: Vibrant Coral #FF5757 ============ -->
+        <div class="demo-card">
+            <div class="color-name" style="background: #FF5757;">Option 4: Vibrant Coral <span class="hex">#FF5757</span></div>
+            <div class="mini-phone">
+                <div class="notch"></div>
+                <div class="screen">
+                    <div class="app-title" style="color: #FF5757;">FoodGuard</div>
+                    <div class="app-sub">What are you eating?</div>
+                    <div class="search-bar">
+                        <div class="placeholder">Type food items...</div>
+                        <div class="mic" style="background: #FF5757;">&#127908;</div>
+                    </div>
+                    <div class="modes">
+                        <div class="mode" style="border-color: #fecaca;"><div class="m-icon">&#128247;</div><div class="m-label">Photo</div></div>
+                        <div class="mode" style="border-color: #fecaca;"><div class="m-icon">&#128249;</div><div class="m-label">Camera</div></div>
+                        <div class="mode" style="border-color: #fecaca;"><div class="m-icon">&#127908;</div><div class="m-label">Voice</div></div>
+                        <div class="mode" style="border-color: #fecaca;"><div class="m-icon">&#128271;</div><div class="m-label">Barcode</div></div>
+                    </div>
+                    <div class="section-lbl">Recent Meals</div>
+                    <div class="meal"><div class="m-title">Lunch</div><div class="m-items">Dal, Rice, Raita, Mango</div><div class="m-status" style="color: #d97706;">&#9888; 1 warning</div></div>
+                    <div class="meal"><div class="m-title">Breakfast</div><div class="m-items">Oats, Banana, Tea</div><div class="m-status" style="color: #059669;">&#10003; All safe</div></div>
+                    <div class="section-lbl" style="margin-top: 6px;">Analysis Preview</div>
+                    <div>
+                        <span class="chip" style="background: #ecfdf5; color: #059669;">Dal &#10003;</span>
+                        <span class="chip" style="background: #ecfdf5; color: #059669;">Rice &#10003;</span>
+                        <span class="chip" style="background: #fffbeb; color: #d97706;">Curd &#9888;</span>
+                    </div>
+                    <div class="alert" style="border-left-color: #dc2626; background: #fef2f2; margin-top: 6px;">
+                        <div class="a-title" style="color: #dc2626;">&#128308; Curd + Mango</div>
+                        <div class="a-desc">May cause digestive discomfort</div>
+                    </div>
+                    <div class="btn" style="background: #FF5757;">&#128269; Check Safety</div>
+                    <div class="bottom-nav">
+                        <div class="nav-item" style="color: #FF5757;"><span class="ni">&#127968;</span>Home</div>
+                        <div class="nav-item"><span class="ni">&#128247;</span>Scan</div>
+                        <div class="nav-item"><span class="ni">&#128202;</span>History</div>
+                        <div class="nav-item"><span class="ni">&#128100;</span>Profile</div>
+                    </div>
+                </div>
+            </div>
+            <div class="vote-label">Modern, eye-catching — Instagram/food-blog vibe</div>
+        </div>
+
+        <!-- ============ OPTION 5: Spice Saffron #E8890C ============ -->
+        <div class="demo-card">
+            <div class="color-name" style="background: #E8890C;">Option 5: Spice Saffron <span class="hex">#E8890C</span></div>
+            <div class="mini-phone">
+                <div class="notch"></div>
+                <div class="screen">
+                    <div class="app-title" style="color: #E8890C;">FoodGuard</div>
+                    <div class="app-sub">What are you eating?</div>
+                    <div class="search-bar">
+                        <div class="placeholder">Type food items...</div>
+                        <div class="mic" style="background: #E8890C;">&#127908;</div>
+                    </div>
+                    <div class="modes">
+                        <div class="mode" style="border-color: #fde68a;"><div class="m-icon">&#128247;</div><div class="m-label">Photo</div></div>
+                        <div class="mode" style="border-color: #fde68a;"><div class="m-icon">&#128249;</div><div class="m-label">Camera</div></div>
+                        <div class="mode" style="border-color: #fde68a;"><div class="m-icon">&#127908;</div><div class="m-label">Voice</div></div>
+                        <div class="mode" style="border-color: #fde68a;"><div class="m-icon">&#128271;</div><div class="m-label">Barcode</div></div>
+                    </div>
+                    <div class="section-lbl">Recent Meals</div>
+                    <div class="meal"><div class="m-title">Lunch</div><div class="m-items">Dal, Rice, Raita, Mango</div><div class="m-status" style="color: #d97706;">&#9888; 1 warning</div></div>
+                    <div class="meal"><div class="m-title">Breakfast</div><div class="m-items">Oats, Banana, Tea</div><div class="m-status" style="color: #059669;">&#10003; All safe</div></div>
+                    <div class="section-lbl" style="margin-top: 6px;">Analysis Preview</div>
+                    <div>
+                        <span class="chip" style="background: #ecfdf5; color: #059669;">Dal &#10003;</span>
+                        <span class="chip" style="background: #ecfdf5; color: #059669;">Rice &#10003;</span>
+                        <span class="chip" style="background: #fffbeb; color: #d97706;">Curd &#9888;</span>
+                    </div>
+                    <div class="alert" style="border-left-color: #dc2626; background: #fef2f2; margin-top: 6px;">
+                        <div class="a-title" style="color: #dc2626;">&#128308; Curd + Mango</div>
+                        <div class="a-desc">May cause digestive discomfort</div>
+                    </div>
+                    <div class="btn" style="background: #E8890C;">&#128269; Check Safety</div>
+                    <div class="bottom-nav">
+                        <div class="nav-item" style="color: #E8890C;"><span class="ni">&#127968;</span>Home</div>
+                        <div class="nav-item"><span class="ni">&#128247;</span>Scan</div>
+                        <div class="nav-item"><span class="ni">&#128202;</span>History</div>
+                        <div class="nav-item"><span class="ni">&#128100;</span>Profile</div>
+                    </div>
+                </div>
+            </div>
+            <div class="vote-label">Indian spice inspired — turmeric/saffron, warm & cultural</div>
+        </div>
+
+        <!-- ============ OPTION 6: Deep Mango #FF8C42 ============ -->
+        <div class="demo-card">
+            <div class="color-name" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">Option 6: Mango Gradient <span class="hex">#FF6B35 → #FF8C42</span></div>
+            <div class="mini-phone">
+                <div class="notch"></div>
+                <div class="screen">
+                    <div class="app-title" style="background: linear-gradient(135deg, #FF6B35, #FF8C42); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">FoodGuard</div>
+                    <div class="app-sub">What are you eating?</div>
+                    <div class="search-bar">
+                        <div class="placeholder">Type food items...</div>
+                        <div class="mic" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">&#127908;</div>
+                    </div>
+                    <div class="modes">
+                        <div class="mode" style="border-color: #fdd0b5;"><div class="m-icon">&#128247;</div><div class="m-label">Photo</div></div>
+                        <div class="mode" style="border-color: #fdd0b5;"><div class="m-icon">&#128249;</div><div class="m-label">Camera</div></div>
+                        <div class="mode" style="border-color: #fdd0b5;"><div class="m-icon">&#127908;</div><div class="m-label">Voice</div></div>
+                        <div class="mode" style="border-color: #fdd0b5;"><div class="m-icon">&#128271;</div><div class="m-label">Barcode</div></div>
+                    </div>
+                    <div class="section-lbl">Recent Meals</div>
+                    <div class="meal"><div class="m-title">Lunch</div><div class="m-items">Dal, Rice, Raita, Mango</div><div class="m-status" style="color: #d97706;">&#9888; 1 warning</div></div>
+                    <div class="meal"><div class="m-title">Breakfast</div><div class="m-items">Oats, Banana, Tea</div><div class="m-status" style="color: #059669;">&#10003; All safe</div></div>
+                    <div class="section-lbl" style="margin-top: 6px;">Analysis Preview</div>
+                    <div>
+                        <span class="chip" style="background: #ecfdf5; color: #059669;">Dal &#10003;</span>
+                        <span class="chip" style="background: #ecfdf5; color: #059669;">Rice &#10003;</span>
+                        <span class="chip" style="background: #fffbeb; color: #d97706;">Curd &#9888;</span>
+                    </div>
+                    <div class="alert" style="border-left-color: #dc2626; background: #fef2f2; margin-top: 6px;">
+                        <div class="a-title" style="color: #dc2626;">&#128308; Curd + Mango</div>
+                        <div class="a-desc">May cause digestive discomfort</div>
+                    </div>
+                    <div class="btn" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">&#128269; Check Safety</div>
+                    <div class="bottom-nav">
+                        <div class="nav-item" style="color: #FF6B35;"><span class="ni">&#127968;</span>Home</div>
+                        <div class="nav-item"><span class="ni">&#128247;</span>Scan</div>
+                        <div class="nav-item"><span class="ni">&#128202;</span>History</div>
+                        <div class="nav-item"><span class="ni">&#128100;</span>Profile</div>
+                    </div>
+                </div>
+            </div>
+            <div class="vote-label">Gradient tomato-to-mango — premium, dynamic, unique</div>
+        </div>
+
+    </div>
+
+    <div style="text-align: center; margin: 30px 0; color: #6b7280; font-size: 13px;">
+        <a href="index.html" style="color: #6b7280; text-decoration: none;">&larr; Back to Wireframe Home</a>
+    </div>
+</body>
+</html>

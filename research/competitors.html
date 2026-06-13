@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market & Competitors — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1100px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; }
+        .market-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin: 15px 0; }
+        .market-card h4 { color: #22d3ee; margin-bottom: 10px; }
+        .key-stat { display: flex; gap: 20px; flex-wrap: wrap; margin: 20px 0; }
+        .stat-box { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 20px; flex: 1; min-width: 200px; text-align: center; }
+        .stat-box .num { font-size: 1.8rem; font-weight: 700; color: #22d3ee; }
+        .stat-box .label { font-size: 0.8rem; color: #94a3b8; margin-top: 5px; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout h4 { color: #f1f5f9; margin-bottom: 8px; }
+        .yes { color: #6ee7b7; }
+        .no { color: #f87171; }
+        .partial { color: #fbbf24; }
+
+        /* Competitor comparison diagram */
+        .diagram { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 30px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html" class="active">&#128202; Market & Competitors</a>
+            <a href="ai-technology.html">&#129302; AI & Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources & APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features & How</a>
+            <a href="architecture.html">&#128736; Architecture & Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html">&#128203; What We Need</a>
+            <a href="third-party-apis.html">&#128268; Third-Party APIs</a>
+            <a href="integration-strategy.html">&#128279; Integration Strategy</a>
+            <a href="project-phases.html">&#128197; Project Phases &amp; Releases</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html">&#9888; Risks & Legal</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>Market Analysis & Competitor Landscape</h2>
+
+        <!-- Market Size -->
+        <h3>1. Market Size & Growth</h3>
+
+        <div class="key-stat">
+            <div class="stat-box"><div class="num">$4.56B</div><div class="label">Nutrition Apps Market by 2030</div></div>
+            <div class="stat-box"><div class="num">13.4%</div><div class="label">CAGR (2025-2030)</div></div>
+            <div class="stat-box"><div class="num">$9.24B</div><div class="label">Food Safety Software by 2033</div></div>
+            <div class="stat-box"><div class="num">36.4%</div><div class="label">North America Market Share</div></div>
+        </div>
+
+        <div class="market-card">
+            <h4>Market Segments Relevant to FoodGuard</h4>
+            <table>
+                <thead>
+                    <tr><th>Market Segment</th><th>2024 Value</th><th>Projected</th><th>CAGR</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Nutrition Apps</td><td>$2.14B</td><td>$4.56B (2030)</td><td>13.4%</td></tr>
+                    <tr><td>Food Safety Software</td><td>$3.52B</td><td>$9.24B (2033)</td><td>11.2%</td></tr>
+                    <tr><td>Food Safety Management</td><td>$599M (2021)</td><td>$2.1B (2033)</td><td>11.1%</td></tr>
+                    <tr><td>Food Tracking Apps</td><td>Growing</td><td>Significant by 2033</td><td>High</td></tr>
+                </tbody>
+            </table>
+            <p style="color: #94a3b8; font-size: 0.85rem; margin-top: 10px;">
+                Sources: <a href="https://www.grandviewresearch.com/industry-analysis/diet-nutrition-apps-market-report" target="_blank" style="color: #22d3ee;">Grand View Research</a>,
+                <a href="https://www.verifiedmarketreports.com/product/food-safety-software-market/" target="_blank" style="color: #22d3ee;">Verified Market Reports</a>,
+                <a href="https://www.businessresearchinsights.com/market-reports/nutrition-apps-market-113878" target="_blank" style="color: #22d3ee;">Business Research Insights</a>
+            </p>
+        </div>
+
+        <!-- Competitor Feature Matrix -->
+        <h3>2. Competitor Feature Comparison</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>MyFitnessPal</th>
+                    <th>Yummly</th>
+                    <th>Fooducate</th>
+                    <th>Zoe</th>
+                    <th>HealthifyMe</th>
+                    <th>Noom</th>
+                    <th style="color: #22d3ee;">FoodGuard (Ours)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Calorie Tracking</td>
+                    <td class="yes">Yes</td><td class="no">No</td><td class="yes">Yes</td>
+                    <td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td>
+                    <td class="partial">Optional</td>
+                </tr>
+                <tr>
+                    <td>Food Combination Safety</td>
+                    <td class="no">No</td><td class="no">No</td><td class="no">No</td>
+                    <td class="no">No</td><td class="no">No</td><td class="no">No</td>
+                    <td class="yes">YES - Core</td>
+                </tr>
+                <tr>
+                    <td>Drug-Food Interaction</td>
+                    <td class="no">No</td><td class="no">No</td><td class="no">No</td>
+                    <td class="no">No</td><td class="no">No</td><td class="no">No</td>
+                    <td class="yes">YES</td>
+                </tr>
+                <tr>
+                    <td>Real-time Camera Detection</td>
+                    <td class="no">No</td><td class="no">No</td><td class="no">No</td>
+                    <td class="no">No</td><td class="partial">Basic photo</td><td class="no">No</td>
+                    <td class="yes">YES - AR</td>
+                </tr>
+                <tr>
+                    <td>Photo Food Recognition</td>
+                    <td class="partial">Basic</td><td class="no">No</td><td class="no">No</td>
+                    <td class="no">No</td><td class="yes">Yes</td><td class="no">No</td>
+                    <td class="yes">YES - Advanced</td>
+                </tr>
+                <tr>
+                    <td>Voice Input</td>
+                    <td class="no">No</td><td class="no">No</td><td class="no">No</td>
+                    <td class="no">No</td><td class="no">No</td><td class="no">No</td>
+                    <td class="yes">YES</td>
+                </tr>
+                <tr>
+                    <td>Allergen Warnings</td>
+                    <td class="partial">Basic</td><td class="partial">Recipe level</td><td class="partial">Basic</td>
+                    <td class="no">No</td><td class="partial">Basic</td><td class="no">No</td>
+                    <td class="yes">YES - Cross-react</td>
+                </tr>
+                <tr>
+                    <td>Personalized Health Profile</td>
+                    <td class="partial">Basic</td><td class="no">No</td><td class="partial">Basic</td>
+                    <td class="yes">Deep</td><td class="yes">Yes</td><td class="yes">Yes</td>
+                    <td class="yes">YES</td>
+                </tr>
+                <tr>
+                    <td>Pregnancy Mode</td>
+                    <td class="no">No</td><td class="no">No</td><td class="no">No</td>
+                    <td class="no">No</td><td class="no">No</td><td class="no">No</td>
+                    <td class="yes">YES</td>
+                </tr>
+                <tr>
+                    <td>Evidence-Based Sources</td>
+                    <td class="partial">USDA only</td><td class="no">No</td><td class="partial">Some</td>
+                    <td class="yes">Strong</td><td class="partial">Some</td><td class="partial">Some</td>
+                    <td class="yes">WHO/FDA/NIH</td>
+                </tr>
+                <tr>
+                    <td>Offline Mode</td>
+                    <td class="partial">Limited</td><td class="no">No</td><td class="no">No</td>
+                    <td class="no">No</td><td class="no">No</td><td class="no">No</td>
+                    <td class="yes">YES</td>
+                </tr>
+                <tr>
+                    <td>Multi-language</td>
+                    <td class="yes">Yes</td><td class="partial">Some</td><td class="no">English</td>
+                    <td class="partial">Some</td><td class="yes">Yes</td><td class="partial">Some</td>
+                    <td class="yes">YES</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="callout">
+            <h4>Key Finding: Complete Market Gap</h4>
+            <p>Not a single competitor offers food combination safety checking. This is our entire value proposition. Every existing app focuses on individual food properties (calories, nutrients, grades) but NONE cross-reference multiple foods against each other for safety.</p>
+        </div>
+
+        <!-- Blue Ocean Diagram -->
+        <h3>3. Blue Ocean Strategy — Value Curve</h3>
+        <div class="diagram">
+            <svg width="750" height="350" viewBox="0 0 750 350">
+                <!-- Axes -->
+                <line x1="80" y1="300" x2="720" y2="300" stroke="#334155" stroke-width="2"/>
+                <line x1="80" y1="50" x2="80" y2="300" stroke="#334155" stroke-width="2"/>
+
+                <!-- Y axis labels -->
+                <text x="30" y="300" fill="#64748b" font-size="10">Low</text>
+                <text x="30" y="175" fill="#64748b" font-size="10">Med</text>
+                <text x="30" y="60" fill="#64748b" font-size="10">High</text>
+
+                <!-- X axis labels -->
+                <text x="110" y="330" fill="#94a3b8" font-size="9" text-anchor="middle">Calorie</text>
+                <text x="110" y="342" fill="#94a3b8" font-size="9" text-anchor="middle">Track</text>
+                <text x="200" y="330" fill="#94a3b8" font-size="9" text-anchor="middle">Combo</text>
+                <text x="200" y="342" fill="#94a3b8" font-size="9" text-anchor="middle">Safety</text>
+                <text x="290" y="330" fill="#94a3b8" font-size="9" text-anchor="middle">Drug</text>
+                <text x="290" y="342" fill="#94a3b8" font-size="9" text-anchor="middle">Interact</text>
+                <text x="380" y="330" fill="#94a3b8" font-size="9" text-anchor="middle">Live</text>
+                <text x="380" y="342" fill="#94a3b8" font-size="9" text-anchor="middle">Camera</text>
+                <text x="470" y="330" fill="#94a3b8" font-size="9" text-anchor="middle">Voice</text>
+                <text x="470" y="342" fill="#94a3b8" font-size="9" text-anchor="middle">Input</text>
+                <text x="560" y="330" fill="#94a3b8" font-size="9" text-anchor="middle">Evidence</text>
+                <text x="560" y="342" fill="#94a3b8" font-size="9" text-anchor="middle">Sources</text>
+                <text x="650" y="330" fill="#94a3b8" font-size="9" text-anchor="middle">Offline</text>
+                <text x="650" y="342" fill="#94a3b8" font-size="9" text-anchor="middle">Mode</text>
+
+                <!-- Competitors line (avg) - gray -->
+                <polyline points="110,100 200,290 290,290 380,280 470,290 560,220 650,260"
+                    fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5"/>
+
+                <!-- FoodGuard line - cyan -->
+                <polyline points="110,180 200,60 290,60 380,60 470,60 560,70 650,80"
+                    fill="none" stroke="#22d3ee" stroke-width="3"/>
+
+                <!-- Dots - Competitors -->
+                <circle cx="110" cy="100" r="4" fill="#64748b"/>
+                <circle cx="200" cy="290" r="4" fill="#64748b"/>
+                <circle cx="290" cy="290" r="4" fill="#64748b"/>
+                <circle cx="380" cy="280" r="4" fill="#64748b"/>
+                <circle cx="470" cy="290" r="4" fill="#64748b"/>
+                <circle cx="560" cy="220" r="4" fill="#64748b"/>
+                <circle cx="650" cy="260" r="4" fill="#64748b"/>
+
+                <!-- Dots - FoodGuard -->
+                <circle cx="110" cy="180" r="5" fill="#22d3ee"/>
+                <circle cx="200" cy="60" r="5" fill="#22d3ee"/>
+                <circle cx="290" cy="60" r="5" fill="#22d3ee"/>
+                <circle cx="380" cy="60" r="5" fill="#22d3ee"/>
+                <circle cx="470" cy="60" r="5" fill="#22d3ee"/>
+                <circle cx="560" cy="70" r="5" fill="#22d3ee"/>
+                <circle cx="650" cy="80" r="5" fill="#22d3ee"/>
+
+                <!-- Legend -->
+                <line x1="420" y1="20" x2="450" y2="20" stroke="#22d3ee" stroke-width="3"/>
+                <text x="455" y="24" fill="#22d3ee" font-size="11">FoodGuard</text>
+                <line x1="540" y1="20" x2="570" y2="20" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5"/>
+                <text x="575" y="24" fill="#64748b" font-size="11">Competitors (avg)</text>
+            </svg>
+        </div>
+
+        <!-- Monetization -->
+        <h3>4. Monetization Strategy</h3>
+
+        <table>
+            <thead><tr><th>Tier</th><th>Price</th><th>Features</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td><strong>Free</strong></td>
+                    <td>$0</td>
+                    <td>5 combo checks/day, text input only, basic alerts, ads</td>
+                </tr>
+                <tr>
+                    <td><strong>Premium</strong></td>
+                    <td>$4.99/mo or $39.99/yr</td>
+                    <td>Unlimited checks, all 4 input modes, drug interactions, allergen profile, no ads, offline mode</td>
+                </tr>
+                <tr>
+                    <td><strong>Family</strong></td>
+                    <td>$7.99/mo or $59.99/yr</td>
+                    <td>Up to 6 family profiles, child/pregnancy mode, shared meal planning</td>
+                </tr>
+                <tr>
+                    <td><strong>B2B (Restaurant/Canteen)</strong></td>
+                    <td>Custom pricing</td>
+                    <td>Menu safety analysis, allergen compliance, API access, white-label</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Target Users -->
+        <h3>5. Target User Segments</h3>
+
+        <div class="diagram">
+            <svg width="700" height="320" viewBox="0 0 700 320">
+                <!-- Segment boxes -->
+                <rect x="20" y="20" width="200" height="130" rx="10" fill="#1e3a5f" stroke="#22d3ee" stroke-width="1.5"/>
+                <text x="120" y="50" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="bold">Health-Conscious</text>
+                <text x="120" y="75" text-anchor="middle" fill="#94a3b8" font-size="10">Ages 25-45</text>
+                <text x="120" y="95" text-anchor="middle" fill="#94a3b8" font-size="10">Already use nutrition apps</text>
+                <text x="120" y="115" text-anchor="middle" fill="#94a3b8" font-size="10">Want safety + nutrition</text>
+                <text x="120" y="135" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">~800M globally</text>
+
+                <rect x="250" y="20" width="200" height="130" rx="10" fill="#1e3a5f" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="350" y="50" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="bold">Parents</text>
+                <text x="350" y="75" text-anchor="middle" fill="#94a3b8" font-size="10">Ages 28-45</text>
+                <text x="350" y="95" text-anchor="middle" fill="#94a3b8" font-size="10">Worried about kids' food</text>
+                <text x="350" y="115" text-anchor="middle" fill="#94a3b8" font-size="10">Allergies, baby food safety</text>
+                <text x="350" y="135" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">~500M globally</text>
+
+                <rect x="480" y="20" width="200" height="130" rx="10" fill="#1e3a5f" stroke="#f87171" stroke-width="1.5"/>
+                <text x="580" y="50" text-anchor="middle" fill="#f87171" font-size="13" font-weight="bold">Medication Users</text>
+                <text x="580" y="75" text-anchor="middle" fill="#94a3b8" font-size="10">Ages 40+</text>
+                <text x="580" y="95" text-anchor="middle" fill="#94a3b8" font-size="10">On daily medication</text>
+                <text x="580" y="115" text-anchor="middle" fill="#94a3b8" font-size="10">Need drug-food checks</text>
+                <text x="580" y="135" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">~2B globally</text>
+
+                <rect x="130" y="180" width="200" height="130" rx="10" fill="#1e3a5f" stroke="#c084fc" stroke-width="1.5"/>
+                <text x="230" y="210" text-anchor="middle" fill="#c084fc" font-size="13" font-weight="bold">Pregnant Women</text>
+                <text x="230" y="235" text-anchor="middle" fill="#94a3b8" font-size="10">Hyper-aware of food safety</text>
+                <text x="230" y="255" text-anchor="middle" fill="#94a3b8" font-size="10">Mercury, listeria concerns</text>
+                <text x="230" y="275" text-anchor="middle" fill="#94a3b8" font-size="10">High engagement</text>
+                <text x="230" y="295" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">~140M/year</text>
+
+                <rect x="370" y="180" width="200" height="130" rx="10" fill="#1e3a5f" stroke="#fb923c" stroke-width="1.5"/>
+                <text x="470" y="210" text-anchor="middle" fill="#fb923c" font-size="13" font-weight="bold">Allergy Sufferers</text>
+                <text x="470" y="235" text-anchor="middle" fill="#94a3b8" font-size="10">All ages</text>
+                <text x="470" y="255" text-anchor="middle" fill="#94a3b8" font-size="10">Cross-reactivity fear</text>
+                <text x="470" y="275" text-anchor="middle" fill="#94a3b8" font-size="10">Life-threatening stakes</text>
+                <text x="470" y="295" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">~520M globally</text>
+            </svg>
+        </div>
+
+    </div>
+</body>
+</html>

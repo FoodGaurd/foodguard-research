@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Phases & Releases — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; z-index: 10; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1300px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 35px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        h4 { color: #fbbf24; margin: 20px 0 10px; font-size: 1.1rem; }
+        h5 { color: #22d3ee; margin: 15px 0 8px; font-size: 0.95rem; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; position: sticky; top: 0; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; vertical-align: top; }
+        a { color: #22d3ee; text-decoration: none; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout.success { border-left-color: #22c55e; }
+        .callout.warning { border-left-color: #f87171; }
+        .callout.phase1 { border-left-color: #6ee7b7; }
+        .callout.phase2 { border-left-color: #fbbf24; }
+        .callout.phase3 { border-left-color: #c084fc; }
+        .callout h4 { color: #f1f5f9; margin: 0 0 8px 0; }
+        .callout p { margin: 0; }
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+        .badge.mvp { background: #065f46; color: #6ee7b7; }
+        .badge.v2 { background: #713f12; color: #fbbf24; }
+        .badge.v3 { background: #3b0764; color: #c084fc; }
+        .badge.sprint { background: #1e3a5f; color: #60a5fa; }
+        .badge.repo { background: #7f1d1d; color: #fca5a5; }
+        ul, ol { color: #cbd5e1; margin: 8px 0 15px 20px; line-height: 2; font-size: 0.9rem; }
+        ol ol { margin: 4px 0 4px 20px; }
+        code { background: #334155; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; color: #fbbf24; }
+
+        /* Phase header */
+        .phase-header { background: #1e293b; border: 2px solid; border-radius: 16px; padding: 30px; margin: 30px 0 20px; }
+        .phase-header.p1 { border-color: #6ee7b7; }
+        .phase-header.p2 { border-color: #fbbf24; }
+        .phase-header.p3 { border-color: #c084fc; }
+        .phase-header h3 { margin: 0; border: none; padding: 0; }
+        .phase-header .meta { display: flex; gap: 20px; margin-top: 10px; font-size: 0.85rem; color: #94a3b8; }
+
+        /* Sprint card */
+        .sprint { background: #0f172a; border: 1px solid #334155; border-radius: 12px; margin: 20px 0; overflow: hidden; }
+        .sprint-header { background: #1e293b; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .sprint-header h5 { margin: 0; color: #e2e8f0; font-size: 1rem; }
+        .sprint-body { padding: 20px; }
+
+        /* Flow card */
+        .flow { background: #1e293b; border: 1px solid #334155; border-radius: 10px; margin: 12px 0; padding: 18px; }
+        .flow h5 { color: #22d3ee; margin: 0 0 10px 0; font-size: 0.95rem; }
+        .flow .steps { margin-left: 10px; }
+        .flow .steps li { margin-bottom: 4px; }
+
+        /* Deliverable tag */
+        .deliverable { display: inline-block; background: #065f46; color: #6ee7b7; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin: 2px 3px; }
+        .deliverable.repo { background: #7f1d1d; color: #fca5a5; }
+        .deliverable.pr { background: #1e3a5f; color: #60a5fa; }
+
+        /* Git tag */
+        .git-tag { display: inline-block; background: #334155; color: #e2e8f0; padding: 4px 12px; border-radius: 6px; font-family: monospace; font-size: 0.8rem; margin: 5px 3px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market & Competitors</a>
+            <a href="ai-technology.html">&#129302; AI & Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources & APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features & How</a>
+            <a href="architecture.html">&#128736; Architecture & Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html">&#128203; What We Need</a>
+            <a href="third-party-apis.html">&#128268; Third-Party APIs</a>
+            <a href="integration-strategy.html">&#128279; Integration Strategy</a>
+            <a href="project-phases.html" class="active">&#128197; Project Phases & Releases</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html">&#9888; Risks & Legal</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>Project Phases & Releases — Complete Execution Plan</h2>
+        <p>Every feature, flow, and deliverable broken into phases, sprints, and step-by-step tasks. Each sprint ends with a working, testable increment. Git releases tagged per sprint.</p>
+
+        <!-- ============================================================ -->
+        <!-- OVERVIEW -->
+        <!-- ============================================================ -->
+        <h3>0. Release Overview & Git Strategy</h3>
+
+        <table>
+            <thead><tr><th>Phase</th><th>Codename</th><th>Sprints</th><th>Git Tag</th><th>What Ships</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge mvp">Phase 1 — MVP</span></td>
+                    <td>Foundation</td>
+                    <td>8 sprints (2 weeks each)</td>
+                    <td><span class="git-tag">v1.0.0</span></td>
+                    <td>Core app: text + photo + voice input, AI combo check, drug interactions, health profile, web + mobile</td>
+                </tr>
+                <tr>
+                    <td><span class="badge v2">Phase 2 — V2</span></td>
+                    <td>Intelligence</td>
+                    <td>6 sprints (2 weeks each)</td>
+                    <td><span class="git-tag">v2.0.0</span></td>
+                    <td>Live camera + AR, barcode scanner, menu scanner, offline mode, pregnancy/child mode, multi-language</td>
+                </tr>
+                <tr>
+                    <td><span class="badge v3">Phase 3 — V3</span></td>
+                    <td>Scale</td>
+                    <td>4 sprints (2 weeks each)</td>
+                    <td><span class="git-tag">v3.0.0</span></td>
+                    <td>Family dashboard, wearable app, B2B API, symptom correlation, grocery integration</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>Git Repository Structure</h4>
+        <table>
+            <thead><tr><th>Repo</th><th>Purpose</th><th>Tech</th></tr></thead>
+            <tbody>
+                <tr><td><code>FoodGaurd/foodguard-research</code></td><td>Research docs, wireframes, planning (this repo)</td><td>HTML/CSS</td></tr>
+                <tr><td><code>FoodGaurd/foodguard-api</code></td><td>Backend API server</td><td>FastAPI (Python)</td></tr>
+                <tr><td><code>FoodGaurd/foodguard-mobile</code></td><td>iOS + Android mobile app</td><td>Flutter (Dart)</td></tr>
+                <tr><td><code>FoodGaurd/foodguard-web</code></td><td>Web application</td><td>Next.js 15 (React)</td></tr>
+                <tr><td><code>FoodGaurd/foodguard-ml</code></td><td>ML model training, datasets, evaluation</td><td>Python (PyTorch)</td></tr>
+                <tr><td><code>FoodGaurd/foodguard-infra</code></td><td>Infrastructure as code, CI/CD</td><td>Terraform, Docker, GitHub Actions</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Branch Strategy</h4>
+        <ul>
+            <li><code>main</code> — production-ready releases only</li>
+            <li><code>develop</code> — integration branch for current sprint</li>
+            <li><code>feature/*</code> — individual feature branches (e.g., <code>feature/text-input</code>)</li>
+            <li><code>release/v1.0.0</code> — release candidate branches</li>
+            <li><code>hotfix/*</code> — urgent production fixes</li>
+        </ul>
+
+        <!-- ============================================================ -->
+        <!-- PHASE 1: MVP -->
+        <!-- ============================================================ -->
+        <div class="phase-header p1">
+            <h3><span class="badge mvp">PHASE 1</span> — MVP (Foundation)</h3>
+            <div class="meta">
+                <span>8 Sprints (16 weeks)</span>
+                <span>Release: <span class="git-tag">v1.0.0</span></span>
+                <span>Repos: api, mobile, web, ml, infra</span>
+            </div>
+        </div>
+
+        <!-- SPRINT 1.1 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 1.1 — Project Setup & Infrastructure</h5>
+                <span class="badge sprint">Week 1-2</span>
+            </div>
+            <div class="sprint-body">
+                <p><strong>Goal:</strong> All repos created, CI/CD running, dev environment working, database schema deployed.</p>
+
+                <div class="flow">
+                    <h5>Flow 1.1.1: Repository & Monorepo Setup</h5>
+                    <ol class="steps">
+                        <li>Create GitHub org <code>FoodGaurd</code> with team permissions</li>
+                        <li>Create all 6 repos with README, LICENSE (MIT), .gitignore</li>
+                        <li>Set branch protection on <code>main</code> (require PR review, CI pass)</li>
+                        <li>Create <code>develop</code> branch in each repo</li>
+                        <li>Add CODEOWNERS file for review routing</li>
+                    </ol>
+                    <div><span class="deliverable repo">Git: repos created</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.1.2: Backend API Project Scaffolding</h5>
+                    <ol class="steps">
+                        <li>Init FastAPI project with Poetry/uv for dependency management</li>
+                        <li>Project structure:
+                            <ol>
+                                <li><code>app/</code> — main application</li>
+                                <li><code>app/api/v1/</code> — versioned API routes</li>
+                                <li><code>app/services/</code> — business logic layer</li>
+                                <li><code>app/models/</code> — SQLAlchemy ORM models</li>
+                                <li><code>app/schemas/</code> — Pydantic request/response schemas</li>
+                                <li><code>app/core/</code> — config, security, dependencies</li>
+                                <li><code>app/ai/</code> — AI engine wrappers (Claude, Gemini)</li>
+                                <li><code>tests/</code> — pytest test suite</li>
+                            </ol>
+                        </li>
+                        <li>Add FastAPI with uvicorn, configure CORS</li>
+                        <li>Add health check endpoint: <code>GET /health</code></li>
+                        <li>Add OpenAPI docs at <code>/docs</code></li>
+                        <li>Write first test: health check returns 200</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: API boots, /health works, /docs loads</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.1.3: Database Setup</h5>
+                    <ol class="steps">
+                        <li>Set up PostgreSQL (local Docker + cloud staging)</li>
+                        <li>Add Alembic for database migrations</li>
+                        <li>Create initial migration with core tables:
+                            <ol>
+                                <li><code>users</code> — id, email, name, age, created_at</li>
+                                <li><code>health_profiles</code> — user_id, allergies[], conditions[], diet_type</li>
+                                <li><code>user_medications</code> — user_id, drug_name, drug_id, dosage</li>
+                                <li><code>foods</code> — id, name, names_i18n, category, cuisine, is_dish</li>
+                                <li><code>food_ingredients</code> — dish_id, ingredient_id, quantity</li>
+                                <li><code>ai_cache</code> — id, food_items[], severity, ai_response, confidence</li>
+                                <li><code>meals</code> — id, user_id, items[], timestamp, risk_score</li>
+                            </ol>
+                        </li>
+                        <li>Add pgvector extension for embedding-based food search</li>
+                        <li>Add Redis for caching (Docker)</li>
+                        <li>Run migration, verify all tables created</li>
+                        <li>Write seed script for 100 sample foods</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: DB schema live, seed data loaded</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.1.4: Mobile App Scaffolding</h5>
+                    <ol class="steps">
+                        <li>Create Flutter project targeting iOS 16+ and Android 12+</li>
+                        <li>Set up folder structure:
+                            <ol>
+                                <li><code>lib/screens/</code> — UI screens</li>
+                                <li><code>lib/widgets/</code> — reusable components</li>
+                                <li><code>lib/services/</code> — API clients, AI wrappers</li>
+                                <li><code>lib/models/</code> — data models</li>
+                                <li><code>lib/providers/</code> — state management (Riverpod)</li>
+                                <li><code>lib/core/</code> — theme, constants, routes</li>
+                            </ol>
+                        </li>
+                        <li>Add Riverpod for state management</li>
+                        <li>Add dio for HTTP client</li>
+                        <li>Create app theme (colors from wireframe: dark mode default)</li>
+                        <li>Create bottom navigation: Home, Scan, History, Profile</li>
+                        <li>Build on iOS simulator + Android emulator, verify runs</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Flutter app boots on both platforms</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.1.5: Web App Scaffolding</h5>
+                    <ol class="steps">
+                        <li>Create Next.js 15 project with App Router</li>
+                        <li>Add Tailwind CSS + shadcn/ui component library</li>
+                        <li>Set up folder structure:
+                            <ol>
+                                <li><code>app/</code> — pages and layouts</li>
+                                <li><code>components/</code> — UI components</li>
+                                <li><code>lib/</code> — utilities, API client</li>
+                                <li><code>services/</code> — API service layer</li>
+                            </ol>
+                        </li>
+                        <li>Create landing page layout</li>
+                        <li>Create dashboard layout (sidebar + main)</li>
+                        <li>Add API client wrapper for backend</li>
+                        <li>Verify dev server runs, page loads</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Next.js app runs, landing page visible</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.1.6: CI/CD Pipeline</h5>
+                    <ol class="steps">
+                        <li>GitHub Actions workflow for <code>foodguard-api</code>:
+                            <ol>
+                                <li>Lint (ruff) on every PR</li>
+                                <li>Type check (mypy) on every PR</li>
+                                <li>Run pytest on every PR</li>
+                                <li>Build Docker image on merge to develop</li>
+                            </ol>
+                        </li>
+                        <li>GitHub Actions for <code>foodguard-mobile</code>:
+                            <ol>
+                                <li>Flutter analyze on every PR</li>
+                                <li>Flutter test on every PR</li>
+                                <li>Build APK/IPA on merge to develop</li>
+                            </ol>
+                        </li>
+                        <li>GitHub Actions for <code>foodguard-web</code>:
+                            <ol>
+                                <li>ESLint + TypeScript check on every PR</li>
+                                <li>Build check on every PR</li>
+                                <li>Preview deploy to Vercel on PR</li>
+                            </ol>
+                        </li>
+                        <li>Create Docker Compose for local dev (API + DB + Redis)</li>
+                        <li>Write Dockerfile for API service</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: All CI pipelines green on first run</span></div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Sprint 1.1 Git Tag:</strong> <span class="git-tag">v0.1.0-setup</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT 1.2 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 1.2 — Authentication & User Profile</h5>
+                <span class="badge sprint">Week 3-4</span>
+            </div>
+            <div class="sprint-body">
+                <p><strong>Goal:</strong> Users can register, login, and set up health profile with allergies, medications, and dietary preferences.</p>
+
+                <div class="flow">
+                    <h5>Flow 1.2.1: Authentication System</h5>
+                    <ol class="steps">
+                        <li><strong>Backend:</strong>
+                            <ol>
+                                <li>Integrate Firebase Auth SDK (server-side token verification)</li>
+                                <li>Create <code>POST /api/v1/auth/register</code> — creates user record after Firebase signup</li>
+                                <li>Create <code>POST /api/v1/auth/login</code> — verifies Firebase token, returns JWT session</li>
+                                <li>Create auth middleware — validates JWT on protected routes</li>
+                                <li>Create <code>GET /api/v1/auth/me</code> — returns current user</li>
+                                <li>Write tests for all auth endpoints</li>
+                            </ol>
+                        </li>
+                        <li><strong>Mobile:</strong>
+                            <ol>
+                                <li>Add Firebase Auth Flutter plugin</li>
+                                <li>Build login screen: email/password + Google Sign-In + Apple Sign-In</li>
+                                <li>Build registration screen with name, email, password</li>
+                                <li>Implement token storage (flutter_secure_storage)</li>
+                                <li>Add auth state management (Riverpod AuthNotifier)</li>
+                                <li>Add auth guard — redirect to login if not authenticated</li>
+                            </ol>
+                        </li>
+                        <li><strong>Web:</strong>
+                            <ol>
+                                <li>Add Firebase Auth JS SDK</li>
+                                <li>Build login/register page with form validation</li>
+                                <li>Implement session management (httpOnly cookies or token)</li>
+                                <li>Add auth middleware for protected pages</li>
+                            </ol>
+                        </li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: User can register + login on mobile & web</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.2.2: Health Profile Setup</h5>
+                    <ol class="steps">
+                        <li><strong>Backend:</strong>
+                            <ol>
+                                <li>Create <code>POST /api/v1/profile</code> — create/update health profile</li>
+                                <li>Create <code>GET /api/v1/profile</code> — get current user's profile</li>
+                                <li>Profile fields: allergies (multi-select from 14 EU allergens + custom), conditions (diabetes, kidney, heart, pregnancy), diet_type (veg/vegan/gluten-free/halal/kosher), age, weight</li>
+                                <li>Validate inputs, store encrypted</li>
+                                <li>Write tests</li>
+                            </ol>
+                        </li>
+                        <li><strong>Mobile:</strong>
+                            <ol>
+                                <li>Build onboarding flow (3 screens):
+                                    <ol>
+                                        <li>Screen 1: Allergies — chip selection from standard list + custom input</li>
+                                        <li>Screen 2: Health conditions — checkbox list + "None" option</li>
+                                        <li>Screen 3: Dietary preferences — single select</li>
+                                    </ol>
+                                </li>
+                                <li>Store profile locally (encrypted) + sync to server</li>
+                                <li>Add "Edit Profile" in settings</li>
+                            </ol>
+                        </li>
+                        <li><strong>Web:</strong>
+                            <ol>
+                                <li>Build profile setup form (single page with sections)</li>
+                                <li>Sync with backend on save</li>
+                            </ol>
+                        </li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Profile created, stored, editable</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.2.3: Medication Profile</h5>
+                    <ol class="steps">
+                        <li><strong>Backend:</strong>
+                            <ol>
+                                <li>Create <code>POST /api/v1/medications</code> — add medication</li>
+                                <li>Create <code>GET /api/v1/medications</code> — list user's medications</li>
+                                <li>Create <code>DELETE /api/v1/medications/{id}</code> — remove medication</li>
+                                <li>Medication fields: drug_name, drug_id (RxNorm), dosage, frequency, timing</li>
+                                <li>Integrate RxNorm API for drug name autocomplete/normalization</li>
+                                <li>Write tests</li>
+                            </ol>
+                        </li>
+                        <li><strong>Mobile:</strong>
+                            <ol>
+                                <li>Build medication list screen</li>
+                                <li>Build "Add Medication" dialog with autocomplete (RxNorm search)</li>
+                                <li>Show current medications as cards with remove option</li>
+                                <li>Accessible from profile settings</li>
+                            </ol>
+                        </li>
+                        <li><strong>Web:</strong>
+                            <ol>
+                                <li>Build medication management in profile section</li>
+                                <li>Autocomplete search for drug names</li>
+                            </ol>
+                        </li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: User can add/remove medications with autocomplete</span></div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Sprint 1.2 Git Tag:</strong> <span class="git-tag">v0.2.0-auth</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT 1.3 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 1.3 — AI Analysis Engine Core</h5>
+                <span class="badge sprint">Week 5-6</span>
+            </div>
+            <div class="sprint-body">
+                <p><strong>Goal:</strong> AI analysis engine working end-to-end. Claude analyzes food combos, results cached, Gemini cross-validates critical queries.</p>
+
+                <div class="flow">
+                    <h5>Flow 1.3.1: Claude Integration</h5>
+                    <ol class="steps">
+                        <li>Create <code>app/ai/claude_client.py</code> — Anthropic SDK wrapper</li>
+                        <li>Design system prompt for food safety analysis:
+                            <ol>
+                                <li>Role definition</li>
+                                <li>Output JSON schema (severity, risk_type, explanation, evidence_level, source, alternatives)</li>
+                                <li>Evidence level taxonomy (CLINICAL_PROVEN, MODERATE, TRADITIONAL, UNPROVEN)</li>
+                                <li>Guardrails (no diagnostic claims, cite sources)</li>
+                            </ol>
+                        </li>
+                        <li>Implement <code>analyze_combination(foods: list, profile: UserProfile) -> AnalysisResult</code></li>
+                        <li>Set temperature=0.1 for deterministic responses</li>
+                        <li>Add retry logic with exponential backoff</li>
+                        <li>Add response validation (ensure JSON schema matches)</li>
+                        <li>Write integration tests with mock responses</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Claude returns structured safety analysis</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.3.2: Gemini Cross-Validation</h5>
+                    <ol class="steps">
+                        <li>Create <code>app/ai/gemini_client.py</code> — Google AI SDK wrapper</li>
+                        <li>Same system prompt structure as Claude (for comparison)</li>
+                        <li>Implement <code>validate_analysis(foods: list, profile: UserProfile) -> ValidationResult</code></li>
+                        <li>Create <code>app/ai/engine.py</code> — orchestration layer:
+                            <ol>
+                                <li>For general queries: Claude only</li>
+                                <li>For drug-food interactions: Claude + Gemini parallel (asyncio.gather)</li>
+                                <li>Agreement check: compare severity levels, flag if differ by 2+ levels</li>
+                                <li>Confidence score: both agree = HIGH, minor diff = MEDIUM, major diff = LOW + flag</li>
+                            </ol>
+                        </li>
+                        <li>Write tests for agreement/disagreement scenarios</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Multi-model analysis with confidence scoring</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.3.3: Knowledge Cache System</h5>
+                    <ol class="steps">
+                        <li>Create <code>app/services/cache_service.py</code></li>
+                        <li>Cache lookup flow:
+                            <ol>
+                                <li>Normalize food items (lowercase, sort alphabetically)</li>
+                                <li>Generate cache key: hash of sorted food items</li>
+                                <li>Check Redis (hot cache, TTL 1 hour) → check PostgreSQL (cold cache)</li>
+                                <li>Cache hit: return cached result + trigger async re-verification</li>
+                                <li>Cache miss: run AI analysis, store result, return</li>
+                            </ol>
+                        </li>
+                        <li>Re-verification flow:
+                            <ol>
+                                <li>Background task: send cached result + new AI query to Claude</li>
+                                <li>Claude compares and returns verified/updated answer</li>
+                                <li>Update cache if answer changed</li>
+                                <li>Track verification count and last_verified timestamp</li>
+                            </ol>
+                        </li>
+                        <li>Write tests for cache hit/miss/re-verify scenarios</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Cache working, 80%+ repeat queries served from cache</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.3.4: Dish Decomposition (AI-Powered)</h5>
+                    <ol class="steps">
+                        <li>Create <code>app/services/decomposition_service.py</code></li>
+                        <li>Decomposition flow:
+                            <ol>
+                                <li>User inputs "Chicken Biryani"</li>
+                                <li>Check <code>food_decomposition_cache</code> table</li>
+                                <li>Miss → Claude prompt: "Decompose [dish] into base ingredients with approximate quantities"</li>
+                                <li>Parse response into structured ingredient list</li>
+                                <li>Store in DB with <code>verified: false</code></li>
+                                <li>Return ingredients for combo analysis</li>
+                            </ol>
+                        </li>
+                        <li>Pre-seed: batch decompose top 500 common dishes</li>
+                        <li>Write tests</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Any dish auto-decomposes to ingredients</span></div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Sprint 1.3 Git Tag:</strong> <span class="git-tag">v0.3.0-ai-engine</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT 1.4 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 1.4 — Text Input + Food Search + Combo Check API</h5>
+                <span class="badge sprint">Week 7-8</span>
+            </div>
+            <div class="sprint-body">
+                <p><strong>Goal:</strong> First complete user flow: type food names → get safety analysis. End-to-end working.</p>
+
+                <div class="flow">
+                    <h5>Flow 1.4.1: Food Search API</h5>
+                    <ol class="steps">
+                        <li>Create <code>POST /api/v1/foods/search</code> — fuzzy food name search</li>
+                        <li>Search strategy:
+                            <ol>
+                                <li>Exact match in local DB first</li>
+                                <li>Fuzzy match using pgvector embeddings (cosine similarity)</li>
+                                <li>Fallback: USDA FoodData Central API search</li>
+                                <li>Return top 10 results with name, category, cuisine</li>
+                            </ol>
+                        </li>
+                        <li>Embed all food names using <code>text-embedding-3-small</code> (one-time batch)</li>
+                        <li>Store embeddings in pgvector column on <code>foods</code> table</li>
+                        <li>Write tests for exact, fuzzy, and fallback scenarios</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Food search works with typo tolerance</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.4.2: NLP Food Entity Extraction</h5>
+                    <ol class="steps">
+                        <li>Train custom spaCy NER model:
+                            <ol>
+                                <li>Annotate 2,000 training sentences (English + Hindi transliterated)</li>
+                                <li>Entity types: FOOD_ITEM, DISH_NAME, QUANTITY</li>
+                                <li>Train on <code>en_core_web_sm</code> base</li>
+                                <li>Evaluate: target 90%+ F1 score</li>
+                            </ol>
+                        </li>
+                        <li>Create <code>POST /api/v1/foods/extract</code> — extract food entities from natural text</li>
+                        <li>Input: "I'm having dal with rice and some curd" → Output: ["dal", "rice", "curd"]</li>
+                        <li>Map extracted entities to food DB entries (embedding search)</li>
+                        <li>Write tests with 50+ test sentences</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Natural language → food list extraction working</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.4.3: Combination Check API</h5>
+                    <ol class="steps">
+                        <li>Create <code>POST /api/v1/check</code> — main combo check endpoint</li>
+                        <li>Request: <code>{ foods: ["rice", "fish curry", "milk"], input_mode: "text" }</code></li>
+                        <li>Complete flow:
+                            <ol>
+                                <li>Resolve each food name to DB entry</li>
+                                <li>Decompose dishes to ingredients (decomposition service)</li>
+                                <li>Get user profile + medications</li>
+                                <li>Generate all pairwise combinations</li>
+                                <li>Check knowledge cache for each pair</li>
+                                <li>Send uncached pairs to AI engine</li>
+                                <li>Check drug interactions (if user has medications)</li>
+                                <li>Aggregate results, calculate overall risk score</li>
+                                <li>Return structured response with alerts + suggestions</li>
+                            </ol>
+                        </li>
+                        <li>Response schema:
+                            <ol>
+                                <li><code>overall_risk_score</code> (0-100)</li>
+                                <li><code>alerts[]</code> — each with severity, pair, explanation, evidence_level, source</li>
+                                <li><code>suggestions[]</code> — alternatives for conflicting items</li>
+                                <li><code>positive_combos[]</code> — beneficial combinations found</li>
+                                <li><code>drug_interactions[]</code> — if applicable</li>
+                            </ol>
+                        </li>
+                        <li>Store as meal in history</li>
+                        <li>Write comprehensive tests</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Core combo check API fully functional</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.4.4: Text Input UI (Mobile + Web)</h5>
+                    <ol class="steps">
+                        <li><strong>Mobile:</strong>
+                            <ol>
+                                <li>Build home screen with large text input field</li>
+                                <li>Add autocomplete dropdown (debounced search, 300ms delay)</li>
+                                <li>Selected foods appear as removable chips</li>
+                                <li>Natural language input option: type sentence, NER extracts foods</li>
+                                <li>"Check Safety" button — calls combo check API</li>
+                                <li>Loading state with shimmer animation</li>
+                                <li>Results screen: color-coded alerts, expandable details, suggestions</li>
+                            </ol>
+                        </li>
+                        <li><strong>Web:</strong>
+                            <ol>
+                                <li>Build dashboard with food input component</li>
+                                <li>Same autocomplete + chips UI</li>
+                                <li>Results panel with detailed view</li>
+                            </ol>
+                        </li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Type food → see safety results on mobile & web</span></div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Sprint 1.4 Git Tag:</strong> <span class="git-tag">v0.4.0-text-input</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT 1.5 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 1.5 — Photo Upload + Food Image Recognition</h5>
+                <span class="badge sprint">Week 9-10</span>
+            </div>
+            <div class="sprint-body">
+                <p><strong>Goal:</strong> User uploads meal photo → food items identified → combo check runs.</p>
+
+                <div class="flow">
+                    <h5>Flow 1.5.1: ML Model Training & Deployment</h5>
+                    <ol class="steps">
+                        <li>Set up ML training environment (PyTorch + CUDA)</li>
+                        <li>Prepare training data:
+                            <ol>
+                                <li>Merge Food-101 (101K) + Khana (131K) + subset of FoodAI</li>
+                                <li>Clean, deduplicate, balance class distribution</li>
+                                <li>Train/val/test split: 80/10/10</li>
+                                <li>Data augmentation: rotation, flip, color jitter, crop</li>
+                            </ol>
+                        </li>
+                        <li>Fine-tune YOLO11 on food dataset:
+                            <ol>
+                                <li>Start from YOLO11 pretrained weights</li>
+                                <li>Train for 100 epochs, batch size 32</li>
+                                <li>Target: 75%+ mAP on test set</li>
+                                <li>Export to CoreML (iOS) + TFLite (Android)</li>
+                                <li>Quantize to INT8 (target <15MB model size)</li>
+                            </ol>
+                        </li>
+                        <li>Deploy ViT model on server:
+                            <ol>
+                                <li>Fine-tune ViT on same dataset</li>
+                                <li>Deploy via TorchServe on GPU instance</li>
+                                <li>Create <code>POST /api/v1/foods/classify-image</code> endpoint</li>
+                                <li>Returns top-5 predictions with confidence scores</li>
+                            </ol>
+                        </li>
+                        <li>Write evaluation scripts, benchmark both models</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: YOLO11 exported, ViT serving on server</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.5.2: Photo Upload API</h5>
+                    <ol class="steps">
+                        <li>Create <code>POST /api/v1/foods/detect-photo</code> — upload image, get food detection</li>
+                        <li>Flow:
+                            <ol>
+                                <li>Receive image (multipart/form-data, max 10MB)</li>
+                                <li>Resize/normalize for model input</li>
+                                <li>Run ViT classification (server-side)</li>
+                                <li>Return detected foods with confidence scores</li>
+                                <li>Store image in S3 (optional, with user consent)</li>
+                            </ol>
+                        </li>
+                        <li>Handle multi-item detection (multiple foods in one photo)</li>
+                        <li>Write tests with sample food images</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Photo upload → food list returned</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.5.3: On-Device Detection (Mobile)</h5>
+                    <ol class="steps">
+                        <li>Integrate YOLO11 model into Flutter:
+                            <ol>
+                                <li>iOS: Add CoreML model to Xcode project, create Swift bridge</li>
+                                <li>Android: Add TFLite model, create Kotlin bridge</li>
+                                <li>Flutter method channel for native model inference</li>
+                            </ol>
+                        </li>
+                        <li>Photo flow on mobile:
+                            <ol>
+                                <li>User taps camera icon or picks from gallery</li>
+                                <li>Image preprocessed (resize to 640x640)</li>
+                                <li>Run YOLO11 on-device</li>
+                                <li>If confidence >= 70%: show detected items for confirmation</li>
+                                <li>If confidence < 70%: upload to server ViT for higher accuracy</li>
+                                <li>User confirms/edits detected items</li>
+                                <li>Proceed to combo check</li>
+                            </ol>
+                        </li>
+                        <li>Build confirmation screen: detected items as editable chips</li>
+                        <li>Test with 100+ real meal photos, measure accuracy</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Photo → on-device detection → confirm → check</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.5.4: Photo Upload UI</h5>
+                    <ol class="steps">
+                        <li><strong>Mobile:</strong>
+                            <ol>
+                                <li>Add camera button on home screen (next to text input)</li>
+                                <li>Camera permission request flow</li>
+                                <li>Take photo or pick from gallery</li>
+                                <li>Show photo with bounding boxes around detected items</li>
+                                <li>Confidence badges on each detection</li>
+                                <li>Edit/remove/add items before analysis</li>
+                                <li>Reuse results screen from text input</li>
+                            </ol>
+                        </li>
+                        <li><strong>Web:</strong>
+                            <ol>
+                                <li>Drag-and-drop photo upload zone</li>
+                                <li>Upload to server for classification</li>
+                                <li>Show detected items for confirmation</li>
+                            </ol>
+                        </li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Photo input fully working on mobile & web</span></div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Sprint 1.5 Git Tag:</strong> <span class="git-tag">v0.5.0-photo-input</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT 1.6 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 1.6 — Voice Input + Drug Interactions</h5>
+                <span class="badge sprint">Week 11-12</span>
+            </div>
+            <div class="sprint-body">
+                <p><strong>Goal:</strong> Voice input working. Drug-food interaction checking complete.</p>
+
+                <div class="flow">
+                    <h5>Flow 1.6.1: Voice Input — Speech-to-Text</h5>
+                    <ol class="steps">
+                        <li><strong>On-device (Whisper):</strong>
+                            <ol>
+                                <li>Integrate whisper.cpp via Flutter FFI (C binding)</li>
+                                <li>Bundle whisper-tiny model (~75MB) with app</li>
+                                <li>Record audio → run Whisper → get transcript</li>
+                                <li>Pass transcript through NLP food extraction (spaCy NER via API)</li>
+                            </ol>
+                        </li>
+                        <li><strong>Cloud fallback (Google STT):</strong>
+                            <ol>
+                                <li>If Whisper confidence < 80% or device too slow</li>
+                                <li>Stream audio to Google Speech-to-Text API</li>
+                                <li>Get transcript → same NLP pipeline</li>
+                            </ol>
+                        </li>
+                        <li><strong>Backend endpoint:</strong>
+                            <ol>
+                                <li>Create <code>POST /api/v1/foods/transcribe</code> — accept audio, return transcript + extracted foods</li>
+                                <li>Uses Whisper cloud API as server-side processing</li>
+                            </ol>
+                        </li>
+                        <li>Write tests with sample audio files</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Speak food names → get text → extract foods</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.6.2: Voice Input UI (Mobile)</h5>
+                    <ol class="steps">
+                        <li>Add microphone button on home screen</li>
+                        <li>Microphone permission request</li>
+                        <li>Push-to-talk: hold to record, release to process</li>
+                        <li>Animated waveform during recording</li>
+                        <li>Show transcript with extracted foods highlighted</li>
+                        <li>User confirms extracted items → combo check</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Voice flow end-to-end on mobile</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.6.3: Drug-Food Interaction Engine</h5>
+                    <ol class="steps">
+                        <li>Integrate data sources:
+                            <ol>
+                                <li>FDA DailyMed API — official drug labels with food warnings</li>
+                                <li>RxNorm API — drug name normalization and ingredient lookup</li>
+                                <li>DDID data — import 23,950 interaction records into local DB</li>
+                            </ol>
+                        </li>
+                        <li>Create <code>app/services/drug_interaction_service.py</code>:
+                            <ol>
+                                <li>Input: user's medication list + current meal foods</li>
+                                <li>For each medication: look up known food interactions from DDID DB</li>
+                                <li>Cross-reference with current meal ingredients</li>
+                                <li>If no DB match: ask Claude for drug-food interaction analysis</li>
+                                <li>Cache result for future queries</li>
+                            </ol>
+                        </li>
+                        <li>Create <code>POST /api/v1/drugs/check-interactions</code> endpoint</li>
+                        <li>Integrate into main combo check flow (auto-runs if user has medications)</li>
+                        <li>Response includes: drug name, conflicting food, severity, what_happens, what_to_do, timing_advice</li>
+                        <li>Write tests with known interactions (grapefruit+statins, dairy+tetracycline)</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Drug-food interactions detected and shown in results</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.6.4: Drug Interaction UI</h5>
+                    <ol class="steps">
+                        <li>Drug interaction alerts shown in results screen with special styling (red/orange)</li>
+                        <li>Each alert shows: medication name, conflicting food, explanation, action to take</li>
+                        <li>Timing advice: "Take [drug] 2 hours after [food]"</li>
+                        <li>Link to FDA source for verification</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Drug warnings visible in combo check results</span></div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Sprint 1.6 Git Tag:</strong> <span class="git-tag">v0.6.0-voice-drugs</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT 1.7 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 1.7 — Results UI, Meal History, Notifications</h5>
+                <span class="badge sprint">Week 13-14</span>
+            </div>
+            <div class="sprint-body">
+                <p><strong>Goal:</strong> Polished results screen. Meal history tracking. Push notifications for meal reminders.</p>
+
+                <div class="flow">
+                    <h5>Flow 1.7.1: Results Screen Polish</h5>
+                    <ol class="steps">
+                        <li>Overall risk score display (circular gauge, color-coded)</li>
+                        <li>Alert cards with 5 severity levels:
+                            <ol>
+                                <li>RED (DANGER) — animated attention border</li>
+                                <li>ORANGE (WARNING) — prominent card</li>
+                                <li>YELLOW (CAUTION) — standard card</li>
+                                <li>GREEN (SAFE) — subtle card</li>
+                                <li>BLUE (INFO) — positive combo highlight</li>
+                            </ol>
+                        </li>
+                        <li>Each alert expandable: tap for detailed explanation + source citation</li>
+                        <li>Suggestions section: "Replace [X] with [Y] or wait [Z] hours"</li>
+                        <li>Positive combos section: "Lemon + Spinach boosts iron 6x"</li>
+                        <li>Evidence badge on each alert: "Clinically Proven" / "Traditional" / etc.</li>
+                        <li>Share button: share results as image or text</li>
+                        <li>Save to history button</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Beautiful, informative results screen</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.7.2: Meal History</h5>
+                    <ol class="steps">
+                        <li><strong>Backend:</strong>
+                            <ol>
+                                <li>Create <code>GET /api/v1/meals</code> — list user's meal history (paginated)</li>
+                                <li>Create <code>GET /api/v1/meals/{id}</code> — get specific meal details</li>
+                                <li>Auto-save every combo check as a meal entry</li>
+                                <li>Include: foods, risk score, alerts, timestamp, input mode</li>
+                            </ol>
+                        </li>
+                        <li><strong>Mobile:</strong>
+                            <ol>
+                                <li>History tab in bottom navigation</li>
+                                <li>Calendar view: days with meals marked</li>
+                                <li>List view: chronological meal cards with risk score badges</li>
+                                <li>Tap meal to see full results (reuse results screen)</li>
+                            </ol>
+                        </li>
+                        <li><strong>Web:</strong>
+                            <ol>
+                                <li>History page with table/card view</li>
+                                <li>Filter by date, risk level</li>
+                            </ol>
+                        </li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Full meal history visible on mobile & web</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.7.3: Nutrition Insights (Basic)</h5>
+                    <ol class="steps">
+                        <li>Create <code>GET /api/v1/insights/daily</code> — daily nutrition summary</li>
+                        <li>Calculate from logged meals:
+                            <ol>
+                                <li>Approximate calories, protein, fat, carbs (from USDA data)</li>
+                                <li>Daily nutrition score (0-100)</li>
+                                <li>Vitamin/mineral gap alerts ("Low on iron today")</li>
+                            </ol>
+                        </li>
+                        <li>Mobile: insights card on home screen (today's score)</li>
+                        <li>Web: daily dashboard widget</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Basic daily nutrition score visible</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.7.4: Push Notifications</h5>
+                    <ol class="steps">
+                        <li>Integrate Firebase Cloud Messaging (FCM)</li>
+                        <li>Notification types:
+                            <ol>
+                                <li>Meal reminder: "Time to log your lunch!" (configurable times)</li>
+                                <li>Drug timing: "Take [medication] — avoid [food] for 2 hours"</li>
+                                <li>Weekly summary: "You logged 12 meals this week, 85% safe combos"</li>
+                            </ol>
+                        </li>
+                        <li>User can enable/disable each notification type in settings</li>
+                        <li>Backend scheduler for timed notifications</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Push notifications working</span></div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Sprint 1.7 Git Tag:</strong> <span class="git-tag">v0.7.0-history-notif</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT 1.8 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 1.8 — Testing, Polish, Launch Prep</h5>
+                <span class="badge sprint">Week 15-16</span>
+            </div>
+            <div class="sprint-body">
+                <p><strong>Goal:</strong> Bug fixes, performance optimization, legal disclaimers, app store submission, MVP launch.</p>
+
+                <div class="flow">
+                    <h5>Flow 1.8.1: Testing & Bug Fixes</h5>
+                    <ol class="steps">
+                        <li>End-to-end test suite:
+                            <ol>
+                                <li>Text input → combo check → results (50 test cases)</li>
+                                <li>Photo upload → detection → check (20 test photos)</li>
+                                <li>Voice input → transcript → check (10 audio files)</li>
+                                <li>Drug interaction scenarios (15 known interactions)</li>
+                                <li>Profile edge cases (no allergies, 10+ medications)</li>
+                            </ol>
+                        </li>
+                        <li>Performance testing:
+                            <ol>
+                                <li>API response time < 3s for combo check (95th percentile)</li>
+                                <li>Photo detection < 2s on-device</li>
+                                <li>Voice processing < 3s end-to-end</li>
+                                <li>App cold start < 3s</li>
+                            </ol>
+                        </li>
+                        <li>Fix all P0/P1 bugs from testing</li>
+                        <li>Cross-device testing: iPhone 13+, Pixel 6+, Samsung S22+</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: All tests passing, performance targets met</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.8.2: Legal & Compliance</h5>
+                    <ol class="steps">
+                        <li>Add medical disclaimer on every results screen:
+                            <p style="color: #fca5a5; font-style: italic; margin: 5px 0;">"This app is for informational purposes only. Not a substitute for professional medical advice. Always consult your doctor about drug-food interactions."</p>
+                        </li>
+                        <li>Privacy policy page (GDPR compliant)</li>
+                        <li>Terms of service</li>
+                        <li>Cookie consent (web)</li>
+                        <li>Data deletion request flow</li>
+                        <li>Evidence level labels on all alerts (PROVEN / TRADITIONAL / UNPROVEN)</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Legal compliance complete</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.8.3: App Store Submission</h5>
+                    <ol class="steps">
+                        <li>App Store (iOS):
+                            <ol>
+                                <li>Create App Store Connect listing</li>
+                                <li>Screenshots (6.7", 6.1", iPad)</li>
+                                <li>App description, keywords</li>
+                                <li>Health category classification</li>
+                                <li>Submit for review</li>
+                            </ol>
+                        </li>
+                        <li>Play Store (Android):
+                            <ol>
+                                <li>Create Google Play Console listing</li>
+                                <li>Screenshots, feature graphic</li>
+                                <li>Content rating questionnaire</li>
+                                <li>Data safety section</li>
+                                <li>Submit for review</li>
+                            </ol>
+                        </li>
+                        <li>Web deployment:
+                            <ol>
+                                <li>Deploy to Vercel (web app)</li>
+                                <li>Deploy API to AWS ECS / Cloud Run</li>
+                                <li>Set up custom domain</li>
+                                <li>SSL certificate</li>
+                                <li>CDN configuration</li>
+                            </ol>
+                        </li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Apps submitted, web live</span></div>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 1.8.4: Monitoring & Analytics</h5>
+                    <ol class="steps">
+                        <li>Sentry integration (error tracking) — mobile + web + API</li>
+                        <li>Analytics setup: track combo checks, input modes, risk levels found</li>
+                        <li>API monitoring: response times, error rates, cache hit ratio</li>
+                        <li>Set up alerting: page on error spike, high latency, low cache hit rate</li>
+                    </ol>
+                    <div><span class="deliverable">Deliverable: Full observability stack running</span></div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>MVP Release Tag:</strong> <span class="git-tag">v1.0.0</span>
+                    <p style="margin-top: 10px; color: #6ee7b7; font-weight: bold;">MVP SHIPS: Text + Photo + Voice input, AI combo check, drug interactions, health profile, meal history, web + mobile apps.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PHASE 2: V2 -->
+        <!-- ============================================================ -->
+        <div class="phase-header p2">
+            <h3><span class="badge v2">PHASE 2</span> — V2 (Intelligence)</h3>
+            <div class="meta">
+                <span>6 Sprints (12 weeks)</span>
+                <span>Release: <span class="git-tag">v2.0.0</span></span>
+                <span>Starts: 3 months post-MVP</span>
+            </div>
+        </div>
+
+        <!-- SPRINT 2.1 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 2.1 — Live Camera + AR Overlay</h5>
+                <span class="badge sprint">Week 17-18</span>
+            </div>
+            <div class="sprint-body">
+                <div class="flow">
+                    <h5>Flow 2.1.1: Real-Time Camera Detection</h5>
+                    <ol class="steps">
+                        <li>Set up continuous camera frame capture (30fps target)</li>
+                        <li>Feed frames to YOLO11 model on-device</li>
+                        <li>Draw bounding boxes around detected foods in real-time</li>
+                        <li>Maintain detection stability (debounce flickering detections)</li>
+                        <li>iOS: CameraX + CoreML pipeline</li>
+                        <li>Android: CameraX + TFLite pipeline</li>
+                        <li>Test: 5+ items visible simultaneously</li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 2.1.2: AR Safety Overlay</h5>
+                    <ol class="steps">
+                        <li>Integrate ARKit (iOS) / ARCore (Android)</li>
+                        <li>Color-coded bounding boxes:
+                            <ol>
+                                <li>Green border = safe item</li>
+                                <li>Yellow border = caution item</li>
+                                <li>Red border = danger item (conflicts with another detected item)</li>
+                            </ol>
+                        </li>
+                        <li>Floating labels above each item: food name + confidence %</li>
+                        <li>Warning banner at top when conflict detected: "Fish + Milk: Not recommended"</li>
+                        <li>Tap any bounding box to see detailed info</li>
+                        <li>"Analyze Full Meal" button to run complete combo check</li>
+                        <li>Test across 10+ meal scenarios</li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 2.1.3: Instance Segmentation (Multi-Dish)</h5>
+                    <ol class="steps">
+                        <li>Fine-tune YOLOv8-seg on food dataset for per-item masks</li>
+                        <li>Handle overlapping items on plates</li>
+                        <li>Handle thali plates (8-10 small bowls)</li>
+                        <li>Each segmented region classified independently</li>
+                        <li>Export segmentation model to CoreML/TFLite</li>
+                    </ol>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Sprint 2.1 Git Tag:</strong> <span class="git-tag">v1.1.0-camera-ar</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT 2.2 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 2.2 — Barcode Scanner + Menu Scanner</h5>
+                <span class="badge sprint">Week 19-20</span>
+            </div>
+            <div class="sprint-body">
+                <div class="flow">
+                    <h5>Flow 2.2.1: Barcode Scanner</h5>
+                    <ol class="steps">
+                        <li>Integrate barcode scanning library (mobile_scanner Flutter package)</li>
+                        <li>Scan barcode → query Open Food Facts API</li>
+                        <li>Return: product name, ingredients, allergens, nutrition, additives</li>
+                        <li>Auto-extract ingredients for combo check</li>
+                        <li>Show product card with allergen warnings highlighted</li>
+                        <li>Cross-check against user's allergy profile</li>
+                        <li>Add scanned product to current meal for combo analysis</li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 2.2.2: Restaurant Menu Scanner</h5>
+                    <ol class="steps">
+                        <li>Integrate Google Cloud Vision OCR API</li>
+                        <li>Flow:
+                            <ol>
+                                <li>User photographs restaurant menu</li>
+                                <li>OCR extracts text from menu image</li>
+                                <li>NLP identifies dish names from extracted text</li>
+                                <li>Present detected dishes as selectable list</li>
+                                <li>User selects what they plan to order</li>
+                                <li>Run combo check on selected items</li>
+                                <li>Show results BEFORE ordering</li>
+                            </ol>
+                        </li>
+                        <li>Handle multi-page menus</li>
+                        <li>Handle different menu formats (grid, list, columns)</li>
+                    </ol>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Sprint 2.2 Git Tag:</strong> <span class="git-tag">v1.2.0-scanners</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT 2.3 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 2.3 — Offline Mode + Multi-Language</h5>
+                <span class="badge sprint">Week 21-22</span>
+            </div>
+            <div class="sprint-body">
+                <div class="flow">
+                    <h5>Flow 2.3.1: Offline Mode</h5>
+                    <ol class="steps">
+                        <li>Bundle on-device:
+                            <ol>
+                                <li>YOLO11 model (15MB quantized)</li>
+                                <li>Whisper-tiny model (75MB)</li>
+                                <li>Top 200 food safety rules (pre-cached AI results)</li>
+                                <li>Local food database (5,000 items with nutrients)</li>
+                                <li>Drug interaction subset (top 500 interactions)</li>
+                            </ol>
+                        </li>
+                        <li>Detect connectivity status</li>
+                        <li>Offline: use local models + cached rules</li>
+                        <li>Show "Offline Mode" badge — limited accuracy disclaimer</li>
+                        <li>Queue unchecked combos, sync when online</li>
+                        <li>Test fully offline: airplane mode, all 3 input modes</li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 2.3.2: Multi-Language Support</h5>
+                    <ol class="steps">
+                        <li>Add i18n framework (flutter_localizations)</li>
+                        <li>Phase 2 languages: English, Hindi, Spanish, Tamil, Telugu</li>
+                        <li>Translate all UI strings</li>
+                        <li>Food name dictionary: multi-language food name mappings</li>
+                        <li>NER model: retrain with multilingual food sentences</li>
+                        <li>Voice input: Whisper already supports 99 languages</li>
+                        <li>Google Translate API for dynamic content translation</li>
+                        <li>Language selector in settings</li>
+                    </ol>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Sprint 2.3 Git Tag:</strong> <span class="git-tag">v1.3.0-offline-i18n</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT 2.4 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 2.4 — Pregnancy & Child Mode + Allergen Engine</h5>
+                <span class="badge sprint">Week 23-24</span>
+            </div>
+            <div class="sprint-body">
+                <div class="flow">
+                    <h5>Flow 2.4.1: Pregnancy Mode</h5>
+                    <ol class="steps">
+                        <li>Pregnancy-specific rule set:
+                            <ol>
+                                <li>Mercury in fish (shark, swordfish, king mackerel, tilefish)</li>
+                                <li>Listeria risks (soft cheese, deli meats, raw sprouts)</li>
+                                <li>Raw/undercooked eggs and meat</li>
+                                <li>Alcohol warnings (zero tolerance)</li>
+                                <li>Caffeine tracking (<200mg/day limit)</li>
+                                <li>Raw seafood (sushi) warnings</li>
+                            </ol>
+                        </li>
+                        <li>Toggle in profile: "I am pregnant" → activates pregnancy rules</li>
+                        <li>Trimester-aware recommendations</li>
+                        <li>Pregnancy-safe alternatives suggested for flagged items</li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 2.4.2: Child/Infant Mode</h5>
+                    <ol class="steps">
+                        <li>Age-specific rules:
+                            <ol>
+                                <li>Under 1 year: honey (botulism), cow's milk, whole nuts</li>
+                                <li>Under 4 years: choking hazards (grapes, popcorn, hard candy, hot dogs)</li>
+                                <li>Under 12: caffeine limits, portion size recommendations</li>
+                            </ol>
+                        </li>
+                        <li>Child profile: add child with age in family section</li>
+                        <li>When checking meal "for [child name]", age-specific rules applied</li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 2.4.3: Enhanced Allergen Engine</h5>
+                    <ol class="steps">
+                        <li>Cross-reactivity detection:
+                            <ol>
+                                <li>Latex-fruit syndrome (banana, avocado, kiwi, chestnut)</li>
+                                <li>Birch pollen cross-reactivity (apple, pear, cherry)</li>
+                                <li>Shellfish-dust mite cross-reactivity</li>
+                            </ol>
+                        </li>
+                        <li>Hidden allergen detection in decomposed dishes</li>
+                        <li>Severity-aware: anaphylaxis risk vs. mild intolerance</li>
+                        <li>Emergency info: "If reaction occurs, call emergency services"</li>
+                    </ol>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Sprint 2.4 Git Tag:</strong> <span class="git-tag">v1.4.0-special-modes</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT 2.5 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 2.5 — Health Reports + Streaks + AI Meal Suggestions</h5>
+                <span class="badge sprint">Week 25-26</span>
+            </div>
+            <div class="sprint-body">
+                <div class="flow">
+                    <h5>Flow 2.5.1: Weekly/Monthly Health Reports</h5>
+                    <ol class="steps">
+                        <li>Generate weekly nutrition summary from meal history</li>
+                        <li>Report includes: meals logged, average risk score, nutrient gaps, improvement areas</li>
+                        <li>PDF export for doctor visits</li>
+                        <li>Push notification: "Your weekly report is ready"</li>
+                        <li>Web: detailed dashboard with charts</li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 2.5.2: Streaks & Gamification</h5>
+                    <ol class="steps">
+                        <li>Track streaks: daily meal logging, safe combos, veggie servings</li>
+                        <li>Achievement badges</li>
+                        <li>Weekly challenges: "Eat 5 different vegetables this week"</li>
+                        <li>Gentle nudges, not nagging</li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 2.5.3: AI Meal Suggestions</h5>
+                    <ol class="steps">
+                        <li>"What should I eat next?" button</li>
+                        <li>Claude analyzes: today's meals so far + nutrient gaps + user preferences + medications</li>
+                        <li>Returns 3-5 meal suggestions with reasoning</li>
+                        <li>Each suggestion is pre-checked for safety</li>
+                    </ol>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Sprint 2.5 Git Tag:</strong> <span class="git-tag">v1.5.0-reports-suggestions</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT 2.6 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 2.6 — V2 Testing, ConvNeXt, GPT-4o, Polish</h5>
+                <span class="badge sprint">Week 27-28</span>
+            </div>
+            <div class="sprint-body">
+                <div class="flow">
+                    <h5>Flow 2.6.1: ConvNeXt Indian Cuisine Model</h5>
+                    <ol class="steps">
+                        <li>Fine-tune ConvNeXt on Khana dataset (239 Indian food classes)</li>
+                        <li>Deploy as server-side specialist model</li>
+                        <li>Route Indian cuisine photos to ConvNeXt for higher accuracy</li>
+                        <li>Benchmark: compare YOLO11 vs ConvNeXt on Indian food test set</li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 2.6.2: GPT-4o Integration (Third AI)</h5>
+                    <ol class="steps">
+                        <li>Add GPT-4o as third analysis engine</li>
+                        <li>Used only when Claude and Gemini disagree</li>
+                        <li>Tiebreaker logic: 2-of-3 agreement = final answer</li>
+                        <li>All 3 disagree = flag for human review</li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 2.6.3: V2 Testing & Launch</h5>
+                    <ol class="steps">
+                        <li>Full regression testing of MVP features</li>
+                        <li>New feature testing: camera, barcode, menu scanner, offline, languages</li>
+                        <li>Performance testing: camera 30fps, offline response < 1s</li>
+                        <li>App store update submission</li>
+                        <li>Web deployment</li>
+                    </ol>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>V2 Release Tag:</strong> <span class="git-tag">v2.0.0</span>
+                    <p style="margin-top: 10px; color: #fbbf24; font-weight: bold;">V2 SHIPS: Live camera + AR, barcode/menu scanner, offline mode, multi-language, pregnancy/child mode, health reports, AI suggestions, ConvNeXt, GPT-4o.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PHASE 3: V3 -->
+        <!-- ============================================================ -->
+        <div class="phase-header p3">
+            <h3><span class="badge v3">PHASE 3</span> — V3 (Scale)</h3>
+            <div class="meta">
+                <span>4 Sprints (8 weeks)</span>
+                <span>Release: <span class="git-tag">v3.0.0</span></span>
+                <span>Starts: 6 months post-MVP</span>
+            </div>
+        </div>
+
+        <!-- SPRINT 3.1 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 3.1 — Family Dashboard + Wearable App</h5>
+                <span class="badge sprint">Week 29-30</span>
+            </div>
+            <div class="sprint-body">
+                <div class="flow">
+                    <h5>Flow 3.1.1: Family Dashboard</h5>
+                    <ol class="steps">
+                        <li>Multi-profile support: up to 6 family members per account</li>
+                        <li>Each member has own health profile, medications, allergies</li>
+                        <li>"Check meal for [member]" — applies their specific rules</li>
+                        <li>Family overview: see all members' nutrition scores</li>
+                        <li>Shared meal planning: check combo for entire family's needs</li>
+                        <li>Child monitoring: parent sees child's meal history</li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 3.1.2: Apple Watch / WearOS App</h5>
+                    <ol class="steps">
+                        <li>Companion app for smartwatches</li>
+                        <li>Voice input only (tap to speak food names)</li>
+                        <li>Quick risk score display (green/yellow/red)</li>
+                        <li>Drug timing reminders on wrist</li>
+                        <li>Today's nutrition score glanceable</li>
+                        <li>Complication for watch face: daily score</li>
+                    </ol>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Sprint 3.1 Git Tag:</strong> <span class="git-tag">v2.1.0-family-watch</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT 3.2 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 3.2 — B2B API + Symptom Correlation</h5>
+                <span class="badge sprint">Week 31-32</span>
+            </div>
+            <div class="sprint-body">
+                <div class="flow">
+                    <h5>Flow 3.2.1: B2B REST API</h5>
+                    <ol class="steps">
+                        <li>Public API for third-party integration</li>
+                        <li>Endpoints: combo check, drug interaction, nutrition lookup</li>
+                        <li>API key authentication + rate limiting</li>
+                        <li>Pricing tiers: free (100 calls/day), pro (10K/day), enterprise (unlimited)</li>
+                        <li>Use cases: restaurant menu safety scoring, hospital diet compliance, corporate canteens</li>
+                        <li>API documentation portal (Swagger/Redoc)</li>
+                        <li>SDK packages: Python, JavaScript, Java</li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 3.2.2: Symptom Correlation Engine</h5>
+                    <ol class="steps">
+                        <li>Symptom logging: "I felt bloated after lunch"</li>
+                        <li>Symptom options: bloating, gas, heartburn, nausea, headache, fatigue, skin reaction</li>
+                        <li>AI correlation: analyze food history vs symptoms over time</li>
+                        <li>Pattern detection: "You felt bloated 4/5 times after eating dairy"</li>
+                        <li>Possible intolerance alerts with recommendation to see doctor</li>
+                        <li>Exportable symptom-food correlation report for doctors</li>
+                    </ol>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Sprint 3.2 Git Tag:</strong> <span class="git-tag">v2.2.0-b2b-symptoms</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT 3.3 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 3.3 — Grocery Integration + Seasonal Guidance</h5>
+                <span class="badge sprint">Week 33-34</span>
+            </div>
+            <div class="sprint-body">
+                <div class="flow">
+                    <h5>Flow 3.3.1: Smart Grocery List</h5>
+                    <ol class="steps">
+                        <li>AI generates grocery list based on weekly nutrient gaps</li>
+                        <li>"You need more iron — buy: spinach, lentils, fortified cereal"</li>
+                        <li>Checklist UI with category grouping</li>
+                        <li>Share list with family members</li>
+                        <li>Future: grocery delivery app integration</li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 3.3.2: Seasonal & Regional Guidance</h5>
+                    <ol class="steps">
+                        <li>Location-aware recommendations (GPS + user setting)</li>
+                        <li>Season-specific advice:
+                            <ol>
+                                <li>Monsoon: prefer cooked food, avoid raw salads</li>
+                                <li>Summer: hydrating foods, lighter meals</li>
+                                <li>Winter: warm foods, immunity boosters</li>
+                            </ol>
+                        </li>
+                        <li>Regional food safety alerts (outbreak data from CDC/EFSA when available)</li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 3.3.3: MobileNetV2 for Budget Devices</h5>
+                    <ol class="steps">
+                        <li>Train MobileNetV2 on food dataset</li>
+                        <li>Ultra-small model (~3MB) for budget Android phones</li>
+                        <li>Auto-detect device capability → use appropriate model</li>
+                        <li>Expand reach to emerging market devices</li>
+                    </ol>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Sprint 3.3 Git Tag:</strong> <span class="git-tag">v2.3.0-grocery-seasonal</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT 3.4 -->
+        <div class="sprint">
+            <div class="sprint-header">
+                <h5>Sprint 3.4 — Health App Sync + V3 Launch</h5>
+                <span class="badge sprint">Week 35-36</span>
+            </div>
+            <div class="sprint-body">
+                <div class="flow">
+                    <h5>Flow 3.4.1: Health App Integration</h5>
+                    <ol class="steps">
+                        <li>Apple Health integration:
+                            <ol>
+                                <li>Write nutrition data to HealthKit</li>
+                                <li>Read: weight, height, conditions for auto-profile</li>
+                            </ol>
+                        </li>
+                        <li>Google Fit integration:
+                            <ol>
+                                <li>Write nutrition data to Google Fit</li>
+                                <li>Read activity data for calorie recommendations</li>
+                            </ol>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 3.4.2: White-Label SDK</h5>
+                    <ol class="steps">
+                        <li>Package core combo-check as embeddable SDK</li>
+                        <li>Flutter plugin for mobile integration</li>
+                        <li>React component for web embedding</li>
+                        <li>Documentation + sample apps</li>
+                        <li>Licensing for B2B customers</li>
+                    </ol>
+                </div>
+
+                <div class="flow">
+                    <h5>Flow 3.4.3: V3 Final Testing & Launch</h5>
+                    <ol class="steps">
+                        <li>Full regression testing all features (MVP + V2 + V3)</li>
+                        <li>Load testing: 100K concurrent users simulation</li>
+                        <li>Security audit: penetration testing, OWASP review</li>
+                        <li>App store update</li>
+                        <li>B2B API public launch</li>
+                        <li>Marketing launch</li>
+                    </ol>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>V3 Release Tag:</strong> <span class="git-tag">v3.0.0</span>
+                    <p style="margin-top: 10px; color: #c084fc; font-weight: bold;">V3 SHIPS: Family dashboard, wearable app, B2B API, symptom correlation, smart grocery, seasonal guidance, health app sync, white-label SDK.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SUMMARY -->
+        <!-- ============================================================ -->
+        <h3>Summary — Complete Release Timeline</h3>
+
+        <table>
+            <thead><tr><th>Tag</th><th>Sprint</th><th>What Ships</th></tr></thead>
+            <tbody>
+                <tr><td><span class="git-tag">v0.1.0-setup</span></td><td>1.1</td><td>Repos, CI/CD, DB schema, app scaffolding</td></tr>
+                <tr><td><span class="git-tag">v0.2.0-auth</span></td><td>1.2</td><td>Auth, health profile, medication management</td></tr>
+                <tr><td><span class="git-tag">v0.3.0-ai-engine</span></td><td>1.3</td><td>Claude + Gemini engine, knowledge cache, dish decomposition</td></tr>
+                <tr><td><span class="git-tag">v0.4.0-text-input</span></td><td>1.4</td><td>Text input, food search, NER, combo check API, results UI</td></tr>
+                <tr><td><span class="git-tag">v0.5.0-photo-input</span></td><td>1.5</td><td>Photo upload, YOLO11 on-device, ViT server, image detection UI</td></tr>
+                <tr><td><span class="git-tag">v0.6.0-voice-drugs</span></td><td>1.6</td><td>Voice input (Whisper), drug-food interactions, DDID integration</td></tr>
+                <tr><td><span class="git-tag">v0.7.0-history-notif</span></td><td>1.7</td><td>Results polish, meal history, nutrition insights, push notifications</td></tr>
+                <tr><td><span class="git-tag">v1.0.0</span></td><td>1.8</td><td>MVP launch — testing, legal, app store, monitoring</td></tr>
+                <tr style="background: #1e293b;"><td colspan="3" style="color: #6ee7b7; font-weight: bold;">--- MVP RELEASE ---</td></tr>
+                <tr><td><span class="git-tag">v1.1.0-camera-ar</span></td><td>2.1</td><td>Live camera detection, AR overlay, instance segmentation</td></tr>
+                <tr><td><span class="git-tag">v1.2.0-scanners</span></td><td>2.2</td><td>Barcode scanner, restaurant menu OCR scanner</td></tr>
+                <tr><td><span class="git-tag">v1.3.0-offline-i18n</span></td><td>2.3</td><td>Offline mode, multi-language (5 languages)</td></tr>
+                <tr><td><span class="git-tag">v1.4.0-special-modes</span></td><td>2.4</td><td>Pregnancy mode, child mode, enhanced allergen engine</td></tr>
+                <tr><td><span class="git-tag">v1.5.0-reports-suggestions</span></td><td>2.5</td><td>Health reports, streaks, AI meal suggestions</td></tr>
+                <tr><td><span class="git-tag">v2.0.0</span></td><td>2.6</td><td>V2 launch — ConvNeXt, GPT-4o, testing, polish</td></tr>
+                <tr style="background: #1e293b;"><td colspan="3" style="color: #fbbf24; font-weight: bold;">--- V2 RELEASE ---</td></tr>
+                <tr><td><span class="git-tag">v2.1.0-family-watch</span></td><td>3.1</td><td>Family dashboard, Apple Watch / WearOS app</td></tr>
+                <tr><td><span class="git-tag">v2.2.0-b2b-symptoms</span></td><td>3.2</td><td>B2B API, symptom correlation engine</td></tr>
+                <tr><td><span class="git-tag">v2.3.0-grocery-seasonal</span></td><td>3.3</td><td>Smart grocery list, seasonal guidance, MobileNetV2</td></tr>
+                <tr><td><span class="git-tag">v3.0.0</span></td><td>3.4</td><td>V3 launch — health app sync, white-label SDK, security audit</td></tr>
+                <tr style="background: #1e293b;"><td colspan="3" style="color: #c084fc; font-weight: bold;">--- V3 RELEASE ---</td></tr>
+            </tbody>
+        </table>
+
+    </div>
+</body>
+</html>

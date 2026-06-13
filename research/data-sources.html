@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Sources & APIs — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1100px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; }
+        .api-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin: 15px 0; }
+        .api-card h4 { color: #22d3ee; margin-bottom: 5px; }
+        .api-card .url { color: #6ee7b7; font-family: monospace; font-size: 0.85rem; }
+        .api-card .meta { display: flex; gap: 15px; margin: 10px 0; flex-wrap: wrap; }
+        .api-card .tag { background: #334155; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; color: #94a3b8; }
+        .api-card .tag.free { background: #065f46; color: #6ee7b7; }
+        .api-card .tag.paid { background: #713f12; color: #fbbf24; }
+        .api-card p { font-size: 0.9rem; }
+        a { color: #22d3ee; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout h4 { color: #f1f5f9; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market & Competitors</a>
+            <a href="ai-technology.html">&#129302; AI & Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html" class="active">&#128451; Data Sources & APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features & How</a>
+            <a href="architecture.html">&#128736; Architecture & Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html">&#128203; What We Need</a>
+            <a href="third-party-apis.html">&#128268; Third-Party APIs</a>
+            <a href="integration-strategy.html">&#128279; Integration Strategy</a>
+            <a href="project-phases.html">&#128197; Project Phases &amp; Releases</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html">&#9888; Risks & Legal</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>Data Sources & APIs</h2>
+        <p>All databases, APIs, and data sources needed to power the FoodGuard app. Categorized by function with access details and pricing.</p>
+
+        <!-- NUTRITION APIs -->
+        <h3>1. Food Composition & Nutrition APIs</h3>
+
+        <div class="api-card">
+            <h4>USDA FoodData Central</h4>
+            <div class="url">https://api.nal.usda.gov/fdc/v1/</div>
+            <div class="meta">
+                <span class="tag free">FREE</span>
+                <span class="tag">REST API</span>
+                <span class="tag">JSON</span>
+                <span class="tag">400K+ foods</span>
+                <span class="tag">150+ nutrients</span>
+            </div>
+            <p>Gold standard for nutrition data. 400,000+ food entries. Foundation Foods (~8,000) have 150+ nutrients per food. Branded Foods (~380,000) from product labels. Free API key required. Public domain data — no licensing fees for commercial use.</p>
+            <p><strong>Use for:</strong> Ingredient nutrient profiles, nutrient interaction calculations</p>
+            <p><a href="https://fdc.nal.usda.gov/api-guide/" target="_blank">API Documentation</a> | <a href="https://fdc.nal.usda.gov/api-key-signup/" target="_blank">Get API Key</a></p>
+        </div>
+
+        <div class="api-card">
+            <h4>Open Food Facts</h4>
+            <div class="url">https://world.openfoodfacts.org/api/v2/</div>
+            <div class="meta">
+                <span class="tag free">FREE</span>
+                <span class="tag">REST API</span>
+                <span class="tag">Open Source</span>
+                <span class="tag">2.8M products</span>
+                <span class="tag">150 countries</span>
+            </div>
+            <p>Collaborative, open-source food database. 2.8 million packaged products from 150+ countries. Includes allergens, nutrition facts, ingredients list, barcodes. Community-maintained.</p>
+            <p><strong>Use for:</strong> Barcode scanning, packaged food ingredient lists, allergen data</p>
+            <p><a href="https://world.openfoodfacts.org/" target="_blank">Open Food Facts</a></p>
+        </div>
+
+        <div class="api-card">
+            <h4>FatSecret Platform API</h4>
+            <div class="url">https://platform.fatsecret.com/rest/</div>
+            <div class="meta">
+                <span class="tag free">FREE tier</span>
+                <span class="tag paid">Premium available</span>
+                <span class="tag">REST + JS API</span>
+                <span class="tag">10 allergens</span>
+            </div>
+            <p>Used by 50,000+ developers, 700M+ API calls monthly. Covers 10 allergen categories: Egg, Fish, Gluten, Lactose, Milk, Nuts, Peanuts, Sesame, Shellfish, Soy. Nutrition data + allergens in one call.</p>
+            <p><strong>Use for:</strong> Allergen detection, nutrition lookup, food search autocomplete</p>
+            <p><a href="https://platform.fatsecret.com/platform-api" target="_blank">FatSecret API</a></p>
+        </div>
+
+        <div class="api-card">
+            <h4>Nutritics API</h4>
+            <div class="url">https://api.nutritics.com/</div>
+            <div class="meta">
+                <span class="tag paid">PAID</span>
+                <span class="tag">REST API</span>
+                <span class="tag">1M+ foods</span>
+                <span class="tag">14 EU allergens</span>
+            </div>
+            <p>1 million+ foods with full nutrition and allergen data. Covers 14 EU-mandated allergens. Supports diet-specific filtering. HTTP REST API with JSON responses.</p>
+            <p><strong>Use for:</strong> EU market allergen compliance, detailed nutrition profiles</p>
+            <p><a href="https://www.nutritics.com/en/product/food-data-api/" target="_blank">Nutritics API</a></p>
+        </div>
+
+        <!-- DRUG-FOOD INTERACTION -->
+        <h3>2. Drug-Food Interaction Databases</h3>
+
+        <div class="api-card">
+            <h4>FooDrugs Database</h4>
+            <div class="meta">
+                <span class="tag free">RESEARCH</span>
+                <span class="tag">3.4M interactions</span>
+                <span class="tag">NLP-extracted</span>
+            </div>
+            <p>Largest food-drug interaction database. 3,430,062 potential interactions. 1,108,429 extracted from scientific documents via NLP. 2,321,633 inferred from molecular similarity (gene expression data). Built by comparing how foods and drugs alter gene expression.</p>
+            <p><strong>Use for:</strong> Core drug-food interaction engine</p>
+            <p><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10640380/" target="_blank">FooDrugs Paper (PMC)</a></p>
+        </div>
+
+        <div class="api-card">
+            <h4>DDID — Diet-Drug Interactions Database</h4>
+            <div class="meta">
+                <span class="tag free">PUBLIC</span>
+                <span class="tag">23,950 interactions</span>
+                <span class="tag">1,338 foods x 1,516 drugs</span>
+            </div>
+            <p>Publicly accessible online platform. Maps 1,338 foods/herbs against 1,516 widely-used drugs. 23,950 documented interaction records with mechanisms. Includes visualization tools for interaction analysis.</p>
+            <p><strong>Use for:</strong> Curated drug-food interaction lookup, mechanism explanations</p>
+            <p><a href="https://academic.oup.com/bib/article/25/3/bbae212/7665589" target="_blank">DDID Paper (Oxford Academic)</a></p>
+        </div>
+
+        <div class="api-card">
+            <h4>FARFOOD Database (2024)</h4>
+            <div class="meta">
+                <span class="tag free">RESEARCH</span>
+                <span class="tag">Molecular level</span>
+                <span class="tag">Food compound interactions</span>
+            </div>
+            <p>Food compound-level drug interactions. Maps specific molecules in foods (not just whole foods) to drug interactions. More granular than FooDrugs — identifies exactly which compound causes the interaction.</p>
+            <p><strong>Use for:</strong> Deep-level interaction analysis, identifying safe alternatives</p>
+            <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12645732/" target="_blank">FARFOOD Paper (PMC)</a></p>
+        </div>
+
+        <div class="api-card">
+            <h4>FDA DailyMed</h4>
+            <div class="url">https://dailymed.nlm.nih.gov/dailymed/services/</div>
+            <div class="meta">
+                <span class="tag free">FREE</span>
+                <span class="tag">REST API</span>
+                <span class="tag">Official FDA labeling</span>
+            </div>
+            <p>Official FDA drug labeling database. Contains all FDA-approved drug labels including food interaction sections. Ground-truth reference for drug-food interaction validation.</p>
+            <p><strong>Use for:</strong> Validation of drug-food interactions, official warnings</p>
+        </div>
+
+        <!-- ALLERGEN -->
+        <h3>3. Allergen & Cross-Reactivity Data</h3>
+
+        <div class="api-card">
+            <h4>AllergenOnline</h4>
+            <div class="meta">
+                <span class="tag free">RESEARCH</span>
+                <span class="tag">Peer-reviewed</span>
+                <span class="tag">Cross-reactivity focus</span>
+            </div>
+            <p>Peer-reviewed, curated allergen database. Designed to assess novel food proteins for potential cross-reactivity. Used by regulatory agencies worldwide. Essential for cross-reactivity warnings (e.g., latex-fruit syndrome).</p>
+            <p><strong>Use for:</strong> Cross-reactivity analysis (fed to AI for context)</p>
+        </div>
+
+        <!-- FOOD SAFETY -->
+        <h3>4. Food Safety & Pathogen Data</h3>
+
+        <div class="api-card">
+            <h4>CDC FoodNet / PulseNet</h4>
+            <div class="meta">
+                <span class="tag free">PUBLIC</span>
+                <span class="tag">Outbreak data</span>
+                <span class="tag">Pathogen tracking</span>
+            </div>
+            <p>Active surveillance network for foodborne illness in the US. Tracks outbreaks, identifies food-pathogen combinations, real-time data on emerging threats.</p>
+            <p><strong>Use for:</strong> Real-time food safety alerts, outbreak notifications</p>
+        </div>
+
+        <div class="api-card">
+            <h4>EFSA Rapid Alert System for Food (RASFF)</h4>
+            <div class="meta">
+                <span class="tag free">PUBLIC</span>
+                <span class="tag">EU food alerts</span>
+            </div>
+            <p>EU system for reporting food safety issues. Real-time alerts on contaminated products, recalls, border rejections.</p>
+            <p><strong>Use for:</strong> EU market food safety alerts, product recall notifications</p>
+        </div>
+
+        <!-- DATA STRATEGY SUMMARY -->
+        <h3>5. Data Strategy Summary</h3>
+
+        <div class="callout">
+            <h4>What We Build vs What We Integrate</h4>
+            <table>
+                <thead><tr><th>Data Layer</th><th>Approach</th><th>Source</th></tr></thead>
+                <tbody>
+                    <tr><td>Food Nutrition</td><td>API integration</td><td>USDA FoodData Central (free)</td></tr>
+                    <tr><td>Packaged Food</td><td>API integration</td><td>Open Food Facts (free)</td></tr>
+                    <tr><td>Drug-Food Interactions</td><td>Build from research DBs</td><td>DDID + FooDrugs + FDA DailyMed</td></tr>
+                    <tr><td>Combination Rules</td><td>BUILD (our core IP)</td><td>AI real-time + auto-cache from user queries</td></tr>
+                    <tr><td>Dish-Ingredient Map</td><td>BUILD (our core IP)</td><td>Recipe APIs + AI-assisted decomposition</td></tr>
+                    <tr><td>Allergen Cross-React</td><td>Build from research</td><td>AllergenOnline + clinical literature</td></tr>
+                    <tr><td>Food Images (AI model)</td><td>Train custom model</td><td>Food-101 + Khana + custom collection</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

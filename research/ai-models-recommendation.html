@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Model Recommendations — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1200px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        h4 { color: #fbbf24; margin: 20px 0 10px; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; vertical-align: top; }
+        a { color: #22d3ee; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout.success { border-left-color: #22c55e; }
+        .callout.warning { border-left-color: #f87171; }
+        .callout.info { border-left-color: #60a5fa; }
+        .callout h4 { color: #f1f5f9; margin-bottom: 8px; margin-top: 0; }
+        .callout p { margin: 0; }
+        .diagram { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 30px; margin: 20px 0; text-align: center; overflow-x: auto; }
+        .tech-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin: 15px 0; }
+        .tech-card h4 { color: #22d3ee; margin-bottom: 10px; margin-top: 0; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 15px; }
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+        .badge.primary { background: #065f46; color: #6ee7b7; }
+        .badge.secondary { background: #713f12; color: #fbbf24; }
+        .badge.tertiary { background: #3b0764; color: #c084fc; }
+        .badge.danger { background: #7f1d1d; color: #fca5a5; }
+        .badge.info { background: #1e3a5f; color: #60a5fa; }
+        ul, ol { color: #cbd5e1; margin: 10px 0 15px 20px; line-height: 2; }
+        code { background: #334155; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; color: #fbbf24; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market & Competitors</a>
+            <a href="ai-technology.html">&#129302; AI & Food Detection</a>
+            <a href="ai-models-recommendation.html" class="active">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources & APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features & How</a>
+            <a href="architecture.html">&#128736; Architecture & Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html">&#128203; What We Need</a>
+            <a href="third-party-apis.html">&#128268; Third-Party APIs</a>
+            <a href="integration-strategy.html">&#128279; Integration Strategy</a>
+            <a href="project-phases.html">&#128197; Project Phases & Releases</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html">&#9888; Risks & Legal</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>AI Model Recommendations — What to Use & How</h2>
+        <p>Final model selection based on research analysis. Covers all AI/ML components: analysis engine, vision, speech, NLP, and embeddings. Each model mapped to its role, deployment target, and phase.</p>
+
+        <!-- DECISION SUMMARY -->
+        <h3>1. Final Model Selection — Summary</h3>
+
+        <table>
+            <thead>
+                <tr><th>Purpose</th><th>Model Selected</th><th>Role</th><th>Where</th><th>Phase</th><th>Cost</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Food Safety Analysis</strong></td>
+                    <td>Claude (Anthropic)</td>
+                    <td><span class="badge primary">Primary</span></td>
+                    <td>Server API</td>
+                    <td>MVP</td>
+                    <td>$3/$15 per 1M tokens (input/output)</td>
+                </tr>
+                <tr>
+                    <td><strong>Cross-Validation</strong></td>
+                    <td>Gemini 2.5 Flash</td>
+                    <td><span class="badge secondary">Cross-Validator</span></td>
+                    <td>Server API</td>
+                    <td>MVP</td>
+                    <td>Low cost, fast</td>
+                </tr>
+                <tr>
+                    <td><strong>Tertiary Fallback</strong></td>
+                    <td>GPT-4o (OpenAI)</td>
+                    <td><span class="badge tertiary">Fallback</span></td>
+                    <td>Server API</td>
+                    <td>V2</td>
+                    <td>$2.50/$10 per 1M tokens</td>
+                </tr>
+                <tr>
+                    <td><strong>Real-time Camera</strong></td>
+                    <td>YOLO11</td>
+                    <td><span class="badge primary">Primary</span></td>
+                    <td>On-device (CoreML/TFLite)</td>
+                    <td>V2 (camera), MVP (photo)</td>
+                    <td>Free (open source)</td>
+                </tr>
+                <tr>
+                    <td><strong>Photo Classification</strong></td>
+                    <td>YOLO11 + ViT (fallback)</td>
+                    <td><span class="badge primary">Two-tier</span></td>
+                    <td>On-device + Server</td>
+                    <td>MVP</td>
+                    <td>Free + GPU server cost</td>
+                </tr>
+                <tr>
+                    <td><strong>Voice Input</strong></td>
+                    <td>OpenAI Whisper</td>
+                    <td><span class="badge primary">Primary</span></td>
+                    <td>On-device + Cloud</td>
+                    <td>MVP</td>
+                    <td>$0.006/min (cloud)</td>
+                </tr>
+                <tr>
+                    <td><strong>Voice Fallback</strong></td>
+                    <td>Google Speech-to-Text</td>
+                    <td><span class="badge secondary">Fallback</span></td>
+                    <td>Cloud API</td>
+                    <td>MVP</td>
+                    <td>$0.006-$0.024/min</td>
+                </tr>
+                <tr>
+                    <td><strong>Food Entity Extraction</strong></td>
+                    <td>spaCy (custom NER)</td>
+                    <td><span class="badge primary">Primary</span></td>
+                    <td>Server + On-device</td>
+                    <td>MVP</td>
+                    <td>Free (open source)</td>
+                </tr>
+                <tr>
+                    <td><strong>Dish Decomposition</strong></td>
+                    <td>Claude (cached)</td>
+                    <td><span class="badge primary">Primary</span></td>
+                    <td>Server API (cached)</td>
+                    <td>MVP</td>
+                    <td>One-time per dish</td>
+                </tr>
+                <tr>
+                    <td><strong>Food Name Matching</strong></td>
+                    <td>text-embedding-3-small</td>
+                    <td><span class="badge info">Utility</span></td>
+                    <td>Server</td>
+                    <td>MVP</td>
+                    <td>$0.02/1M tokens</td>
+                </tr>
+                <tr>
+                    <td><strong>Menu OCR</strong></td>
+                    <td>Google Cloud Vision</td>
+                    <td><span class="badge secondary">Feature</span></td>
+                    <td>Cloud API</td>
+                    <td>V2</td>
+                    <td>$1.50/1K images</td>
+                </tr>
+                <tr>
+                    <td><strong>Translation</strong></td>
+                    <td>Google Translate API</td>
+                    <td><span class="badge secondary">Feature</span></td>
+                    <td>Cloud API</td>
+                    <td>V2</td>
+                    <td>$20/1M chars</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- CORE ANALYSIS ENGINE -->
+        <h3>2. Core Analysis Engine — AI-First Architecture</h3>
+
+        <div class="callout success">
+            <h4>Key Decision: Claude Primary + Gemini Cross-Validator</h4>
+            <p>Not just fallback — run both in parallel for drug-food interactions (critical safety). Show result only when both agree. Disagreements flagged for human review. GPT-4o added in V2 as third opinion for edge cases.</p>
+        </div>
+
+        <div class="diagram">
+            <svg width="780" height="400" viewBox="0 0 780 400">
+                <text x="390" y="25" text-anchor="middle" fill="#22d3ee" font-size="15" font-weight="bold">Multi-Model Analysis Pipeline</text>
+
+                <!-- Input -->
+                <rect x="280" y="45" width="220" height="50" rx="10" fill="#1e3a5f" stroke="#22d3ee" stroke-width="2"/>
+                <text x="390" y="68" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="bold">Food Items Identified</text>
+                <text x="390" y="84" text-anchor="middle" fill="#94a3b8" font-size="9">[rice, fish curry, milk, banana]</text>
+
+                <line x1="390" y1="95" x2="390" y2="115" stroke="#334155" stroke-width="2"/>
+
+                <!-- Parallel split -->
+                <text x="390" y="112" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">PARALLEL</text>
+
+                <line x1="390" y1="120" x2="200" y2="150" stroke="#6ee7b7" stroke-width="2"/>
+                <line x1="390" y1="120" x2="580" y2="150" stroke="#60a5fa" stroke-width="2"/>
+
+                <!-- Claude -->
+                <rect x="100" y="150" width="200" height="80" rx="10" fill="#065f46" stroke="#6ee7b7" stroke-width="2.5"/>
+                <text x="200" y="175" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="bold">Claude (Primary)</text>
+                <text x="200" y="195" text-anchor="middle" fill="#a7f3d0" font-size="9">Best reasoning for nuanced analysis</text>
+                <text x="200" y="210" text-anchor="middle" fill="#a7f3d0" font-size="9">Structured JSON output with citations</text>
+                <text x="200" y="225" text-anchor="middle" fill="#a7f3d0" font-size="8">Latency: ~2-4s | Cost: $3/$15 per 1M</text>
+
+                <!-- Gemini -->
+                <rect x="480" y="150" width="200" height="80" rx="10" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2.5"/>
+                <text x="580" y="175" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="bold">Gemini Flash (Validator)</text>
+                <text x="580" y="195" text-anchor="middle" fill="#93c5fd" font-size="9">Fast, cheap cross-validation</text>
+                <text x="580" y="210" text-anchor="middle" fill="#93c5fd" font-size="9">Independent analysis for comparison</text>
+                <text x="580" y="225" text-anchor="middle" fill="#93c5fd" font-size="8">Latency: ~1-2s | Cost: very low</text>
+
+                <!-- Converge -->
+                <line x1="200" y1="230" x2="390" y2="270" stroke="#6ee7b7" stroke-width="2"/>
+                <line x1="580" y1="230" x2="390" y2="270" stroke="#60a5fa" stroke-width="2"/>
+
+                <!-- Comparison -->
+                <rect x="250" y="270" width="280" height="60" rx="10" fill="#713f12" stroke="#fbbf24" stroke-width="2"/>
+                <text x="390" y="295" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">Agreement Check</text>
+                <text x="390" y="315" text-anchor="middle" fill="#fde68a" font-size="9">Both agree? -> High confidence response</text>
+                <text x="390" y="325" text-anchor="middle" fill="#fde68a" font-size="9">Disagree? -> Flag for review + use Claude</text>
+
+                <line x1="390" y1="330" x2="390" y2="355" stroke="#334155" stroke-width="2"/>
+
+                <!-- Output -->
+                <rect x="250" y="355" width="280" height="35" rx="8" fill="#065f46" stroke="#22c55e" stroke-width="2"/>
+                <text x="390" y="377" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="bold">Verified Response + Confidence Score</text>
+            </svg>
+        </div>
+
+        <h4>When to Use Each Model</h4>
+        <table>
+            <thead><tr><th>Query Type</th><th>Models Used</th><th>Why</th></tr></thead>
+            <tbody>
+                <tr><td>General food combo check</td><td>Claude only</td><td>Fast enough, saves cost on routine queries</td></tr>
+                <tr><td>Drug-food interaction (critical)</td><td>Claude + Gemini parallel</td><td>Safety-critical — needs cross-validation</td></tr>
+                <tr><td>Cached query (repeat combo)</td><td>Check cache → Claude re-verify</td><td>Verify cached answer still correct</td></tr>
+                <tr><td>Allergen cross-reactivity</td><td>Claude + Gemini parallel</td><td>High stakes — dual confirmation</td></tr>
+                <tr><td>Nutrition insights</td><td>Claude only</td><td>Lower risk, single model sufficient</td></tr>
+                <tr><td>Dish decomposition</td><td>Claude (one-time, cached)</td><td>Generate once, cache forever, update monthly</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Prompt Engineering Strategy</h4>
+        <div class="tech-card">
+            <h4>System Prompt Structure for Analysis Engine</h4>
+            <ul>
+                <li><strong>Role:</strong> "You are a food safety analysis engine. You analyze food combinations for safety risks."</li>
+                <li><strong>Output format:</strong> Strict JSON schema with fields: <code>severity</code>, <code>risk_type</code>, <code>explanation</code>, <code>evidence_level</code>, <code>source</code>, <code>alternatives</code></li>
+                <li><strong>Evidence levels:</strong> CLINICAL_PROVEN | MODERATE_EVIDENCE | TRADITIONAL | UNPROVEN</li>
+                <li><strong>Context injection:</strong> User's health profile, medications, allergies injected per-query</li>
+                <li><strong>Guardrails:</strong> "Never make diagnostic claims. Always cite source type. Flag when uncertain."</li>
+                <li><strong>Temperature:</strong> 0.1 (near-deterministic for safety-critical responses)</li>
+            </ul>
+        </div>
+
+        <!-- VISION MODELS -->
+        <h3>3. Vision Models — Food Recognition</h3>
+
+        <div class="callout info">
+            <h4>MVP Strategy: Start Simple, Add Complexity Per Phase</h4>
+            <p>Research identified 7 vision models. MVP needs only 2 (YOLO11 + ViT fallback). Others added per phase as needed. Avoid over-engineering Day 1.</p>
+        </div>
+
+        <table>
+            <thead><tr><th>Phase</th><th>Model</th><th>Purpose</th><th>Deployment</th><th>Why This Phase</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge primary">MVP</span></td>
+                    <td><strong>YOLO11</strong></td>
+                    <td>Photo upload classification + multi-item detection</td>
+                    <td>On-device (CoreML iOS, TFLite Android)</td>
+                    <td>Single model handles both photo + multi-item. 85 FPS capable.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge primary">MVP</span></td>
+                    <td><strong>Vision Transformer (ViT)</strong></td>
+                    <td>Server-side fallback when on-device confidence &lt; 70%</td>
+                    <td>Server (PyTorch + TorchServe)</td>
+                    <td>99.83% accuracy catches what YOLO misses.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge secondary">V2</span></td>
+                    <td><strong>YOLO11 (real-time mode)</strong></td>
+                    <td>Live camera stream with AR overlay</td>
+                    <td>On-device</td>
+                    <td>Same model, different pipeline — continuous frame processing.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge secondary">V2</span></td>
+                    <td><strong>YOLOv8-seg</strong></td>
+                    <td>Instance segmentation for thali/buffet plates</td>
+                    <td>On-device</td>
+                    <td>Per-item segmentation needed for complex plates.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge secondary">V2</span></td>
+                    <td><strong>ConvNeXt (fine-tuned)</strong></td>
+                    <td>Indian cuisine specialist (239 classes)</td>
+                    <td>Server</td>
+                    <td>Regional accuracy boost after MVP validates demand.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge tertiary">V3</span></td>
+                    <td><strong>MobileNetV2</strong></td>
+                    <td>Ultra-low-end device support</td>
+                    <td>On-device</td>
+                    <td>Expands to budget Android phones in emerging markets.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>Training Data Strategy Per Phase</h4>
+        <table>
+            <thead><tr><th>Phase</th><th>Dataset</th><th>Size</th><th>Purpose</th></tr></thead>
+            <tbody>
+                <tr><td>MVP</td><td>Food-101 + FoodAI</td><td>500K images</td><td>Base training — Western + global food</td></tr>
+                <tr><td>MVP</td><td>Khana (2025)</td><td>131K images</td><td>Indian cuisine coverage</td></tr>
+                <tr><td>V2</td><td>ISIA Food-500</td><td>Large-scale</td><td>Expand to 500 food classes globally</td></tr>
+                <tr><td>V2</td><td>Custom user-submitted (with consent)</td><td>Growing</td><td>Real-world photos improve accuracy</td></tr>
+                <tr><td>V3</td><td>FoodFake-30K</td><td>30K</td><td>Detect AI-generated fake food images</td></tr>
+            </tbody>
+        </table>
+
+        <!-- SPEECH MODELS -->
+        <h3>4. Speech-to-Text Models</h3>
+
+        <div class="cards">
+            <div class="tech-card">
+                <h4>OpenAI Whisper <span class="badge primary">Primary — MVP</span></h4>
+                <ul>
+                    <li><strong>Languages:</strong> 99 languages (critical for India — Hindi, Tamil, Telugu, etc.)</li>
+                    <li><strong>Deployment:</strong> On-device (whisper.cpp / whisper-tiny) + Cloud API fallback</li>
+                    <li><strong>On-device model:</strong> whisper-tiny (39M params, ~75MB) for basic voice</li>
+                    <li><strong>Cloud model:</strong> whisper-large-v3 for high accuracy when connected</li>
+                    <li><strong>Latency:</strong> ~1-3s on-device, &lt;1s cloud</li>
+                    <li><strong>Cost:</strong> Free on-device, $0.006/min cloud</li>
+                    <li><strong>Integration:</strong> whisper.cpp via Flutter FFI plugin</li>
+                </ul>
+            </div>
+
+            <div class="tech-card">
+                <h4>Google Speech-to-Text <span class="badge secondary">Fallback — MVP</span></h4>
+                <ul>
+                    <li><strong>Languages:</strong> 125+ languages</li>
+                    <li><strong>Deployment:</strong> Cloud API only</li>
+                    <li><strong>Use when:</strong> Whisper on-device confidence &lt; 80% OR device too slow</li>
+                    <li><strong>Latency:</strong> ~500ms (streaming mode)</li>
+                    <li><strong>Cost:</strong> $0.006-$0.024/min</li>
+                    <li><strong>Integration:</strong> Google Cloud SDK / REST API</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- NLP MODELS -->
+        <h3>5. NLP & Text Processing Models</h3>
+
+        <div class="tech-card">
+            <h4>spaCy Custom Food NER <span class="badge primary">Primary — MVP</span></h4>
+            <p>Custom Named Entity Recognition model trained specifically for food entities.</p>
+            <ul>
+                <li><strong>Base model:</strong> <code>en_core_web_sm</code> (or multilingual <code>xx_ent_wiki_sm</code>)</li>
+                <li><strong>Custom entities:</strong> FOOD_ITEM, DISH_NAME, INGREDIENT, MEDICATION, QUANTITY, COOKING_METHOD</li>
+                <li><strong>Training data:</strong> 5,000+ annotated food sentences across English, Hindi, regional languages</li>
+                <li><strong>Handles:</strong> "I'm having <em>dal</em> with <em>rice</em> and some <em>curd</em>" → [dal, rice, curd]</li>
+                <li><strong>Fuzzy matching:</strong> Combined with <code>text-embedding-3-small</code> for variant name matching</li>
+                <li><strong>Deployment:</strong> Server-side (FastAPI) + on-device (spaCy ONNX export)</li>
+            </ul>
+        </div>
+
+        <div class="tech-card">
+            <h4>OpenAI text-embedding-3-small <span class="badge info">Utility — MVP</span></h4>
+            <p>Embedding model for fuzzy food name matching and similarity search.</p>
+            <ul>
+                <li><strong>Purpose:</strong> Match user input "paneer tikka" to DB entry "paneer tikka masala"</li>
+                <li><strong>How:</strong> Embed all food names in vector DB (pgvector). Cosine similarity search.</li>
+                <li><strong>Handles typos:</strong> "chiken biryni" → finds "chicken biryani" (semantic match)</li>
+                <li><strong>Cost:</strong> $0.02 per 1M tokens (extremely cheap, one-time embed)</li>
+                <li><strong>Alternative:</strong> Can swap to open-source BAAI/bge-small if cost concern</li>
+            </ul>
+        </div>
+
+        <!-- NEW: DISH DECOMPOSITION -->
+        <h3>6. AI-Powered Dish Decomposition (New Recommendation)</h3>
+
+        <div class="callout success">
+            <h4>Eliminate Manual 5,000+ Dish Database — Use Claude Instead</h4>
+            <p>Research planned manual curation of 5,000+ dish-to-ingredient mappings. Instead: Claude decomposes any dish on first encounter, result cached permanently. Database auto-grows. Monthly re-verification pass ensures accuracy.</p>
+        </div>
+
+        <table>
+            <thead><tr><th>Approach</th><th>Old (Manual DB)</th><th>New (AI Decomposition)</th></tr></thead>
+            <tbody>
+                <tr><td>Coverage</td><td>Limited to 5,000 curated dishes</td><td>Infinite — any dish Claude knows</td></tr>
+                <tr><td>Cost to build</td><td>Weeks of manual curation</td><td>Zero — generates on demand</td></tr>
+                <tr><td>Accuracy</td><td>High (human-curated)</td><td>High (AI + human verification flag)</td></tr>
+                <tr><td>New dishes</td><td>Must manually add</td><td>Auto-generated on first query</td></tr>
+                <tr><td>Regional variants</td><td>Hard to cover all</td><td>Claude knows regional cooking styles</td></tr>
+                <tr><td>Ongoing cost</td><td>Manual updates</td><td>~$0.01 per new dish (one-time)</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Decomposition Flow</h4>
+        <ol>
+            <li>User inputs "Chicken Biryani"</li>
+            <li>Check <code>food_decomposition_cache</code> table — cache hit? Return cached ingredients.</li>
+            <li>Cache miss → Send to Claude: "Decompose 'Chicken Biryani' to base ingredients with quantities"</li>
+            <li>Claude returns: <code>[rice, chicken, yogurt, onion, tomato, ghee, saffron, bay leaf, cardamom, cinnamon, cloves, salt]</code></li>
+            <li>Store in cache with <code>confidence: high</code>, <code>verified: false</code></li>
+            <li>Monthly batch: re-verify all unverified decompositions, flag any with low confidence</li>
+        </ol>
+
+        <!-- COST ANALYSIS -->
+        <h3>7. Cost Projections Per Phase</h3>
+
+        <table>
+            <thead><tr><th>Component</th><th>MVP (1K users)</th><th>V2 (10K users)</th><th>V3 (100K users)</th></tr></thead>
+            <tbody>
+                <tr><td>Claude API (analysis)</td><td>~$150/mo</td><td>~$800/mo (cache reduces calls)</td><td>~$3,000/mo</td></tr>
+                <tr><td>Gemini Flash (validation)</td><td>~$30/mo</td><td>~$150/mo</td><td>~$500/mo</td></tr>
+                <tr><td>Whisper Cloud (fallback)</td><td>~$20/mo</td><td>~$100/mo</td><td>~$400/mo</td></tr>
+                <tr><td>Embeddings</td><td>~$5/mo</td><td>~$10/mo</td><td>~$20/mo</td></tr>
+                <tr><td>Google Vision (V2+)</td><td>—</td><td>~$50/mo</td><td>~$200/mo</td></tr>
+                <tr><td>Server GPU (ViT)</td><td>~$100/mo</td><td>~$300/mo</td><td>~$1,000/mo</td></tr>
+                <tr><td><strong>Total AI Cost</strong></td><td><strong>~$305/mo</strong></td><td><strong>~$1,410/mo</strong></td><td><strong>~$5,120/mo</strong></td></tr>
+            </tbody>
+        </table>
+
+        <div class="callout">
+            <h4>Cost Optimization: Knowledge Cache is Key</h4>
+            <p>Most food combos repeat. "Rice + Dal" gets asked 1000x. AI runs once, cache serves 999. At scale, 80%+ queries hit cache — AI cost grows sub-linearly with users. Cache = biggest cost saver.</p>
+        </div>
+
+        <!-- MODELS NOT SELECTED -->
+        <h3>8. Models Evaluated but Not Selected for MVP</h3>
+
+        <table>
+            <thead><tr><th>Model</th><th>Why Evaluated</th><th>Why Deferred</th><th>When to Add</th></tr></thead>
+            <tbody>
+                <tr><td>InceptionV3</td><td>95.3% accuracy for food</td><td>YOLO11 + ViT cover same need better</td><td>Likely never — superseded</td></tr>
+                <tr><td>RF-DETR</td><td>Good edge deployment</td><td>YOLO11 already proven on mobile</td><td>If YOLO11 underperforms on specific devices</td></tr>
+                <tr><td>EfficientDet</td><td>Multi-dish detection</td><td>YOLO11-seg handles this</td><td>Likely never</td></tr>
+                <tr><td>MobileNetV2</td><td>Ultra-fast on low-end</td><td>Not needed until budget phone expansion</td><td>V3 (emerging markets)</td></tr>
+                <tr><td>ConvNeXt</td><td>Indian food specialist</td><td>YOLO11 + Khana dataset covers MVP</td><td>V2 (regional accuracy boost)</td></tr>
+                <tr><td>GPT-4o</td><td>Strong reasoning</td><td>Claude + Gemini sufficient for MVP</td><td>V2 (third opinion for edge cases)</td></tr>
+            </tbody>
+        </table>
+
+        <!-- INTEGRATION ARCHITECTURE -->
+        <h3>9. Model Integration Architecture</h3>
+
+        <div class="diagram">
+            <svg width="780" height="500" viewBox="0 0 780 500">
+                <text x="390" y="25" text-anchor="middle" fill="#22d3ee" font-size="15" font-weight="bold">Complete AI Model Integration Map</text>
+
+                <!-- ON-DEVICE -->
+                <rect x="20" y="45" width="350" height="200" rx="12" fill="none" stroke="#6ee7b7" stroke-width="2"/>
+                <rect x="20" y="45" width="350" height="28" rx="12 12 0 0" fill="#065f46"/>
+                <text x="195" y="64" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold">ON-DEVICE MODELS (No Internet)</text>
+
+                <rect x="40" y="85" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
+                <text x="112" y="105" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">YOLO11</text>
+                <text x="112" y="120" text-anchor="middle" fill="#64748b" font-size="8">Photo + Camera detection</text>
+
+                <rect x="205" y="85" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
+                <text x="277" y="105" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">Whisper (tiny)</text>
+                <text x="277" y="120" text-anchor="middle" fill="#64748b" font-size="8">Voice → Text</text>
+
+                <rect x="40" y="140" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
+                <text x="112" y="160" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">spaCy NER (ONNX)</text>
+                <text x="112" y="175" text-anchor="middle" fill="#64748b" font-size="8">Food entity extraction</text>
+
+                <rect x="205" y="140" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
+                <text x="277" y="160" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">Local Rules (top 200)</text>
+                <text x="277" y="175" text-anchor="middle" fill="#64748b" font-size="8">Offline safety checks</text>
+
+                <text x="195" y="215" text-anchor="middle" fill="#64748b" font-size="9">Total on-device: ~100MB (quantized INT8)</text>
+
+                <!-- SERVER -->
+                <rect x="410" y="45" width="350" height="200" rx="12" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                <rect x="410" y="45" width="350" height="28" rx="12 12 0 0" fill="#713f12"/>
+                <text x="585" y="64" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">SERVER MODELS (Internet Required)</text>
+
+                <rect x="430" y="85" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
+                <text x="502" y="105" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">Claude API</text>
+                <text x="502" y="120" text-anchor="middle" fill="#64748b" font-size="8">Food safety analysis</text>
+
+                <rect x="595" y="85" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
+                <text x="667" y="105" text-anchor="middle" fill="#60a5fa" font-size="10" font-weight="bold">Gemini Flash</text>
+                <text x="667" y="120" text-anchor="middle" fill="#64748b" font-size="8">Cross-validation</text>
+
+                <rect x="430" y="140" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
+                <text x="502" y="160" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">ViT (TorchServe)</text>
+                <text x="502" y="175" text-anchor="middle" fill="#64748b" font-size="8">High-acc classification</text>
+
+                <rect x="595" y="140" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
+                <text x="667" y="160" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">Embeddings</text>
+                <text x="667" y="175" text-anchor="middle" fill="#64748b" font-size="8">Food name matching</text>
+
+                <text x="585" y="215" text-anchor="middle" fill="#64748b" font-size="9">Scales with cloud infrastructure</text>
+
+                <!-- FLOW -->
+                <line x1="195" y1="250" x2="195" y2="280" stroke="#6ee7b7" stroke-width="2"/>
+                <line x1="585" y1="250" x2="585" y2="280" stroke="#fbbf24" stroke-width="2"/>
+
+                <!-- Decision -->
+                <rect x="100" y="280" width="580" height="50" rx="10" fill="#713f12" stroke="#fbbf24" stroke-width="2"/>
+                <text x="390" y="302" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">Orchestration Layer (FastAPI Backend)</text>
+                <text x="390" y="320" text-anchor="middle" fill="#fde68a" font-size="9">Routes to on-device or server models based on connectivity + confidence thresholds</text>
+
+                <line x1="390" y1="330" x2="390" y2="355" stroke="#334155" stroke-width="2"/>
+
+                <!-- Cache -->
+                <rect x="200" y="355" width="170" height="45" rx="8" fill="#3b0764" stroke="#c084fc" stroke-width="1.5"/>
+                <text x="285" y="375" text-anchor="middle" fill="#c084fc" font-size="10" font-weight="bold">Knowledge Cache</text>
+                <text x="285" y="390" text-anchor="middle" fill="#e9d5ff" font-size="8">PostgreSQL + Redis</text>
+
+                <rect x="410" y="355" width="170" height="45" rx="8" fill="#065f46" stroke="#22c55e" stroke-width="1.5"/>
+                <text x="495" y="375" text-anchor="middle" fill="#22c55e" font-size="10" font-weight="bold">User Response</text>
+                <text x="495" y="390" text-anchor="middle" fill="#a7f3d0" font-size="8">Alerts + Suggestions</text>
+
+                <!-- Phase labels -->
+                <rect x="20" y="430" width="240" height="50" rx="8" fill="#1e293b" stroke="#6ee7b7" stroke-width="1"/>
+                <text x="140" y="450" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">MVP Models (6)</text>
+                <text x="140" y="468" text-anchor="middle" fill="#94a3b8" font-size="8">YOLO11, ViT, Claude, Gemini, Whisper, spaCy</text>
+
+                <rect x="280" y="430" width="240" height="50" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1"/>
+                <text x="400" y="450" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">V2 Models (+4)</text>
+                <text x="400" y="468" text-anchor="middle" fill="#94a3b8" font-size="8">YOLOv8-seg, ConvNeXt, GPT-4o, Google Vision</text>
+
+                <rect x="540" y="430" width="220" height="50" rx="8" fill="#1e293b" stroke="#c084fc" stroke-width="1"/>
+                <text x="650" y="450" text-anchor="middle" fill="#c084fc" font-size="10" font-weight="bold">V3 Models (+1)</text>
+                <text x="650" y="468" text-anchor="middle" fill="#94a3b8" font-size="8">MobileNetV2 (budget devices)</text>
+            </svg>
+        </div>
+
+    </div>
+</body>
+</html>

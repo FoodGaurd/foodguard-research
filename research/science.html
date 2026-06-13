@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Evidence — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; z-index: 100; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; transition: all 0.2s; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1100px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        h4 { color: #94a3b8; font-size: 1rem; margin: 20px 0 10px; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; }
+        tr:hover { background: #1e293b; }
+        .evidence-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; }
+        .strong { background: #065f46; color: #6ee7b7; }
+        .moderate { background: #713f12; color: #fbbf24; }
+        .partial { background: #3b0764; color: #c084fc; }
+        .unproven { background: #7f1d1d; color: #fca5a5; }
+        .source-link { color: #22d3ee; text-decoration: none; font-size: 0.8rem; }
+        .source-link:hover { text-decoration: underline; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout.warning { border-left-color: #f87171; }
+        .callout.info { border-left-color: #60a5fa; }
+        .callout h4 { margin: 0 0 8px; color: #f1f5f9; }
+        .callout p { margin: 0; }
+
+        /* Diagram Styles */
+        .diagram { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 30px; margin: 20px 0; text-align: center; }
+        .diagram svg { max-width: 100%; }
+
+        .section-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+        .section-nav a { padding: 6px 14px; background: #1e293b; border: 1px solid #334155; border-radius: 20px; color: #94a3b8; text-decoration: none; font-size: 0.8rem; }
+        .section-nav a:hover { border-color: #22d3ee; color: #22d3ee; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html" class="active">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market & Competitors</a>
+            <a href="ai-technology.html">&#129302; AI & Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources & APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features & How</a>
+            <a href="architecture.html">&#128736; Architecture & Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html">&#128203; What We Need</a>
+            <a href="third-party-apis.html">&#128268; Third-Party APIs</a>
+            <a href="integration-strategy.html">&#128279; Integration Strategy</a>
+            <a href="project-phases.html">&#128197; Project Phases &amp; Releases</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html">&#9888; Risks & Legal</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>Scientific Evidence — Harmful Food Combinations</h2>
+        <p>This section covers all known harmful food combinations, categorized by evidence strength. Every entry is sourced from authenticated scientific literature, clinical studies, and recognized health organizations.</p>
+
+        <div class="section-nav">
+            <a href="#proven">Clinically Proven</a>
+            <a href="#drug-food">Drug-Food Interactions</a>
+            <a href="#ayurvedic">Ayurvedic (Viruddha Ahara)</a>
+            <a href="#digestive">Digestive Conflicts</a>
+            <a href="#nutrient">Nutrient Blocking</a>
+            <a href="#myths">Debunked Myths</a>
+        </div>
+
+        <!-- EVIDENCE CLASSIFICATION DIAGRAM -->
+        <div class="diagram">
+            <h4 style="color: #22d3ee; margin-bottom: 15px;">Evidence Classification System</h4>
+            <svg width="700" height="200" viewBox="0 0 700 200">
+                <!-- Strong -->
+                <rect x="20" y="30" width="150" height="140" rx="12" fill="#065f46" stroke="#6ee7b7" stroke-width="2"/>
+                <text x="95" y="65" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="bold">STRONG</text>
+                <text x="95" y="90" text-anchor="middle" fill="#a7f3d0" font-size="10">Clinical trials</text>
+                <text x="95" y="105" text-anchor="middle" fill="#a7f3d0" font-size="10">FDA/WHO confirmed</text>
+                <text x="95" y="120" text-anchor="middle" fill="#a7f3d0" font-size="10">Meta-analyses</text>
+                <text x="95" y="150" text-anchor="middle" fill="#6ee7b7" font-size="11">App: RED ALERT</text>
+
+                <!-- Moderate -->
+                <rect x="190" y="30" width="150" height="140" rx="12" fill="#713f12" stroke="#fbbf24" stroke-width="2"/>
+                <text x="265" y="65" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="bold">MODERATE</text>
+                <text x="265" y="90" text-anchor="middle" fill="#fde68a" font-size="10">Multiple studies</text>
+                <text x="265" y="105" text-anchor="middle" fill="#fde68a" font-size="10">Biochemical evidence</text>
+                <text x="265" y="120" text-anchor="middle" fill="#fde68a" font-size="10">Expert consensus</text>
+                <text x="265" y="150" text-anchor="middle" fill="#fbbf24" font-size="11">App: WARNING</text>
+
+                <!-- Partial -->
+                <rect x="360" y="30" width="150" height="140" rx="12" fill="#3b0764" stroke="#c084fc" stroke-width="2"/>
+                <text x="435" y="65" text-anchor="middle" fill="#c084fc" font-size="14" font-weight="bold">PARTIAL</text>
+                <text x="435" y="90" text-anchor="middle" fill="#e9d5ff" font-size="10">Some studies exist</text>
+                <text x="435" y="105" text-anchor="middle" fill="#e9d5ff" font-size="10">Traditional + emerging</text>
+                <text x="435" y="120" text-anchor="middle" fill="#e9d5ff" font-size="10">Individual variation</text>
+                <text x="435" y="150" text-anchor="middle" fill="#c084fc" font-size="11">App: CAUTION</text>
+
+                <!-- Unproven -->
+                <rect x="530" y="30" width="150" height="140" rx="12" fill="#7f1d1d" stroke="#fca5a5" stroke-width="2"/>
+                <text x="605" y="65" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="bold">UNPROVEN</text>
+                <text x="605" y="90" text-anchor="middle" fill="#fecaca" font-size="10">No scientific basis</text>
+                <text x="605" y="105" text-anchor="middle" fill="#fecaca" font-size="10">Folk wisdom only</text>
+                <text x="605" y="120" text-anchor="middle" fill="#fecaca" font-size="10">Debunked by studies</text>
+                <text x="605" y="150" text-anchor="middle" fill="#fca5a5" font-size="11">App: INFO ONLY</text>
+            </svg>
+        </div>
+
+        <!-- SECTION 1: CLINICALLY PROVEN -->
+        <h3 id="proven">1. Clinically Proven Harmful Combinations</h3>
+        <p>These combinations have strong scientific evidence from clinical trials, FDA warnings, or WHO guidelines.</p>
+
+        <table>
+            <thead>
+                <tr><th>Combination</th><th>Risk / Harm</th><th>Evidence</th><th>Source</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Raw meat + Ready-to-eat food</strong></td>
+                    <td>Cross-contamination: E.coli O157:H7, Salmonella, Listeria. Can cause severe food poisoning, hospitalization, death.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                    <td><a class="source-link" href="https://www.cdc.gov/food-safety/prevention/index.html" target="_blank">CDC</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Raw seafood + Alcohol</strong></td>
+                    <td>Alcohol suppresses immune response. Vibrio vulnificus bacteria in raw oysters/shellfish becomes more dangerous. Higher infection risk and mortality.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                    <td><a class="source-link" href="https://www.cdc.gov/food-safety/prevention/index.html" target="_blank">CDC, Epidemiological data</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Raw honey + Infants (&lt;1 year)</strong></td>
+                    <td>Clostridium botulinum spores survive in honey. Infant gut cannot neutralize them. Causes infant botulism — potentially fatal.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                    <td><a class="source-link" href="https://www.cdc.gov/food-safety/prevention/index.html" target="_blank">CDC, WHO</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Undercooked rice + Reheated rice</strong></td>
+                    <td>Bacillus cereus spores survive cooking. Multiply at room temp. Reheating doesn't kill toxin. Causes vomiting, diarrhea within hours.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                    <td><a class="source-link" href="https://www.efsa.europa.eu/enIE/safe2eat/food-poisoning" target="_blank">EFSA</a></td>
+                </tr>
+                <tr>
+                    <td><strong>High-mercury fish + Pregnancy</strong></td>
+                    <td>Methylmercury crosses placenta. Damages fetal brain development. Shark, swordfish, king mackerel, tilefish are highest risk.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                    <td><a class="source-link" href="https://www.fda.gov/media/121313/download" target="_blank">FDA</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Raw sprouts + Any vulnerable group</strong></td>
+                    <td>Warm, humid growing conditions ideal for Salmonella, E.coli, Listeria. Elderly, pregnant, immunocompromised at highest risk.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                    <td><a class="source-link" href="https://www.who.int/news-room/fact-sheets/detail/food-safety" target="_blank">WHO, FDA</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- SECTION 2: DRUG-FOOD INTERACTIONS -->
+        <h3 id="drug-food">2. Drug-Food Interactions (Clinically Critical)</h3>
+
+        <div class="callout warning">
+            <h4>Critical: 3.4 Million Known Drug-Food Interactions</h4>
+            <p>The FooDrugs database contains 3,430,062 potential food-drug interactions. The DDID database maps 1,338 foods/herbs against 1,516 drugs with 23,950 documented interaction records. This is the most clinically important feature for our app.</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr><th>Drug Category</th><th>Food to Avoid</th><th>Effect</th><th>Evidence</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Statins</strong> (Atorvastatin, Simvastatin)</td>
+                    <td>Grapefruit, Seville oranges</td>
+                    <td>Blocks CYP3A4 enzyme. Drug concentration increases 2-15x. Risk of muscle damage (rhabdomyolysis), liver damage.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                </tr>
+                <tr>
+                    <td><strong>MAO Inhibitors</strong> (Phenelzine, Tranylcypromine)</td>
+                    <td>Aged cheese, wine, fermented foods, soy sauce, cured meats</td>
+                    <td>Tyramine interaction causes hypertensive crisis. Blood pressure spikes to dangerous levels. Can be fatal.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Warfarin</strong> (blood thinner)</td>
+                    <td>Vitamin K-rich foods (spinach, kale, broccoli, Brussels sprouts)</td>
+                    <td>Vitamin K counteracts Warfarin. Inconsistent intake causes unpredictable blood clotting.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Thyroid medication</strong> (Levothyroxine)</td>
+                    <td>Soy products, calcium, iron supplements, coffee</td>
+                    <td>Reduced absorption by 30-50%. Drug becomes ineffective. Thyroid condition worsens.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                </tr>
+                <tr>
+                    <td><strong>ACE Inhibitors</strong> (Lisinopril, Enalapril)</td>
+                    <td>High-potassium foods (banana, potato, tomato, orange)</td>
+                    <td>Hyperkalemia — dangerous potassium buildup. Risk of cardiac arrhythmia.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Tetracycline</strong> (antibiotic)</td>
+                    <td>Dairy products (milk, cheese, yogurt)</td>
+                    <td>Calcium chelates the drug. Absorption reduced 50-65%. Antibiotic becomes ineffective. Infection persists.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Ciprofloxacin</strong> (antibiotic)</td>
+                    <td>Dairy, calcium-fortified juice, antacids</td>
+                    <td>Absorption reduced 30-36%. Drug fails to reach therapeutic levels.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Metformin</strong> (diabetes)</td>
+                    <td>Alcohol</td>
+                    <td>Increased risk of lactic acidosis. Severe hypoglycemia. Can be life-threatening.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Acetaminophen</strong> (Tylenol)</td>
+                    <td>Alcohol (3+ drinks/day)</td>
+                    <td>Severe liver damage. Hepatotoxicity. Leading cause of acute liver failure.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Digoxin</strong> (heart medication)</td>
+                    <td>High-fiber foods, St. John's Wort</td>
+                    <td>Fiber reduces absorption. St. John's Wort increases metabolism. Drug becomes sub-therapeutic.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="callout info">
+            <h4>Key Databases for Drug-Food Interactions</h4>
+            <p><strong>FooDrugs:</strong> 3,430,062 interactions from NLP extraction of scientific literature + molecular similarity. <a class="source-link" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10640380/" target="_blank">PMC Source</a></p>
+            <p><strong>DDID:</strong> 23,950 interactions between 1,338 foods and 1,516 drugs with mechanisms. <a class="source-link" href="https://academic.oup.com/bib/article/25/3/bbae212/7665589" target="_blank">Oxford Academic</a></p>
+            <p><strong>FARFOOD:</strong> Food compound-level interactions (molecular level). <a class="source-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12645732/" target="_blank">PMC Source</a></p>
+        </div>
+
+        <!-- SECTION 3: AYURVEDIC -->
+        <h3 id="ayurvedic">3. Ayurvedic Viruddha Ahara — Scientific Validation Status</h3>
+
+        <p>Viruddha Ahara (incompatible food) is a 3,000+ year old Ayurvedic concept documented in Charaka Samhita. Modern science is increasingly validating some mechanisms while debunking others. Our app should clearly separate evidence levels.</p>
+
+        <table>
+            <thead>
+                <tr><th>Combination</th><th>Ayurvedic Claim</th><th>Modern Science Says</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Milk + Fish</strong></td>
+                    <td>Causes skin diseases, vitiligo (leucoderma)</td>
+                    <td>No scientific evidence linking to vitiligo. Many cultures eat fish with cream/butter without issues. Individual lactose intolerance may cause discomfort regardless of fish.</td>
+                    <td><span class="evidence-tag unproven">NOT PROVEN</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Milk + Citrus Fruits</strong></td>
+                    <td>Causes curdling, digestive fire disruption</td>
+                    <td>Acid does cause milk protein (casein) to coagulate. May cause discomfort in sensitive individuals. Not harmful for most people. Paneer is literally made this way.</td>
+                    <td><span class="evidence-tag partial">PARTIALLY VALID</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Honey + Hot water (&gt;40°C)</strong></td>
+                    <td>Produces Ama (toxins), becomes poisonous</td>
+                    <td>Hydroxymethyl furfuraldehyde (HMF) does form when honey is heated above 60°C. HMF is mildly toxic in large quantities. Normal amounts unlikely harmful.</td>
+                    <td><span class="evidence-tag partial">PARTIALLY VALID</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Banana + Milk</strong></td>
+                    <td>Creates Ama, dulls Agni (digestive fire), causes mucus</td>
+                    <td>No clinical evidence of harm. Banana milkshakes/smoothies consumed globally. Actually provides good potassium + calcium combo.</td>
+                    <td><span class="evidence-tag unproven">NOT PROVEN</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Curd (yogurt) at night</strong></td>
+                    <td>Increases Kapha, causes respiratory problems</td>
+                    <td>No clinical evidence. Probiotics in yogurt actually benefit digestion. No time-dependent harm proven.</td>
+                    <td><span class="evidence-tag unproven">NOT PROVEN</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Ghee + Honey (equal parts)</strong></td>
+                    <td>Produces slow-acting poison</td>
+                    <td>No modern scientific validation. No mechanism identified. Both are well-studied food items.</td>
+                    <td><span class="evidence-tag unproven">NOT PROVEN</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Fruit after meals</strong></td>
+                    <td>Fermentation, Ama production, bloating</td>
+                    <td>Fruit digests faster than protein/fat. When eaten after heavy meal, delayed gastric emptying may cause discomfort in sensitive individuals. Not universally harmful.</td>
+                    <td><span class="evidence-tag partial">PARTIALLY VALID</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Reheated/stale food</strong></td>
+                    <td>Dead food, no Prana, creates Ama</td>
+                    <td>Partially validated: reheated rice (Bacillus cereus), improperly stored food does grow bacteria. Nutrient degradation does occur with reheating.</td>
+                    <td><span class="evidence-tag moderate">MODERATE</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="callout">
+            <h4>How Our App Handles Ayurvedic Claims</h4>
+            <p>Every Ayurvedic food combination will be labeled with its evidence level. Users can choose to see "Science-only" or "Traditional + Science" mode. We never present unproven claims as medical facts. Sources are always cited.</p>
+        </div>
+
+        <p><strong>Key research papers:</strong></p>
+        <ul style="color: #94a3b8; margin: 10px 0 20px 20px; line-height: 2;">
+            <li><a class="source-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3665091/" target="_blank">Viruddha Ahara: A Critical View — NIH/PMC</a></li>
+            <li><a class="source-link" href="https://journals.lww.com/jdra/fulltext/2024/09001/insights_into_food_incompatibilities__ayurveda_and.6.aspx" target="_blank">Insights into Food Incompatibilities: Ayurveda and Modern Science (2024)</a></li>
+            <li><a class="source-link" href="https://www.alliedacademies.org/articles/improper-food-combinations-are-a-chief-cause-of-disease-in-children-and-adults-11620.html" target="_blank">Improper Food Combinations — Allied Academies</a></li>
+            <li><a class="source-link" href="https://www.researchgate.net/publication/323832098_Viruddha_ahara-Incompatible_foods_in_Ayurveda" target="_blank">Viruddha Ahara — Incompatible Foods in Ayurveda (ResearchGate)</a></li>
+        </ul>
+
+        <!-- SECTION 4: DIGESTIVE CONFLICTS -->
+        <h3 id="digestive">4. Digestive Conflict Combinations</h3>
+
+        <table>
+            <thead>
+                <tr><th>Combination</th><th>Mechanism</th><th>Effect</th><th>Evidence</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Protein-heavy + Starch-heavy</strong> (meat + potatoes in excess)</td>
+                    <td>Protein needs acidic enzymes (pepsin/HCl), starch needs alkaline enzymes (ptyalin). Different pH environments.</td>
+                    <td>May slow digestion, cause bloating in sensitive individuals. Most people handle this fine.</td>
+                    <td><span class="evidence-tag partial">PARTIAL</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Two concentrated proteins</strong> (eggs + cheese + meat together)</td>
+                    <td>Each protein requires different digestive timing and enzyme concentration.</td>
+                    <td>Extended digestion time. Feeling of heaviness. Individual tolerance varies.</td>
+                    <td><span class="evidence-tag partial">PARTIAL</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Cold water with oily food</strong></td>
+                    <td>Cold can solidify fats, potentially slowing lipase enzyme activity.</td>
+                    <td>May slow fat digestion. Effect is temporary and mild.</td>
+                    <td><span class="evidence-tag partial">PARTIAL</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Carbonated drinks + protein meals</strong></td>
+                    <td>Carbonation dilutes stomach acid. Reduced pepsin activity.</td>
+                    <td>May reduce protein digestion efficiency. Gas and bloating.</td>
+                    <td><span class="evidence-tag moderate">MODERATE</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- SECTION 5: NUTRIENT BLOCKING -->
+        <h3 id="nutrient">5. Nutrient Blocking Combinations</h3>
+
+        <table>
+            <thead>
+                <tr><th>Combination</th><th>Mechanism</th><th>Impact</th><th>Evidence</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Tea/Coffee + Iron-rich food</strong></td>
+                    <td>Tannins and polyphenols in tea/coffee bind to non-heme iron</td>
+                    <td>Iron absorption reduced by 60-70%. Critical for anemic individuals. Separate by 1 hour.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Calcium-rich + Iron-rich foods</strong></td>
+                    <td>Calcium competes with iron for absorption in duodenum</td>
+                    <td>Iron absorption significantly reduced. Long-term: iron deficiency risk. Separate meals.</td>
+                    <td><span class="evidence-tag strong">STRONG</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Spinach/beet greens + Calcium-rich foods</strong></td>
+                    <td>Oxalates bind calcium forming calcium oxalate</td>
+                    <td>Calcium becomes unavailable for absorption. Long-term: kidney stone risk.</td>
+                    <td><span class="evidence-tag moderate">MODERATE</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Phytate-rich grains + Zinc/Iron</strong></td>
+                    <td>Phytic acid chelates minerals</td>
+                    <td>Reduced mineral bioavailability. Soaking/fermenting grains reduces phytate.</td>
+                    <td><span class="evidence-tag moderate">MODERATE</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Vitamin C + Copper supplements</strong></td>
+                    <td>Vitamin C reduces copper absorption</td>
+                    <td>Copper deficiency with high vitamin C + copper supplementation.</td>
+                    <td><span class="evidence-tag moderate">MODERATE</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="callout info">
+            <h4>Positive Combinations (App should also highlight!)</h4>
+            <p><strong>Vitamin C + Iron:</strong> Vitamin C dramatically increases non-heme iron absorption (2-6x). Lemon on spinach = great combo.<br>
+            <strong>Fat + Fat-soluble vitamins:</strong> Vitamins A, D, E, K need fat for absorption. Salad with olive oil = better nutrient uptake.<br>
+            <strong>Turmeric + Black pepper:</strong> Piperine increases curcumin bioavailability by 2000%.<br>
+            <strong>Probiotics + Prebiotics:</strong> Yogurt + fiber = enhanced gut health.</p>
+        </div>
+
+        <!-- SECTION 6: DEBUNKED MYTHS -->
+        <h3 id="myths">6. Debunked Myths (Important for App Accuracy)</h3>
+
+        <table>
+            <thead>
+                <tr><th>Myth</th><th>Claim</th><th>Scientific Reality</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Fish + Milk = Vitiligo</strong></td>
+                    <td>Eating fish and drinking milk causes white skin patches</td>
+                    <td>No scientific evidence. Vitiligo is an autoimmune condition. Many cultures (Scandinavian, Japanese) regularly consume fish with dairy.</td>
+                </tr>
+                <tr>
+                    <td><strong>Coke + Mentos = Stomach explosion</strong></td>
+                    <td>Drinking Coke and eating Mentos is dangerous</td>
+                    <td>Nucleation effect is much weaker in stomach (acidic environment). May cause extreme bloating/burping but not dangerous. Not recommended still.</td>
+                </tr>
+                <tr>
+                    <td><strong>Watermelon + Water = Death</strong></td>
+                    <td>Drinking water after watermelon is fatal</td>
+                    <td>No scientific basis whatsoever. May cause mild bloating at most.</td>
+                </tr>
+                <tr>
+                    <td><strong>Milk + Jackfruit = Poisoning</strong></td>
+                    <td>Combination is toxic</td>
+                    <td>No evidence of toxicity. Both are consumed together in desserts in many cultures.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="callout warning">
+            <h4>Why Debunking Matters for Our App</h4>
+            <p>If our app only warns about dangers, users may lose trust when warned about debunked myths. By clearly marking myths as debunked (with sources), we build credibility. Users should see: "This is commonly believed to be harmful, but scientific evidence does not support this claim."</p>
+        </div>
+
+    </div>
+</body>
+</html>
