@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NER Training Data — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; z-index: 10; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1300px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 35px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; vertical-align: top; }
+        a { color: #22d3ee; text-decoration: none; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout h4 { color: #f1f5f9; margin: 0 0 8px 0; }
+        .callout p { margin: 0; }
+        ul, ol { color: #cbd5e1; margin: 8px 0 15px 20px; line-height: 2; }
+        code { background: #334155; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; color: #fbbf24; }
+        .entity { padding: 2px 6px; border-radius: 4px; font-weight: 600; font-size: 0.85rem; }
+        .entity.food { background: #065f46; color: #6ee7b7; }
+        .entity.drink { background: #1e3a5f; color: #60a5fa; }
+        .entity.med { background: #7f1d1d; color: #fca5a5; }
+        pre { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 20px; overflow-x: auto; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market &amp; Competitors</a>
+            <a href="ai-technology.html">&#129302; AI &amp; Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources &amp; APIs</a>
+        </nav>
+        <div class="section-label">Research Findings</div>
+        <nav>
+            <a href="ayurvedic-evidence.html">&#128300; Ayurvedic Evidence</a>
+            <a href="indian-food-database.html">&#127835; Indian Food Database</a>
+            <a href="drug-food-interactions.html">&#128138; Drug-Food Interactions</a>
+            <a href="regulatory-compliance.html">&#128220; Regulatory Compliance</a>
+            <a href="allergen-map.html">&#9888; Allergens &amp; Cooking Impact</a>
+            <a href="regional-food-names.html">&#127760; Regional Food Names</a>
+            <a href="ner-training-data.html" class="active">&#129504; NER Training Data</a>
+            <a href="ux-trust-research.html">&#128100; UX Trust Research</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>NER Training Data — Food Entity Extraction</h2>
+        <p>Training data specification and samples for spaCy custom NER model. Extracts food items, drinks, and medications from natural language input.</p>
+
+        <h3>1. Entity Types</h3>
+        <table>
+            <tr><th>Entity</th><th>Description</th><th>Examples</th><th>Color</th></tr>
+            <tr><td><span class="entity food">FOOD</span></td><td>Any food item, dish, ingredient</td><td>dal, rice, chicken biryani, palak paneer, spinach</td><td>Green</td></tr>
+            <tr><td><span class="entity drink">DRINK</span></td><td>Beverages</td><td>chai, lassi, filter coffee, mango lassi, chaas</td><td>Blue</td></tr>
+            <tr><td><span class="entity med">MEDICATION</span></td><td>Drug names</td><td>metformin, warfarin, paracetamol, levothyroxine</td><td>Red</td></tr>
+        </table>
+
+        <h3>2. Sample Annotated Sentences (10 examples)</h3>
+        <table>
+            <tr><th>#</th><th>Sentence (entities highlighted)</th><th>Entities</th></tr>
+            <tr><td>1</td><td>I had <span class="entity food">dal</span> and <span class="entity food">rice</span> for lunch</td><td>FOOD: dal, rice</td></tr>
+            <tr><td>2</td><td>Having <span class="entity food">chicken biryani</span> with <span class="entity food">raita</span> tonight</td><td>FOOD: chicken biryani, raita</td></tr>
+            <tr><td>3</td><td>Mom made <span class="entity food">palak paneer</span> and <span class="entity food">roti</span></td><td>FOOD: palak paneer, roti</td></tr>
+            <tr><td>4</td><td>Can I eat <span class="entity food">mango</span> after <span class="entity food">curd rice</span>?</td><td>FOOD: mango, curd rice</td></tr>
+            <tr><td>5</td><td>I take <span class="entity med">metformin</span> in the morning, is <span class="entity food">grapefruit</span> safe?</td><td>MEDICATION: metformin, FOOD: grapefruit</td></tr>
+            <tr><td>6</td><td>Had <span class="entity drink">masala chai</span> and <span class="entity food">samosa</span> for evening snack</td><td>DRINK: masala chai, FOOD: samosa</td></tr>
+            <tr><td>7</td><td>Is <span class="entity food">spinach</span> safe with my <span class="entity med">warfarin</span>?</td><td>FOOD: spinach, MEDICATION: warfarin</td></tr>
+            <tr><td>8</td><td>We ordered <span class="entity food">butter chicken</span>, <span class="entity food">naan</span>, and <span class="entity drink">mango lassi</span></td><td>FOOD: butter chicken, naan; DRINK: mango lassi</td></tr>
+            <tr><td>9</td><td>For breakfast I had <span class="entity food">thayir sadam</span> and <span class="entity drink">filter coffee</span></td><td>FOOD: thayir sadam (Tamil); DRINK: filter coffee</td></tr>
+            <tr><td>10</td><td>Made <span class="entity food">kosha mangsho</span> with <span class="entity food">mustard oil</span> and had <span class="entity drink">chaas</span></td><td>FOOD: kosha mangsho (Bengali), mustard oil; DRINK: chaas</td></tr>
+        </table>
+
+        <h3>3. spaCy Training Format</h3>
+        <p>File: <code>research/data/ner-training-samples.json</code></p>
+        <pre>[
+  ["I had dal and rice for lunch", {"entities": [[6, 9, "FOOD"], [14, 18, "FOOD"]]}],
+  ["Having chicken biryani with raita tonight", {"entities": [[7, 23, "FOOD"], [29, 34, "FOOD"]]}],
+  ["I take metformin in the morning, is grapefruit safe?", {"entities": [[7, 16, "MEDICATION"], [36, 46, "FOOD"]]}],
+  ...
+]</pre>
+
+        <h3>4. Full Dataset Requirements (For Production)</h3>
+        <div class="callout">
+            <h4>Production Target: 5,000 Annotated Sentences</h4>
+            <p>Current: 10 sample sentences for format validation.<br>
+            To build production NER model, need 5,000 sentences covering:</p>
+        </div>
+
+        <table>
+            <tr><th>Category</th><th>Count</th><th>Description</th></tr>
+            <tr><td>Simple food mentions</td><td>1,500</td><td>"I ate [X] and [Y]" — single/multiple items</td></tr>
+            <tr><td>Natural conversation</td><td>1,000</td><td>Questions, past/present tense, planning</td></tr>
+            <tr><td>Indian regional names</td><td>1,000</td><td>Tamil, Telugu, Bengali food names in English sentences</td></tr>
+            <tr><td>Food + medication</td><td>500</td><td>"Can I eat [X] with my [drug]?"</td></tr>
+            <tr><td>Complex meal descriptions</td><td>500</td><td>Thali descriptions, 3-6 items per sentence</td></tr>
+            <tr><td>Common typos/variants</td><td>500</td><td>"briyani", "chapathi", "daal", "panir"</td></tr>
+        </table>
+
+        <h4>How to Build Full Dataset</h4>
+        <ol>
+            <li><strong>Option A — AI-Generated + Human-Verified:</strong> Generate 5,000 sentences with Claude/GPT, then have 2-3 annotators verify entity spans in Label Studio. Cost: ~$500-1,000. Time: 1-2 weeks.</li>
+            <li><strong>Option B — Prodigy (spaCy tool):</strong> Use Prodigy's active learning loop. Annotator corrects model predictions, model improves iteratively. Fastest path to high-quality NER. Cost: $390 (Prodigy license). Time: 1 week.</li>
+            <li><strong>Option C — Label Studio (free):</strong> Open-source annotation. Upload sentences, annotators tag entities manually. Slower but free. Time: 2-3 weeks with 2 annotators.</li>
+        </ol>
+
+        <h3>5. Model Training Plan</h3>
+        <table>
+            <tr><th>Step</th><th>Details</th></tr>
+            <tr><td>Base model</td><td><code>en_core_web_sm</code> (English) or <code>xx_ent_wiki_sm</code> (multilingual)</td></tr>
+            <tr><td>Custom entities</td><td>FOOD, DRINK, MEDICATION (added to existing NER pipe)</td></tr>
+            <tr><td>Training</td><td><code>spacy train</code> with 80/20 train/eval split</td></tr>
+            <tr><td>Target F1</td><td>>90% on held-out test set</td></tr>
+            <tr><td>Evaluation</td><td>200 manually verified test sentences (separate from training)</td></tr>
+            <tr><td>Deployment</td><td>Server: spaCy model loaded in FastAPI. Future: ONNX export for edge.</td></tr>
+        </table>
+    </div>
+</body>
+</html>

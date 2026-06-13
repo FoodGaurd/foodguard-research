@@ -1,0 +1,12 @@
+[
+  ["I had dal and rice for lunch", {"entities": [[6, 9, "FOOD"], [14, 18, "FOOD"]]}],
+  ["Having chicken biryani with raita tonight", {"entities": [[7, 23, "FOOD"], [29, 34, "FOOD"]]}],
+  ["Mom made palak paneer and roti", {"entities": [[9, 21, "FOOD"], [26, 30, "FOOD"]]}],
+  ["Can I eat mango after curd rice?", {"entities": [[10, 15, "FOOD"], [22, 31, "FOOD"]]}],
+  ["I take metformin in the morning, is grapefruit safe?", {"entities": [[7, 16, "MEDICATION"], [36, 46, "FOOD"]]}],
+  ["Had masala chai and samosa for evening snack", {"entities": [[4, 15, "DRINK"], [20, 26, "FOOD"]]}],
+  ["Is spinach safe with my warfarin?", {"entities": [[3, 10, "FOOD"], [24, 32, "MEDICATION"]]}],
+  ["We ordered butter chicken, naan, and mango lassi", {"entities": [[11, 25, "FOOD"], [27, 31, "FOOD"], [37, 48, "DRINK"]]}],
+  ["For breakfast I had thayir sadam and filter coffee", {"entities": [[20, 33, "FOOD"], [38, 51, "DRINK"]]}],
+  ["Made kosha mangsho with mustard oil and had chaas", {"entities": [[5, 19, "FOOD"], [25, 36, "FOOD"], [45, 50, "DRINK"]]}]
+]
