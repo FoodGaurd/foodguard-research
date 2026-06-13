@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Gaps & Next Steps — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; z-index: 10; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1300px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 35px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        h4 { color: #fbbf24; margin: 20px 0 10px; font-size: 1.1rem; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; vertical-align: top; }
+        a { color: #22d3ee; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout.critical { border-left-color: #f87171; }
+        .callout.success { border-left-color: #22c55e; }
+        .callout.info { border-left-color: #60a5fa; }
+        .callout h4 { color: #f1f5f9; margin: 0 0 8px 0; }
+        .callout p { margin: 0; }
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+        .badge.critical { background: #7f1d1d; color: #fca5a5; }
+        .badge.high { background: #713f12; color: #fbbf24; }
+        .badge.medium { background: #1e3a5f; color: #60a5fa; }
+        .badge.low { background: #334155; color: #94a3b8; }
+        .badge.mvp { background: #065f46; color: #6ee7b7; }
+        .badge.v2 { background: #713f12; color: #fbbf24; }
+        .badge.v3 { background: #3b0764; color: #c084fc; }
+        .badge.done { background: #065f46; color: #6ee7b7; }
+        .badge.todo { background: #7f1d1d; color: #fca5a5; }
+        .badge.partial { background: #713f12; color: #fbbf24; }
+        ul, ol { color: #cbd5e1; margin: 8px 0 15px 20px; line-height: 2; font-size: 0.9rem; }
+        code { background: #334155; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; color: #fbbf24; }
+        .gap-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin: 15px 0; }
+        .gap-card h5 { color: #22d3ee; margin-bottom: 8px; font-size: 1rem; }
+        .gap-card .meta { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market & Competitors</a>
+            <a href="ai-technology.html">&#129302; AI & Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources & APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features & How</a>
+            <a href="architecture.html">&#128736; Architecture & Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html">&#128203; What We Need</a>
+            <a href="third-party-apis.html">&#128268; Third-Party APIs</a>
+            <a href="integration-strategy.html">&#128279; Integration Strategy</a>
+            <a href="project-phases.html">&#128197; Project Phases & Releases</a>
+            <a href="benchmarks.html">&#128200; Benchmarks & Evaluations</a>
+            <a href="research-gaps.html" class="active">&#128269; Research Gaps & Next Steps</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html">&#9888; Risks & Legal</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>Research Gaps & Next Steps</h2>
+        <p>What research is complete, what's missing, what needs deeper investigation, and what external resources/3rd-party integrations are required. This is the roadmap for filling knowledge gaps before and during development.</p>
+
+        <!-- ================================================================ -->
+        <!-- RESEARCH STATUS OVERVIEW -->
+        <!-- ================================================================ -->
+        <h3>1. Research Status Overview</h3>
+
+        <table>
+            <thead><tr><th>Research Area</th><th>Status</th><th>Coverage</th><th>Gaps</th></tr></thead>
+            <tbody>
+                <tr><td>Scientific evidence (food combos)</td><td><span class="badge done">Done</span></td><td>Proven + Ayurvedic combos</td><td>Dose-response, cooking method impact</td></tr>
+                <tr><td>Drug-food interactions</td><td><span class="badge done">Done</span></td><td>DDID + FDA + FooDrugs</td><td>Severity scoring standardization</td></tr>
+                <tr><td>Market & competitors</td><td><span class="badge done">Done</span></td><td>7 competitors analyzed</td><td>—</td></tr>
+                <tr><td>AI/ML models</td><td><span class="badge done">Done</span></td><td>7 vision + 3 LLM + 2 STT + NLP</td><td>—</td></tr>
+                <tr><td>Data sources & APIs</td><td><span class="badge done">Done</span></td><td>14 APIs mapped</td><td>Indian food DB</td></tr>
+                <tr><td>Architecture</td><td><span class="badge done">Done</span></td><td>AI-first + tech stack</td><td>—</td></tr>
+                <tr><td>Wireframes</td><td><span class="badge done">Done</span></td><td>Mobile + web</td><td>—</td></tr>
+                <tr><td>Legal/regulatory</td><td><span class="badge partial">Partial</span></td><td>FDA, WHO guidelines</td><td>India FSSAI regulations, EU MDR</td></tr>
+                <tr><td>Indian food ingredient mapping</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Full research needed</td></tr>
+                <tr><td>Regional food name synonyms</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Full research needed</td></tr>
+                <tr><td>Ayurvedic validation studies</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Systematic review needed</td></tr>
+                <tr><td>Portion-size impact</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Research needed</td></tr>
+                <tr><td>Cooking method impact</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Research needed</td></tr>
+                <tr><td>Time-separation evidence</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Clinical source verification</td></tr>
+                <tr><td>User experience research</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Trust + confidence score UX</td></tr>
+                <tr><td>Pregnancy food safety by trimester</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Trimester-specific data</td></tr>
+                <tr><td>Allergen cross-reactivity completeness</td><td><span class="badge partial">Partial</span></td><td>Latex-fruit, birch-pollen</td><td>Other patterns</td></tr>
+                <tr><td>Benchmarking framework</td><td><span class="badge done">Done</span></td><td>Full framework designed</td><td>—</td></tr>
+            </tbody>
+        </table>
+
+        <!-- ================================================================ -->
+        <!-- CRITICAL RESEARCH GAPS -->
+        <!-- ================================================================ -->
+        <h3>2. Research Gaps — What We Must Investigate</h3>
+
+        <div class="gap-card">
+            <h5>Gap 1: Indian Food Ingredient Database</h5>
+            <div class="meta">
+                <span class="badge critical">CRITICAL</span>
+                <span class="badge mvp">Needed for MVP</span>
+            </div>
+            <p><strong>Problem:</strong> No comprehensive public database maps Indian dishes to base ingredients. Khana dataset has 131K images but no ingredient decomposition. We can't analyze combos without knowing what's IN the dish.</p>
+            <p><strong>What to research:</strong></p>
+            <ul>
+                <li>Survey existing Indian recipe databases: TarlaDalal, Sanjeev Kapoor, IndianHealthyRecipes</li>
+                <li>Check if IFCT (Indian Food Composition Tables) has dish-level data</li>
+                <li>Investigate NIN (National Institute of Nutrition, Hyderabad) — they maintain Indian food composition data</li>
+                <li>Explore web scraping Indian recipe sites (with legal review) for ingredient lists</li>
+                <li>Evaluate Claude/GPT accuracy on Indian dish decomposition vs expert nutritionist ground truth</li>
+                <li>Build a pilot set: manually decompose 200 common Indian dishes, validate with nutritionist</li>
+            </ul>
+            <p><strong>Action:</strong> Hire freelance Indian nutritionist to validate AI-generated decompositions for top 500 dishes. Use as ground truth + training data.</p>
+            <p><strong>Sources to check:</strong></p>
+            <ul>
+                <li><a href="https://www.ifct2017.com/" target="_blank">IFCT 2017 — Indian Food Composition Tables</a></li>
+                <li><a href="https://www.nin.res.in/" target="_blank">National Institute of Nutrition (NIN), India</a></li>
+                <li><a href="https://www.tarladalal.com/" target="_blank">TarlaDalal.com — 30K+ Indian recipes</a></li>
+                <li><a href="https://www.fssai.gov.in/" target="_blank">FSSAI — Food Safety Standards Authority of India</a></li>
+            </ul>
+        </div>
+
+        <div class="gap-card">
+            <h5>Gap 2: Regional Food Name Synonyms (Multi-Language)</h5>
+            <div class="meta">
+                <span class="badge critical">CRITICAL</span>
+                <span class="badge mvp">Needed for MVP</span>
+            </div>
+            <p><strong>Problem:</strong> Same food has different names across Indian languages. "Dahi" (Hindi) = "Thayir" (Tamil) = "Perugu" (Telugu) = "Curd" (English) = "Yogurt" (Western). NER and search must handle ALL variants.</p>
+            <p><strong>What to research:</strong></p>
+            <ul>
+                <li>Compile food name dictionary covering: Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi, Urdu</li>
+                <li>Check Wikidata for multilingual food entity mappings</li>
+                <li>Investigate USDA multilingual food name resources</li>
+                <li>Research linguistic food ontologies (FoodOn ontology project)</li>
+                <li>Evaluate Google Translate accuracy for Indian food names (many fail — "poha" translates wrong)</li>
+                <li>Build custom food synonym dictionary: 2,000+ entries with transliterations</li>
+            </ul>
+            <p><strong>Sources to check:</strong></p>
+            <ul>
+                <li><a href="https://foodon.org/" target="_blank">FoodOn — Food Ontology</a></li>
+                <li><a href="https://www.wikidata.org/" target="_blank">Wikidata — Multilingual food entities</a></li>
+                <li><a href="https://en.wikipedia.org/wiki/List_of_Indian_dishes" target="_blank">Wikipedia — List of Indian dishes (multilingual links)</a></li>
+            </ul>
+        </div>
+
+        <div class="gap-card">
+            <h5>Gap 3: Ayurvedic Food Combination Validation</h5>
+            <div class="meta">
+                <span class="badge high">HIGH</span>
+                <span class="badge mvp">Needed for MVP</span>
+            </div>
+            <p><strong>Problem:</strong> Research doc lists 8 Ayurvedic combos. Only 2 are "partially valid." We claim to separate proven from traditional — need systematic review of ALL Viruddha Ahara claims with modern evidence status.</p>
+            <p><strong>What to research:</strong></p>
+            <ul>
+                <li>Systematic literature review: search PubMed, Google Scholar for "Viruddha Ahara" + "food incompatibility" + "Ayurveda"</li>
+                <li>Identify ALL food combinations listed in Charaka Samhita, Sushruta Samhita, Ashtanga Hridayam</li>
+                <li>For each combination: search for ANY modern clinical/biochemical validation</li>
+                <li>Classify each as: VALIDATED / PARTIALLY_VALIDATED / PLAUSIBLE_MECHANISM / NO_EVIDENCE</li>
+                <li>Review 2024 paper: "Insights into Food Incompatibilities: Ayurveda and Modern Science" (already in refs)</li>
+                <li>Check Journal of Ayurveda and Integrative Medicine for recent studies</li>
+                <li>Contact CCRAS (Central Council for Research in Ayurvedic Sciences) for published research</li>
+            </ul>
+            <p><strong>Target output:</strong> A master table of 50+ Ayurvedic food combinations with evidence classification. This becomes our Ayurvedic rules source of truth.</p>
+            <p><strong>Sources to check:</strong></p>
+            <ul>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3665091/" target="_blank">Viruddha Ahara: A Critical View (PMC)</a></li>
+                <li><a href="https://journals.lww.com/jdra/fulltext/2024/09001/insights_into_food_incompatibilities__ayurveda_and.6.aspx" target="_blank">Food Incompatibilities: Ayurveda and Modern Science (2024)</a></li>
+                <li><a href="https://www.ccras.nic.in/" target="_blank">CCRAS — Ayurvedic Sciences Research</a></li>
+                <li><a href="https://jaim.in/" target="_blank">Journal of Ayurveda and Integrative Medicine</a></li>
+            </ul>
+        </div>
+
+        <div class="gap-card">
+            <h5>Gap 4: Drug-Food Interaction Severity Scoring</h5>
+            <div class="meta">
+                <span class="badge high">HIGH</span>
+                <span class="badge mvp">Needed for MVP</span>
+            </div>
+            <p><strong>Problem:</strong> DDID has 23,950 interactions but no standardized severity scale. Some are life-threatening (grapefruit + statins), some are mild (tea + iron). We need a severity classification system to map to our RED/ORANGE/YELLOW/GREEN alerts.</p>
+            <p><strong>What to research:</strong></p>
+            <ul>
+                <li>Study existing clinical severity scales: ONC High Priority Drug Interactions, FDA categories</li>
+                <li>Review Lexicomp/Micromedex severity classifications (industry standard)</li>
+                <li>Map DDID interaction types to severity levels:
+                    <ul>
+                        <li>CONTRAINDICATED → RED (never combine)</li>
+                        <li>MAJOR → ORANGE (avoid, seek alternatives)</li>
+                        <li>MODERATE → YELLOW (monitor, may need timing adjustment)</li>
+                        <li>MINOR → GREEN (safe with awareness)</li>
+                    </ul>
+                </li>
+                <li>Pharmacist review: have clinical pharmacist validate our severity mapping for top 100 interactions</li>
+                <li>Research: what timing separation eliminates risk? (e.g., "2 hours apart" — where does this come from?)</li>
+            </ul>
+            <p><strong>Sources to check:</strong></p>
+            <ul>
+                <li><a href="https://www.healthit.gov/topic/safety/high-priority-drug-drug-interactions" target="_blank">ONC High Priority Drug Interactions</a></li>
+                <li><a href="https://academic.oup.com/bib/article/25/3/bbae212/7665589" target="_blank">DDID Paper — methodology section</a></li>
+                <li>Lexicomp Drug Interactions database (subscription needed)</li>
+                <li>Micromedex (subscription needed — check university library access)</li>
+            </ul>
+        </div>
+
+        <div class="gap-card">
+            <h5>Gap 5: Portion Size & Dose-Response for Food Combos</h5>
+            <div class="meta">
+                <span class="badge medium">MEDIUM</span>
+                <span class="badge v2">V2</span>
+            </div>
+            <p><strong>Problem:</strong> Current research treats all combos as binary (safe/unsafe). But quantity matters. 1 sip of milk with fish ≠ full glass. Tea reduces iron absorption 60-70% — but how much tea? How much iron?</p>
+            <p><strong>What to research:</strong></p>
+            <ul>
+                <li>Literature review: dose-response curves for known interactions (tea+iron, calcium+iron, oxalate+calcium)</li>
+                <li>FDA drug-food interactions: do they specify quantities? (Most say "avoid" without dose info)</li>
+                <li>Research on HMF formation from heated honey: at what temperature? How much honey? How long heated?</li>
+                <li>Grapefruit interaction: how much grapefruit? Does juice vs whole fruit matter?</li>
+                <li>Determine: should we show quantity-based warnings? Or keep binary for simplicity?</li>
+            </ul>
+            <p><strong>Decision needed:</strong> MVP likely stays binary (safe/unsafe). V2 could add "Amount matters: small amounts likely fine, large amounts may cause issues."</p>
+        </div>
+
+        <div class="gap-card">
+            <h5>Gap 6: Cooking Method Impact on Food Safety</h5>
+            <div class="meta">
+                <span class="badge medium">MEDIUM</span>
+                <span class="badge v2">V2</span>
+            </div>
+            <p><strong>Problem:</strong> Raw honey is dangerous for infants. Cooked honey is not. Raw egg + other foods = Salmonella risk. Cooked egg = safe. How food is prepared changes safety profile.</p>
+            <p><strong>What to research:</strong></p>
+            <ul>
+                <li>Identify food items where cooking method changes safety:
+                    <ul>
+                        <li>Raw vs cooked egg (Salmonella deactivation at 71C)</li>
+                        <li>Raw vs cooked honey (HMF formation, botulism spore survival)</li>
+                        <li>Raw vs cooked meat (E.coli, Salmonella, parasites)</li>
+                        <li>Raw vs cooked spinach (oxalate reduction by boiling)</li>
+                        <li>Fermented vs fresh dairy (lactose content changes)</li>
+                    </ul>
+                </li>
+                <li>Research: does cooking change nutrient interaction? (e.g., does cooking spinach with lemon still boost iron?)</li>
+                <li>Determine: should we ask users "raw or cooked?" for certain items? Or assume cooked as default?</li>
+            </ul>
+        </div>
+
+        <div class="gap-card">
+            <h5>Gap 7: Time-Separation Evidence</h5>
+            <div class="meta">
+                <span class="badge medium">MEDIUM</span>
+                <span class="badge mvp">Needed for MVP</span>
+            </div>
+            <p><strong>Problem:</strong> We recommend "take medication 2 hours after dairy." Where does "2 hours" come from? Need clinical sources for timing advice.</p>
+            <p><strong>What to research:</strong></p>
+            <ul>
+                <li>FDA drug labels: check actual timing recommendations in prescribing information</li>
+                <li>Pharmacokinetics research: how long until food clears stomach? (Gastric emptying times)</li>
+                <li>Standard timing recommendations:
+                    <ul>
+                        <li>Thyroid meds + food: 30-60 minutes (FDA recommends fasting)</li>
+                        <li>Tetracycline + dairy: 2 hours before or after</li>
+                        <li>MAO inhibitors + tyramine foods: avoid entirely while on medication</li>
+                        <li>Tea/coffee + iron: 1 hour separation</li>
+                    </ul>
+                </li>
+                <li>Compile timing chart for top 20 drug-food and food-food time-separation recommendations</li>
+            </ul>
+        </div>
+
+        <div class="gap-card">
+            <h5>Gap 8: Pregnancy Food Safety by Trimester</h5>
+            <div class="meta">
+                <span class="badge medium">MEDIUM</span>
+                <span class="badge v2">V2</span>
+            </div>
+            <p><strong>What to research:</strong></p>
+            <ul>
+                <li>First trimester: which foods most critical to avoid? (Neural tube development foods)</li>
+                <li>Second trimester: iron + calcium requirements, food interactions with prenatal vitamins</li>
+                <li>Third trimester: gestational diabetes risk foods, preeclampsia-related dietary restrictions</li>
+                <li>Sources: ACOG guidelines, WHO pregnancy nutrition, NHS pregnancy food safety</li>
+                <li>Mercury in fish: EPA/FDA joint advisory on specific fish species + amounts per week per trimester</li>
+            </ul>
+        </div>
+
+        <div class="gap-card">
+            <h5>Gap 9: Allergen Cross-Reactivity Patterns</h5>
+            <div class="meta">
+                <span class="badge medium">MEDIUM</span>
+                <span class="badge v2">V2</span>
+            </div>
+            <p><strong>Current coverage:</strong> Latex-fruit syndrome, birch pollen cross-reactivity</p>
+            <p><strong>What's missing:</strong></p>
+            <ul>
+                <li>Shellfish-dust mite cross-reactivity: which shellfish? How common?</li>
+                <li>Tree nut cross-reactivity patterns: walnut-pecan, cashew-pistachio clusters</li>
+                <li>Legume cross-reactivity: peanut vs soy vs lentil vs chickpea</li>
+                <li>Seed cross-reactivity: sesame-poppy-sunflower patterns</li>
+                <li>LTP syndrome (Lipid Transfer Protein): peach-apple-hazelnut-walnut cluster</li>
+                <li>Sources: EAACI (European Academy of Allergy), AllergenOnline, WAO (World Allergy Organization)</li>
+            </ul>
+        </div>
+
+        <div class="gap-card">
+            <h5>Gap 10: User Experience Research — Trust & Confidence</h5>
+            <div class="meta">
+                <span class="badge low">LOW</span>
+                <span class="badge v2">V2</span>
+            </div>
+            <p><strong>What to research:</strong></p>
+            <ul>
+                <li>How do users interpret confidence scores? Do they understand 78% vs 95%?</li>
+                <li>Does showing low confidence reduce trust in the app overall? Or increase trust (transparency)?</li>
+                <li>Health app trust research: what makes users trust AI health recommendations?</li>
+                <li>Should we show confidence on EVERY alert? Or only when it's low?</li>
+                <li>Research: "appropriate trust calibration" in AI systems — users should trust high-confidence and distrust low-confidence</li>
+                <li>Source: CHI conference papers on AI transparency, health app UX studies</li>
+            </ul>
+        </div>
+
+        <div class="gap-card">
+            <h5>Gap 11: India-Specific Regulatory (FSSAI)</h5>
+            <div class="meta">
+                <span class="badge high">HIGH</span>
+                <span class="badge mvp">Needed for MVP</span>
+            </div>
+            <p><strong>What to research:</strong></p>
+            <ul>
+                <li>FSSAI regulations on food safety apps — any licensing needed?</li>
+                <li>India IT Act: data localization requirements for health data?</li>
+                <li>Digital Personal Data Protection Act 2023 (India): compliance requirements</li>
+                <li>Can we give food safety advice without being classified as "health service"?</li>
+                <li>Disclaimer requirements specific to Indian market</li>
+                <li>AYUSH Ministry guidelines on digital Ayurvedic health claims</li>
+            </ul>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- 3RD PARTY NEEDS -->
+        <!-- ================================================================ -->
+        <h3>3. External Resources & 3rd-Party Integrations Needed</h3>
+
+        <div class="callout info">
+            <h4>What We Can't Build Ourselves — Must Get Externally</h4>
+            <p>Some components require paid services, expert consultants, or licensed databases. Here's everything external we need, with recommended options.</p>
+        </div>
+
+        <h4>3.1 Expert Consultants (Must Hire)</h4>
+        <table>
+            <thead><tr><th>Expert</th><th>Why Needed</th><th>When</th><th>Est. Cost</th><th>How to Find</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td><strong>Indian Nutritionist / Dietitian</strong></td>
+                    <td>Validate dish decompositions, review Ayurvedic claims, verify food safety rules for Indian cuisine</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                    <td>$1,500-3,000 (contract)</td>
+                    <td>Upwork, LinkedIn, Indian Dietetic Association</td>
+                </tr>
+                <tr>
+                    <td><strong>Clinical Pharmacist</strong></td>
+                    <td>Validate drug-food interaction severity mapping, review timing recommendations, verify DDID data</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                    <td>$2,000-4,000 (contract)</td>
+                    <td>Upwork, pharmacy schools, hospital pharmacists</td>
+                </tr>
+                <tr>
+                    <td><strong>Healthcare Lawyer (India + US)</strong></td>
+                    <td>FDA compliance review, FSSAI requirements, medical disclaimer, liability protection</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                    <td>$3,000-5,000</td>
+                    <td>Legal tech firms, health-tech legal specialists</td>
+                </tr>
+                <tr>
+                    <td><strong>Ayurveda Practitioner (BAMS)</strong></td>
+                    <td>Review and classify all Viruddha Ahara combinations, provide traditional context</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                    <td>$1,000-2,000 (contract)</td>
+                    <td>Ayurvedic colleges, AYUSH practitioners network</td>
+                </tr>
+                <tr>
+                    <td><strong>Food Safety Expert</strong></td>
+                    <td>Review WHO/FDA guideline implementation, verify temperature/contamination rules</td>
+                    <td><span class="badge v2">V2</span></td>
+                    <td>$2,000-3,000</td>
+                    <td>FSSAI consultants, food science departments</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>3.2 Paid APIs & Services (Must Subscribe)</h4>
+        <table>
+            <thead><tr><th>Service</th><th>Purpose</th><th>Best Option</th><th>Alternatives</th><th>Cost</th><th>Phase</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td><strong>LLM API (Primary)</strong></td>
+                    <td>Food safety analysis engine</td>
+                    <td><strong>Anthropic Claude API</strong> — best reasoning, structured output</td>
+                    <td>OpenAI GPT-4o, Google Gemini Pro</td>
+                    <td>$3/$15 per 1M tokens</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>LLM API (Validator)</strong></td>
+                    <td>Cross-validation for safety</td>
+                    <td><strong>Google Gemini 2.5 Flash</strong> — cheap, fast</td>
+                    <td>GPT-4o-mini</td>
+                    <td>Very low</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Speech-to-Text (cloud)</strong></td>
+                    <td>Voice input fallback</td>
+                    <td><strong>OpenAI Whisper API</strong> — best accuracy, 99 languages</td>
+                    <td>Google Speech-to-Text, AssemblyAI</td>
+                    <td>$0.006/min</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Embedding API</strong></td>
+                    <td>Food name fuzzy matching</td>
+                    <td><strong>OpenAI text-embedding-3-small</strong> — cheapest, good quality</td>
+                    <td>Cohere Embed, BAAI/bge-small (free, self-hosted)</td>
+                    <td>$0.02/1M tokens</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Authentication</strong></td>
+                    <td>User login, social auth</td>
+                    <td><strong>Firebase Auth</strong> — free tier, social login, phone auth</td>
+                    <td>Auth0 (more features, paid), Supabase Auth</td>
+                    <td>Free (up to 50K MAU)</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Push Notifications</strong></td>
+                    <td>Meal reminders, drug timing</td>
+                    <td><strong>Firebase Cloud Messaging</strong> — free, cross-platform</td>
+                    <td>OneSignal</td>
+                    <td>Free</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Error Tracking</strong></td>
+                    <td>Crash reporting, error monitoring</td>
+                    <td><strong>Sentry</strong> — best DX, good free tier</td>
+                    <td>Firebase Crashlytics (mobile only), Bugsnag</td>
+                    <td>Free (5K events/mo) → $26/mo</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Analytics</strong></td>
+                    <td>Usage tracking, retention</td>
+                    <td><strong>Mixpanel</strong> — best event analytics</td>
+                    <td>PostHog (self-hosted, free), Amplitude, Firebase Analytics</td>
+                    <td>Free (20M events) → paid</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Subscription / IAP</strong></td>
+                    <td>Premium subscriptions</td>
+                    <td><strong>RevenueCat</strong> — handles iOS + Android + web billing</td>
+                    <td>Stripe (web only), manual IAP</td>
+                    <td>Free (up to $2.5K MRR) → 1%</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Cloud Hosting</strong></td>
+                    <td>API + DB + Redis deployment</td>
+                    <td><strong>AWS (ECS + RDS + ElastiCache)</strong> — most mature, auto-scaling</td>
+                    <td>GCP (Cloud Run + Cloud SQL), Railway (simpler)</td>
+                    <td>~$100-300/mo MVP</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Web Hosting</strong></td>
+                    <td>Next.js frontend deployment</td>
+                    <td><strong>Vercel</strong> — built for Next.js, free tier, preview deploys</td>
+                    <td>Netlify, Cloudflare Pages</td>
+                    <td>Free → $20/mo</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>GPU Server (ML)</strong></td>
+                    <td>ViT model serving, model training</td>
+                    <td><strong>AWS EC2 (g5.xlarge)</strong> or <strong>Modal</strong> (serverless GPU)</td>
+                    <td>RunPod, Lambda Labs, GCP A100</td>
+                    <td>$100-300/mo</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>OCR (Menu Scanner)</strong></td>
+                    <td>Read restaurant menus</td>
+                    <td><strong>Google Cloud Vision API</strong> — best OCR accuracy</td>
+                    <td>AWS Textract, Tesseract (free but lower quality)</td>
+                    <td>$1.50/1K images</td>
+                    <td><span class="badge v2">V2</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Translation</strong></td>
+                    <td>Multi-language food names</td>
+                    <td><strong>Google Translate API</strong> — most languages, decent food name translation</td>
+                    <td>DeepL (better quality, fewer languages), LibreTranslate (free, self-hosted)</td>
+                    <td>$20/1M chars</td>
+                    <td><span class="badge v2">V2</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Monitoring</strong></td>
+                    <td>Infrastructure + APM</td>
+                    <td><strong>Grafana Cloud</strong> — free tier, metrics + logs + traces</td>
+                    <td>DataDog (expensive but powerful), New Relic</td>
+                    <td>Free → $50/mo</td>
+                    <td><span class="badge v2">V2</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>3.3 Free APIs & Databases (Already Identified)</h4>
+        <table>
+            <thead><tr><th>Resource</th><th>Purpose</th><th>Cost</th><th>Status</th></tr></thead>
+            <tbody>
+                <tr><td><strong>USDA FoodData Central</strong></td><td>400K+ foods, nutrients</td><td>Free (API key)</td><td><span class="badge done">Ready</span></td></tr>
+                <tr><td><strong>Open Food Facts</strong></td><td>2.8M packaged products, barcodes, allergens</td><td>Free</td><td><span class="badge done">Ready</span></td></tr>
+                <tr><td><strong>FDA DailyMed</strong></td><td>Drug labels, food interaction warnings</td><td>Free (public)</td><td><span class="badge done">Ready</span></td></tr>
+                <tr><td><strong>RxNorm (NIH)</strong></td><td>Drug name normalization</td><td>Free (public)</td><td><span class="badge done">Ready</span></td></tr>
+                <tr><td><strong>OpenFDA</strong></td><td>Adverse events, drug data</td><td>Free (API key optional)</td><td><span class="badge done">Ready</span></td></tr>
+                <tr><td><strong>DDID Database</strong></td><td>23,950 drug-food interactions</td><td>Free (research)</td><td><span class="badge partial">Need to import</span></td></tr>
+                <tr><td><strong>FatSecret API</strong></td><td>Nutrition + 10 allergens</td><td>Free tier</td><td><span class="badge done">Ready</span></td></tr>
+                <tr><td><strong>Food-101 Dataset</strong></td><td>101K food images for training</td><td>Free</td><td><span class="badge done">Ready</span></td></tr>
+                <tr><td><strong>Khana Dataset</strong></td><td>131K Indian food images</td><td>Free (research)</td><td><span class="badge done">Ready</span></td></tr>
+            </tbody>
+        </table>
+
+        <h4>3.4 Datasets We Need to Build/Curate</h4>
+        <table>
+            <thead><tr><th>Dataset</th><th>Size Target</th><th>How to Build</th><th>Phase</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td><strong>Indian dish → ingredient mapping</strong></td>
+                    <td>500+ dishes (MVP), 2000+ (V2)</td>
+                    <td>AI-generated (Claude) + expert nutritionist validation</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Multi-language food synonym dictionary</strong></td>
+                    <td>2,000+ entries, 10 languages</td>
+                    <td>Manual curation + Wikidata + community contribution</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Food safety NER training data</strong></td>
+                    <td>5,000+ annotated sentences</td>
+                    <td>Annotate using Prodigy/Label Studio, hire annotators</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Ayurvedic combination evidence table</strong></td>
+                    <td>50+ combos with evidence classification</td>
+                    <td>Literature review + Ayurveda practitioner review</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Drug-food severity mapping</strong></td>
+                    <td>Top 500 interactions with severity</td>
+                    <td>DDID import + pharmacist severity classification</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Time-separation chart</strong></td>
+                    <td>Top 50 drug-food + food-food timing rules</td>
+                    <td>FDA labels + pharmacokinetics literature</td>
+                    <td><span class="badge mvp">MVP</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Allergen cross-reactivity map</strong></td>
+                    <td>All known cross-reactivity clusters</td>
+                    <td>EAACI guidelines + AllergenOnline data</td>
+                    <td><span class="badge v2">V2</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Pregnancy food safety by trimester</strong></td>
+                    <td>Complete trimester-specific rules</td>
+                    <td>ACOG + WHO + NHS guidelines compilation</td>
+                    <td><span class="badge v2">V2</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ================================================================ -->
+        <!-- RECOMMENDED BEST TOOLS -->
+        <!-- ================================================================ -->
+        <h3>4. Recommended Best-in-Class Stack</h3>
+
+        <div class="callout success">
+            <h4>The "Best" Stack — Optimized for Speed, Cost, and Quality</h4>
+            <p>Each tool chosen for: best free tier, easiest integration with our stack, proven in production, and ability to scale from 1K to 100K users without rewrite.</p>
+        </div>
+
+        <table>
+            <thead><tr><th>Category</th><th>Best Pick</th><th>Why This One</th><th>2nd Choice (if Best unavailable)</th></tr></thead>
+            <tbody>
+                <tr><td>AI Analysis</td><td><strong>Claude API</strong></td><td>Best reasoning, structured JSON, safety-focused</td><td>GPT-4o</td></tr>
+                <tr><td>AI Validation</td><td><strong>Gemini 2.5 Flash</strong></td><td>Cheapest, fast, good enough for cross-check</td><td>GPT-4o-mini</td></tr>
+                <tr><td>Food Detection</td><td><strong>YOLO11</strong></td><td>Open source, 85 FPS, proven mobile export</td><td>RF-DETR</td></tr>
+                <tr><td>Server Vision</td><td><strong>ViT (HuggingFace)</strong></td><td>99.83% accuracy, open source, TorchServe ready</td><td>ConvNeXt</td></tr>
+                <tr><td>Speech-to-Text</td><td><strong>Whisper (on-device + API)</strong></td><td>99 languages, runs offline, best accuracy</td><td>Google STT</td></tr>
+                <tr><td>NLP</td><td><strong>spaCy</strong></td><td>Fast, trainable, ONNX export for mobile</td><td>Stanza (Stanford)</td></tr>
+                <tr><td>Embeddings</td><td><strong>text-embedding-3-small</strong></td><td>$0.02/1M tokens, great quality/cost ratio</td><td>BAAI/bge-small (free)</td></tr>
+                <tr><td>Backend</td><td><strong>FastAPI (Python)</strong></td><td>Async, fast, auto-docs, ML ecosystem</td><td>Node.js (Express/Hono)</td></tr>
+                <tr><td>Mobile</td><td><strong>Flutter</strong></td><td>Single codebase, strong ML plugins, 120fps</td><td>React Native</td></tr>
+                <tr><td>Web</td><td><strong>Next.js 15</strong></td><td>SSR, fast, Vercel deploy, React ecosystem</td><td>Nuxt (Vue)</td></tr>
+                <tr><td>Database</td><td><strong>PostgreSQL + pgvector</strong></td><td>ACID, vector search, full-text, proven</td><td>Supabase (managed PG)</td></tr>
+                <tr><td>Cache</td><td><strong>Redis</strong></td><td>Sub-ms lookups, pub/sub, battle-tested</td><td>Dragonfly (drop-in replacement)</td></tr>
+                <tr><td>Auth</td><td><strong>Firebase Auth</strong></td><td>Free 50K MAU, social login, phone auth</td><td>Supabase Auth</td></tr>
+                <tr><td>Hosting (API)</td><td><strong>AWS ECS Fargate</strong></td><td>Serverless containers, auto-scale, no servers to manage</td><td>GCP Cloud Run</td></tr>
+                <tr><td>Hosting (Web)</td><td><strong>Vercel</strong></td><td>Built for Next.js, preview deploys, edge</td><td>Cloudflare Pages</td></tr>
+                <tr><td>GPU</td><td><strong>Modal</strong></td><td>Serverless GPU, pay per second, no idle cost</td><td>AWS g5.xlarge</td></tr>
+                <tr><td>Monitoring</td><td><strong>Grafana Cloud</strong></td><td>Free tier, metrics + logs, open source</td><td>DataDog</td></tr>
+                <tr><td>Error Tracking</td><td><strong>Sentry</strong></td><td>Best DX, free tier, mobile + web + API</td><td>Firebase Crashlytics</td></tr>
+                <tr><td>Analytics</td><td><strong>PostHog</strong></td><td>Open source, self-hostable, free tier generous</td><td>Mixpanel</td></tr>
+                <tr><td>Payments</td><td><strong>RevenueCat</strong></td><td>Handles iOS + Android + web subscriptions</td><td>Stripe + manual IAP</td></tr>
+                <tr><td>CI/CD</td><td><strong>GitHub Actions</strong></td><td>Already on GitHub, free for public repos</td><td>GitLab CI</td></tr>
+                <tr><td>Annotations (NER)</td><td><strong>Label Studio</strong></td><td>Open source, best annotation UI</td><td>Prodigy (paid, faster)</td></tr>
+            </tbody>
+        </table>
+
+        <!-- ================================================================ -->
+        <!-- RESEARCH ACTION ITEMS -->
+        <!-- ================================================================ -->
+        <h3>5. Research Action Items — Priority Order</h3>
+
+        <table>
+            <thead><tr><th>#</th><th>Action</th><th>Priority</th><th>Owner</th><th>Deliverable</th><th>Deadline</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>Build Indian dish → ingredient mapping (500 dishes)</td><td><span class="badge critical">CRITICAL</span></td><td>AI + Nutritionist</td><td>JSON database of 500 dishes</td><td>Before Sprint 1.3</td></tr>
+                <tr><td>2</td><td>Compile multi-language food synonym dictionary</td><td><span class="badge critical">CRITICAL</span></td><td>Linguist + Dev</td><td>2,000-entry dictionary</td><td>Before Sprint 1.4</td></tr>
+                <tr><td>3</td><td>Drug-food severity scoring framework</td><td><span class="badge high">HIGH</span></td><td>Pharmacist + Dev</td><td>Severity mapping for 500 interactions</td><td>Before Sprint 1.6</td></tr>
+                <tr><td>4</td><td>Ayurvedic combination evidence review</td><td><span class="badge high">HIGH</span></td><td>BAMS practitioner + researcher</td><td>50+ combos classified</td><td>Before Sprint 1.3</td></tr>
+                <tr><td>5</td><td>Time-separation evidence compilation</td><td><span class="badge high">HIGH</span></td><td>Pharmacist</td><td>Timing chart for 50 interactions</td><td>Before Sprint 1.6</td></tr>
+                <tr><td>6</td><td>India FSSAI + legal compliance review</td><td><span class="badge high">HIGH</span></td><td>Healthcare lawyer</td><td>Compliance report + disclaimers</td><td>Before Sprint 1.8</td></tr>
+                <tr><td>7</td><td>Annotate 5,000 food NER training sentences</td><td><span class="badge high">HIGH</span></td><td>Annotators (hire 2-3)</td><td>Training data for spaCy</td><td>Before Sprint 1.4</td></tr>
+                <tr><td>8</td><td>Portion size / dose-response research</td><td><span class="badge medium">MEDIUM</span></td><td>Researcher</td><td>Research summary doc</td><td>Before V2</td></tr>
+                <tr><td>9</td><td>Cooking method impact research</td><td><span class="badge medium">MEDIUM</span></td><td>Researcher</td><td>Cooking impact table</td><td>Before V2</td></tr>
+                <tr><td>10</td><td>Pregnancy by trimester rules</td><td><span class="badge medium">MEDIUM</span></td><td>OB/GYN consultant</td><td>Trimester rule set</td><td>Before V2 Sprint 2.4</td></tr>
+                <tr><td>11</td><td>Allergen cross-reactivity map</td><td><span class="badge medium">MEDIUM</span></td><td>Allergist consultant</td><td>Complete cross-reactivity DB</td><td>Before V2 Sprint 2.4</td></tr>
+                <tr><td>12</td><td>User trust / confidence score UX research</td><td><span class="badge low">LOW</span></td><td>UX researcher</td><td>UX research report</td><td>Before V2</td></tr>
+            </tbody>
+        </table>
+
+    </div>
+</body>
+</html>

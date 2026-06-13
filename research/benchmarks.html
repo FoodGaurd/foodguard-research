@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benchmarks & Evaluations — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; z-index: 10; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1300px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 35px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        h4 { color: #fbbf24; margin: 20px 0 10px; font-size: 1.1rem; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
+        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
+        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; vertical-align: top; }
+        a { color: #22d3ee; text-decoration: none; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout.success { border-left-color: #22c55e; }
+        .callout.warning { border-left-color: #f87171; }
+        .callout h4 { color: #f1f5f9; margin: 0 0 8px 0; }
+        .callout p { margin: 0; }
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+        .badge.mvp { background: #065f46; color: #6ee7b7; }
+        .badge.v2 { background: #713f12; color: #fbbf24; }
+        .badge.v3 { background: #3b0764; color: #c084fc; }
+        .badge.pass { background: #065f46; color: #6ee7b7; }
+        .badge.fail { background: #7f1d1d; color: #fca5a5; }
+        .badge.warn { background: #713f12; color: #fbbf24; }
+        ul, ol { color: #cbd5e1; margin: 8px 0 15px 20px; line-height: 2; font-size: 0.9rem; }
+        code { background: #334155; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; color: #fbbf24; }
+        .diagram { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 30px; margin: 20px 0; text-align: center; overflow-x: auto; }
+        .metric-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin: 12px 0; }
+        .metric-card h5 { color: #22d3ee; margin-bottom: 10px; font-size: 1rem; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+        .target-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #0f172a; }
+        .target-row .label { flex: 1; font-size: 0.85rem; }
+        .target-row .bar { flex: 2; height: 8px; background: #334155; border-radius: 4px; overflow: hidden; }
+        .target-row .bar .fill { height: 100%; border-radius: 4px; }
+        .target-row .value { width: 60px; text-align: right; font-size: 0.85rem; font-weight: 600; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market & Competitors</a>
+            <a href="ai-technology.html">&#129302; AI & Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources & APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features & How</a>
+            <a href="architecture.html">&#128736; Architecture & Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html">&#128203; What We Need</a>
+            <a href="third-party-apis.html">&#128268; Third-Party APIs</a>
+            <a href="integration-strategy.html">&#128279; Integration Strategy</a>
+            <a href="project-phases.html">&#128197; Project Phases & Releases</a>
+            <a href="benchmarks.html" class="active">&#128200; Benchmarks & Evaluations</a>
+            <a href="research-gaps.html">&#128269; Research Gaps & Next Steps</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html">&#9888; Risks & Legal</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>Benchmarks & Evaluations — Complete Metrics Framework</h2>
+        <p>Every step of FoodGuard pipeline measured, tracked, and targeted. Benchmarks evolve per release phase. All metrics stored in <code>request_benchmarks</code> table and visible in admin dashboard.</p>
+
+        <!-- BENCHMARK PHILOSOPHY -->
+        <div class="callout success">
+            <h4>Principle: If you can't measure it, you can't improve it</h4>
+            <p>Every AI call, every detection, every cache lookup — timed and scored. Users see confidence %. Engineers see latency, accuracy, agreement rates. Both perspectives matter.</p>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- 1. PERFORMANCE BENCHMARKS -->
+        <!-- ================================================================ -->
+        <h3>1. Performance Benchmarks (Latency & Speed)</h3>
+        <p>How fast each step responds. Measured per request, aggregated as p50/p95/p99 percentiles.</p>
+
+        <table>
+            <thead>
+                <tr><th>Metric</th><th>What's Measured</th><th><span class="badge mvp">MVP</span></th><th><span class="badge v2">V2</span></th><th><span class="badge v3">V3</span></th><th>How Measured</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>End-to-end combo check (p95)</strong></td>
+                    <td>Input received → response sent</td>
+                    <td style="color: #6ee7b7;">&lt; 3.0s</td>
+                    <td style="color: #6ee7b7;">&lt; 2.0s</td>
+                    <td style="color: #6ee7b7;">&lt; 1.5s</td>
+                    <td>Server-side request timer</td>
+                </tr>
+                <tr>
+                    <td><strong>Claude API response</strong></td>
+                    <td>API call → structured response received</td>
+                    <td style="color: #6ee7b7;">&lt; 2.5s</td>
+                    <td style="color: #6ee7b7;">&lt; 2.0s</td>
+                    <td style="color: #6ee7b7;">&lt; 1.5s</td>
+                    <td>AI client timer</td>
+                </tr>
+                <tr>
+                    <td><strong>Gemini API response</strong></td>
+                    <td>Cross-validation call → response</td>
+                    <td style="color: #6ee7b7;">&lt; 1.5s</td>
+                    <td style="color: #6ee7b7;">&lt; 1.0s</td>
+                    <td style="color: #6ee7b7;">&lt; 0.8s</td>
+                    <td>AI client timer</td>
+                </tr>
+                <tr>
+                    <td><strong>Cache lookup (Redis + PG)</strong></td>
+                    <td>Hash generation → cache result</td>
+                    <td style="color: #6ee7b7;">&lt; 50ms</td>
+                    <td style="color: #6ee7b7;">&lt; 30ms</td>
+                    <td style="color: #6ee7b7;">&lt; 20ms</td>
+                    <td>Cache service timer</td>
+                </tr>
+                <tr>
+                    <td><strong>Food search (text autocomplete)</strong></td>
+                    <td>Keystroke → results returned</td>
+                    <td style="color: #6ee7b7;">&lt; 200ms</td>
+                    <td style="color: #6ee7b7;">&lt; 150ms</td>
+                    <td style="color: #6ee7b7;">&lt; 100ms</td>
+                    <td>API endpoint timer</td>
+                </tr>
+                <tr>
+                    <td><strong>NLP food extraction</strong></td>
+                    <td>Raw text → extracted food entities</td>
+                    <td style="color: #6ee7b7;">&lt; 100ms</td>
+                    <td style="color: #6ee7b7;">&lt; 80ms</td>
+                    <td style="color: #6ee7b7;">&lt; 50ms</td>
+                    <td>NER pipeline timer</td>
+                </tr>
+                <tr>
+                    <td><strong>Dish decomposition (cached)</strong></td>
+                    <td>Dish name → ingredient list</td>
+                    <td style="color: #6ee7b7;">&lt; 50ms hit / &lt; 2s miss</td>
+                    <td style="color: #6ee7b7;">&lt; 30ms / &lt; 1.5s</td>
+                    <td style="color: #6ee7b7;">&lt; 20ms / &lt; 1s</td>
+                    <td>Decomposition service timer</td>
+                </tr>
+                <tr>
+                    <td><strong>Photo detection (on-device)</strong></td>
+                    <td>Image captured → food items detected</td>
+                    <td style="color: #6ee7b7;">&lt; 2.0s</td>
+                    <td style="color: #6ee7b7;">&lt; 1.0s</td>
+                    <td style="color: #6ee7b7;">&lt; 500ms</td>
+                    <td>Native profiler (Xcode/Android Studio)</td>
+                </tr>
+                <tr>
+                    <td><strong>Photo detection (server ViT)</strong></td>
+                    <td>Image upload → classification result</td>
+                    <td style="color: #6ee7b7;">&lt; 3.0s</td>
+                    <td style="color: #6ee7b7;">&lt; 2.0s</td>
+                    <td style="color: #6ee7b7;">&lt; 1.5s</td>
+                    <td>TorchServe metrics</td>
+                </tr>
+                <tr>
+                    <td><strong>Voice processing (Whisper)</strong></td>
+                    <td>Audio → transcript → food extraction</td>
+                    <td style="color: #6ee7b7;">&lt; 3.0s</td>
+                    <td style="color: #6ee7b7;">&lt; 2.0s</td>
+                    <td style="color: #6ee7b7;">&lt; 1.5s</td>
+                    <td>Whisper + NER combined timer</td>
+                </tr>
+                <tr>
+                    <td><strong>Confidence score computation</strong></td>
+                    <td>All factors → final score</td>
+                    <td style="color: #6ee7b7;">&lt; 10ms</td>
+                    <td style="color: #6ee7b7;">&lt; 5ms</td>
+                    <td style="color: #6ee7b7;">&lt; 3ms</td>
+                    <td>Confidence service timer</td>
+                </tr>
+                <tr>
+                    <td><strong>Live camera FPS</strong></td>
+                    <td>Continuous frame detection rate</td>
+                    <td>—</td>
+                    <td style="color: #6ee7b7;">&gt; 30 FPS</td>
+                    <td style="color: #6ee7b7;">&gt; 45 FPS</td>
+                    <td>CoreML/TFLite frame counter</td>
+                </tr>
+                <tr>
+                    <td><strong>Barcode scan to result</strong></td>
+                    <td>Scan → Open Food Facts → ingredient list</td>
+                    <td>—</td>
+                    <td style="color: #6ee7b7;">&lt; 2.0s</td>
+                    <td style="color: #6ee7b7;">&lt; 1.0s</td>
+                    <td>Scanner pipeline timer</td>
+                </tr>
+                <tr>
+                    <td><strong>Menu OCR extraction</strong></td>
+                    <td>Photo → text → dish names</td>
+                    <td>—</td>
+                    <td style="color: #6ee7b7;">&lt; 4.0s</td>
+                    <td style="color: #6ee7b7;">&lt; 2.5s</td>
+                    <td>Vision API + NER timer</td>
+                </tr>
+                <tr>
+                    <td><strong>App cold start</strong></td>
+                    <td>Tap icon → home screen interactive</td>
+                    <td style="color: #6ee7b7;">&lt; 3.0s</td>
+                    <td style="color: #6ee7b7;">&lt; 2.0s</td>
+                    <td style="color: #6ee7b7;">&lt; 1.5s</td>
+                    <td>Device profiler</td>
+                </tr>
+                <tr>
+                    <td><strong>Offline combo check</strong></td>
+                    <td>Input → result (no internet)</td>
+                    <td>—</td>
+                    <td style="color: #6ee7b7;">&lt; 1.0s</td>
+                    <td style="color: #6ee7b7;">&lt; 500ms</td>
+                    <td>On-device timer</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ================================================================ -->
+        <!-- 2. ACCURACY BENCHMARKS -->
+        <!-- ================================================================ -->
+        <h3>2. AI & ML Accuracy Benchmarks</h3>
+        <p>How correct each AI/ML component is. Evaluated on held-out test sets, re-evaluated monthly.</p>
+
+        <table>
+            <thead>
+                <tr><th>Metric</th><th>What's Measured</th><th><span class="badge mvp">MVP</span></th><th><span class="badge v2">V2</span></th><th><span class="badge v3">V3</span></th><th>Evaluation Method</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Food image recognition (mAP)</strong></td>
+                    <td>YOLO11 detection accuracy on test set</td>
+                    <td style="color: #6ee7b7;">&gt; 75%</td>
+                    <td style="color: #6ee7b7;">&gt; 82%</td>
+                    <td style="color: #6ee7b7;">&gt; 88%</td>
+                    <td>500-image test set, mAP@0.5</td>
+                </tr>
+                <tr>
+                    <td><strong>ViT server classification (top-1)</strong></td>
+                    <td>Server-side high-accuracy classification</td>
+                    <td style="color: #6ee7b7;">&gt; 92%</td>
+                    <td style="color: #6ee7b7;">&gt; 95%</td>
+                    <td style="color: #6ee7b7;">&gt; 97%</td>
+                    <td>500-image test set, top-1 accuracy</td>
+                </tr>
+                <tr>
+                    <td><strong>Food recognition per-item confidence</strong></td>
+                    <td>Avg confidence % reported to user</td>
+                    <td style="color: #6ee7b7;">&gt; 80% avg</td>
+                    <td style="color: #6ee7b7;">&gt; 85% avg</td>
+                    <td style="color: #6ee7b7;">&gt; 90% avg</td>
+                    <td>Aggregate from production logs</td>
+                </tr>
+                <tr>
+                    <td><strong>User correction rate (photo)</strong></td>
+                    <td>% of detected items user edits/removes</td>
+                    <td style="color: #fbbf24;">&lt; 25%</td>
+                    <td style="color: #fbbf24;">&lt; 15%</td>
+                    <td style="color: #fbbf24;">&lt; 10%</td>
+                    <td>Track edits on confirmation screen</td>
+                </tr>
+                <tr>
+                    <td><strong>NLP food entity extraction (F1)</strong></td>
+                    <td>spaCy NER accuracy on food sentences</td>
+                    <td style="color: #6ee7b7;">&gt; 90%</td>
+                    <td style="color: #6ee7b7;">&gt; 93%</td>
+                    <td style="color: #6ee7b7;">&gt; 95%</td>
+                    <td>200 annotated test sentences</td>
+                </tr>
+                <tr>
+                    <td><strong>Voice transcription accuracy (WER)</strong></td>
+                    <td>Whisper word error rate for food names</td>
+                    <td style="color: #fbbf24;">&lt; 12%</td>
+                    <td style="color: #fbbf24;">&lt; 8%</td>
+                    <td style="color: #fbbf24;">&lt; 5%</td>
+                    <td>100 audio clips with ground truth</td>
+                </tr>
+                <tr>
+                    <td><strong>Dish decomposition accuracy</strong></td>
+                    <td>% of ingredient lists verified correct by nutritionist</td>
+                    <td style="color: #6ee7b7;">&gt; 85%</td>
+                    <td style="color: #6ee7b7;">&gt; 92%</td>
+                    <td style="color: #6ee7b7;">&gt; 95%</td>
+                    <td>Expert review of 200 dish decompositions</td>
+                </tr>
+                <tr>
+                    <td><strong>Fuzzy food name matching</strong></td>
+                    <td>Embedding search returns correct food for typos/variants</td>
+                    <td style="color: #6ee7b7;">&gt; 88%</td>
+                    <td style="color: #6ee7b7;">&gt; 93%</td>
+                    <td style="color: #6ee7b7;">&gt; 96%</td>
+                    <td>300 test queries with typos/synonyms</td>
+                </tr>
+                <tr>
+                    <td><strong>ConvNeXt Indian food accuracy</strong></td>
+                    <td>Indian cuisine classification on Khana test set</td>
+                    <td>—</td>
+                    <td style="color: #6ee7b7;">&gt; 86%</td>
+                    <td style="color: #6ee7b7;">&gt; 90%</td>
+                    <td>Khana test split (13K images)</td>
+                </tr>
+                <tr>
+                    <td><strong>Barcode scan success rate</strong></td>
+                    <td>% of scans returning valid product data</td>
+                    <td>—</td>
+                    <td style="color: #6ee7b7;">&gt; 95%</td>
+                    <td style="color: #6ee7b7;">&gt; 98%</td>
+                    <td>100 products scanned</td>
+                </tr>
+                <tr>
+                    <td><strong>Menu OCR dish extraction</strong></td>
+                    <td>% of menu items correctly identified</td>
+                    <td>—</td>
+                    <td style="color: #6ee7b7;">&gt; 85%</td>
+                    <td style="color: #6ee7b7;">&gt; 92%</td>
+                    <td>50 restaurant menus photographed</td>
+                </tr>
+                <tr>
+                    <td><strong>Instance segmentation (multi-dish)</strong></td>
+                    <td>YOLOv8-seg per-item detection on complex plates</td>
+                    <td>—</td>
+                    <td style="color: #6ee7b7;">&gt; 70% mAP</td>
+                    <td style="color: #6ee7b7;">&gt; 80% mAP</td>
+                    <td>100 thali/buffet images</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ================================================================ -->
+        <!-- 3. AI ANALYSIS QUALITY -->
+        <!-- ================================================================ -->
+        <h3>3. AI Analysis Quality Benchmarks</h3>
+        <p>How accurate and reliable AI safety analysis is. Most critical metrics — directly affects user safety.</p>
+
+        <table>
+            <thead>
+                <tr><th>Metric</th><th>What's Measured</th><th><span class="badge mvp">MVP</span></th><th><span class="badge v2">V2</span></th><th><span class="badge v3">V3</span></th><th>Evaluation Method</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>AI model agreement rate</strong></td>
+                    <td>% of queries where Claude + Gemini agree on severity</td>
+                    <td style="color: #6ee7b7;">&gt; 80%</td>
+                    <td style="color: #6ee7b7;">&gt; 85%</td>
+                    <td style="color: #6ee7b7;">&gt; 90%</td>
+                    <td>Compare parallel responses</td>
+                </tr>
+                <tr>
+                    <td><strong>False positive rate (food combos)</strong></td>
+                    <td>% of safe combos incorrectly flagged as dangerous</td>
+                    <td style="color: #fbbf24;">&lt; 10%</td>
+                    <td style="color: #fbbf24;">&lt; 6%</td>
+                    <td style="color: #fbbf24;">&lt; 3%</td>
+                    <td>Expert dietitian review of 200 results</td>
+                </tr>
+                <tr>
+                    <td><strong>False negative rate (food combos)</strong></td>
+                    <td>% of dangerous combos incorrectly marked safe</td>
+                    <td style="color: #f87171;">&lt; 2%</td>
+                    <td style="color: #f87171;">&lt; 1%</td>
+                    <td style="color: #f87171;">&lt; 0.5%</td>
+                    <td>Test against 100 known dangerous combos</td>
+                </tr>
+                <tr>
+                    <td><strong>Drug interaction detection rate</strong></td>
+                    <td>% of known drug-food interactions correctly caught</td>
+                    <td style="color: #6ee7b7;">&gt; 95%</td>
+                    <td style="color: #6ee7b7;">&gt; 98%</td>
+                    <td style="color: #6ee7b7;">&gt; 99%</td>
+                    <td>Test against 50 clinically proven interactions</td>
+                </tr>
+                <tr>
+                    <td><strong>Evidence level accuracy</strong></td>
+                    <td>% of alerts correctly labeled (Proven vs Traditional vs Unproven)</td>
+                    <td style="color: #6ee7b7;">&gt; 90%</td>
+                    <td style="color: #6ee7b7;">&gt; 95%</td>
+                    <td style="color: #6ee7b7;">&gt; 97%</td>
+                    <td>Expert review against source database</td>
+                </tr>
+                <tr>
+                    <td><strong>Confidence score calibration</strong></td>
+                    <td>Does 90% confidence mean 90% of those results are correct?</td>
+                    <td style="color: #fbbf24;">Within 15%</td>
+                    <td style="color: #fbbf24;">Within 10%</td>
+                    <td style="color: #fbbf24;">Within 5%</td>
+                    <td>Calibration curve: confidence vs actual correctness</td>
+                </tr>
+                <tr>
+                    <td><strong>Ayurvedic classification accuracy</strong></td>
+                    <td>Correctly distinguishes proven vs unproven traditional claims</td>
+                    <td style="color: #6ee7b7;">&gt; 85%</td>
+                    <td style="color: #6ee7b7;">&gt; 90%</td>
+                    <td style="color: #6ee7b7;">&gt; 95%</td>
+                    <td>50 Ayurvedic combos reviewed by expert</td>
+                </tr>
+                <tr>
+                    <td><strong>Alternative suggestion quality</strong></td>
+                    <td>% of alternatives that are nutritionally equivalent + safe</td>
+                    <td style="color: #6ee7b7;">&gt; 80%</td>
+                    <td style="color: #6ee7b7;">&gt; 88%</td>
+                    <td style="color: #6ee7b7;">&gt; 93%</td>
+                    <td>Dietitian review of 100 suggestions</td>
+                </tr>
+                <tr>
+                    <td><strong>Symptom-food correlation accuracy</strong></td>
+                    <td>AI correctly links symptoms to food triggers</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td style="color: #fbbf24;">&gt; 70%</td>
+                    <td>Validated against clinical diagnoses (50 cases)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="callout warning">
+            <h4>Safety-Critical: False Negative Rate is #1 Priority</h4>
+            <p>Missing a dangerous drug-food interaction = potential harm. False negative target is strictest metric. MVP: &lt;2%. V3: &lt;0.5%. If exceeded, immediately increase cross-validation coverage (run all 3 models on every drug query).</p>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- 4. INFRASTRUCTURE BENCHMARKS -->
+        <!-- ================================================================ -->
+        <h3>4. Infrastructure & Reliability Benchmarks</h3>
+
+        <table>
+            <thead>
+                <tr><th>Metric</th><th><span class="badge mvp">MVP</span></th><th><span class="badge v2">V2</span></th><th><span class="badge v3">V3</span></th><th>How Monitored</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>API uptime</strong></td><td>&gt; 99.5%</td><td>&gt; 99.9%</td><td>&gt; 99.95%</td><td>UptimeRobot / Better Uptime</td></tr>
+                <tr><td><strong>API error rate (5xx)</strong></td><td>&lt; 1%</td><td>&lt; 0.5%</td><td>&lt; 0.1%</td><td>Sentry + DataDog</td></tr>
+                <tr><td><strong>Cache hit rate</strong></td><td>&gt; 50%</td><td>&gt; 70%</td><td>&gt; 85%</td><td>Redis stats + custom counter</td></tr>
+                <tr><td><strong>DB query time (p95)</strong></td><td>&lt; 50ms</td><td>&lt; 30ms</td><td>&lt; 20ms</td><td>PostgreSQL slow query log</td></tr>
+                <tr><td><strong>Memory usage (API server)</strong></td><td>&lt; 512MB</td><td>&lt; 1GB</td><td>&lt; 2GB</td><td>Container metrics</td></tr>
+                <tr><td><strong>ML model load time</strong></td><td>&lt; 5s</td><td>&lt; 3s</td><td>&lt; 2s</td><td>App startup profiler</td></tr>
+                <tr><td><strong>Concurrent users (load test)</strong></td><td>1K</td><td>10K</td><td>100K</td><td>k6 / Locust load testing</td></tr>
+                <tr><td><strong>AI API cost per request</strong></td><td>&lt; $0.02</td><td>&lt; $0.015</td><td>&lt; $0.01</td><td>API billing dashboard</td></tr>
+                <tr><td><strong>Storage per user</strong></td><td>&lt; 5MB</td><td>&lt; 10MB</td><td>&lt; 15MB</td><td>DB size / user count</td></tr>
+                <tr><td><strong>CDN cache hit rate (static)</strong></td><td>&gt; 80%</td><td>&gt; 90%</td><td>&gt; 95%</td><td>CloudFront / Vercel analytics</td></tr>
+            </tbody>
+        </table>
+
+        <!-- ================================================================ -->
+        <!-- 5. USER EXPERIENCE BENCHMARKS -->
+        <!-- ================================================================ -->
+        <h3>5. User Experience Benchmarks</h3>
+        <p>Measured via analytics, user feedback, and app store reviews.</p>
+
+        <table>
+            <thead>
+                <tr><th>Metric</th><th><span class="badge mvp">MVP</span></th><th><span class="badge v2">V2</span></th><th><span class="badge v3">V3</span></th><th>How Measured</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Combo checks per user per day</strong></td><td>&gt; 1.5</td><td>&gt; 2.0</td><td>&gt; 2.5</td><td>Analytics events</td></tr>
+                <tr><td><strong>Day-7 retention</strong></td><td>&gt; 30%</td><td>&gt; 40%</td><td>&gt; 50%</td><td>Firebase Analytics</td></tr>
+                <tr><td><strong>Day-30 retention</strong></td><td>&gt; 15%</td><td>&gt; 25%</td><td>&gt; 35%</td><td>Firebase Analytics</td></tr>
+                <tr><td><strong>App store rating</strong></td><td>&gt; 4.0</td><td>&gt; 4.3</td><td>&gt; 4.5</td><td>App Store / Play Store</td></tr>
+                <tr><td><strong>Crash-free rate</strong></td><td>&gt; 99%</td><td>&gt; 99.5%</td><td>&gt; 99.8%</td><td>Firebase Crashlytics</td></tr>
+                <tr><td><strong>Time to first combo check</strong></td><td>&lt; 60s from install</td><td>&lt; 45s</td><td>&lt; 30s</td><td>Onboarding funnel analytics</td></tr>
+                <tr><td><strong>Photo input usage rate</strong></td><td>&gt; 20%</td><td>&gt; 35%</td><td>&gt; 40%</td><td>Input mode distribution</td></tr>
+                <tr><td><strong>Voice input usage rate</strong></td><td>&gt; 10%</td><td>&gt; 20%</td><td>&gt; 25%</td><td>Input mode distribution</td></tr>
+                <tr><td><strong>Profile completion rate</strong></td><td>&gt; 60%</td><td>&gt; 70%</td><td>&gt; 80%</td><td>Onboarding funnel</td></tr>
+                <tr><td><strong>Medication add rate (of users with conditions)</strong></td><td>&gt; 40%</td><td>&gt; 55%</td><td>&gt; 65%</td><td>Profile analytics</td></tr>
+                <tr><td><strong>Free → Premium conversion</strong></td><td>&gt; 3%</td><td>&gt; 5%</td><td>&gt; 7%</td><td>RevenueCat</td></tr>
+                <tr><td><strong>NPS score</strong></td><td>&gt; 30</td><td>&gt; 45</td><td>&gt; 55</td><td>In-app survey (monthly)</td></tr>
+            </tbody>
+        </table>
+
+        <!-- ================================================================ -->
+        <!-- 6. CONFIDENCE SCORE BENCHMARKS -->
+        <!-- ================================================================ -->
+        <h3>6. Confidence Score Quality Benchmarks</h3>
+        <p>How well confidence score reflects actual correctness. Users must trust it.</p>
+
+        <table>
+            <thead>
+                <tr><th>Metric</th><th>Target</th><th>How Measured</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Calibration accuracy</strong></td>
+                    <td>Confidence 90% → 90% of results actually correct (within 10% margin)</td>
+                    <td>Plot calibration curve: bucket results by confidence, check actual accuracy per bucket. Monthly review.</td>
+                </tr>
+                <tr>
+                    <td><strong>High confidence (90+) correct rate</strong></td>
+                    <td>&gt; 95% of high-confidence results verified correct</td>
+                    <td>Expert review of 100 high-confidence results per month</td>
+                </tr>
+                <tr>
+                    <td><strong>Low confidence (&lt;50) review rate</strong></td>
+                    <td>100% of low-confidence results flagged for human review</td>
+                    <td>Check flagging pipeline — every &lt;50 must hit review queue</td>
+                </tr>
+                <tr>
+                    <td><strong>User trust correlation</strong></td>
+                    <td>Users follow advice more when confidence is higher</td>
+                    <td>Track: does user remove flagged item? Correlate with confidence level shown.</td>
+                </tr>
+                <tr>
+                    <td><strong>Confidence breakdown tap rate</strong></td>
+                    <td>&gt; 15% of users tap to see breakdown</td>
+                    <td>Analytics: tap event on confidence badge</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ================================================================ -->
+        <!-- 7. EVALUATION PIPELINE -->
+        <!-- ================================================================ -->
+        <h3>7. Evaluation Pipeline — How Benchmarks Are Run</h3>
+
+        <div class="diagram">
+            <svg width="780" height="380" viewBox="0 0 780 380">
+                <text x="390" y="25" text-anchor="middle" fill="#22d3ee" font-size="15" font-weight="bold">Continuous Evaluation Pipeline</text>
+
+                <!-- Scheduled -->
+                <rect x="20" y="50" width="150" height="55" rx="10" fill="#1e3a5f" stroke="#22d3ee" stroke-width="2"/>
+                <text x="95" y="73" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold">Scheduled Trigger</text>
+                <text x="95" y="90" text-anchor="middle" fill="#94a3b8" font-size="8">Daily at 2 AM UTC</text>
+
+                <line x1="170" y1="77" x2="210" y2="77" stroke="#334155" stroke-width="2"/>
+
+                <!-- Test Sets -->
+                <rect x="210" y="50" width="160" height="55" rx="10" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
+                <text x="290" y="73" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold">Run Test Sets</text>
+                <text x="290" y="90" text-anchor="middle" fill="#a7f3d0" font-size="8">500 images + 200 text + 50 combos</text>
+
+                <line x1="370" y1="77" x2="410" y2="77" stroke="#334155" stroke-width="2"/>
+
+                <!-- Compute metrics -->
+                <rect x="410" y="50" width="160" height="55" rx="10" fill="#713f12" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="490" y="73" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold">Compute Metrics</text>
+                <text x="490" y="90" text-anchor="middle" fill="#fde68a" font-size="8">mAP, F1, WER, latency, accuracy</text>
+
+                <line x1="570" y1="77" x2="610" y2="77" stroke="#334155" stroke-width="2"/>
+
+                <!-- Compare -->
+                <rect x="610" y="50" width="150" height="55" rx="10" fill="#3b0764" stroke="#c084fc" stroke-width="1.5"/>
+                <text x="685" y="73" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold">Compare Targets</text>
+                <text x="685" y="90" text-anchor="middle" fill="#e9d5ff" font-size="8">Pass / Warn / Fail per metric</text>
+
+                <!-- Branch -->
+                <line x1="685" y1="105" x2="685" y2="140" stroke="#334155" stroke-width="2"/>
+
+                <!-- Pass path -->
+                <line x1="685" y1="140" x2="500" y2="170" stroke="#6ee7b7" stroke-width="1.5"/>
+                <rect x="380" y="170" width="240" height="45" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
+                <text x="500" y="190" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="bold">All Pass → Store in Dashboard</text>
+                <text x="500" y="205" text-anchor="middle" fill="#a7f3d0" font-size="8">Trend charts updated, weekly report generated</text>
+
+                <!-- Fail path -->
+                <line x1="685" y1="140" x2="685" y2="170" stroke="#f87171" stroke-width="1.5"/>
+                <rect x="580" y="170" width="180" height="45" rx="8" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+                <text x="670" y="190" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="bold">Any Fail → Alert</text>
+                <text x="670" y="205" text-anchor="middle" fill="#fca5a5" font-size="8">Slack + Email + PagerDuty</text>
+
+                <!-- Production monitoring (separate) -->
+                <text x="390" y="260" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="bold">Production Monitoring (Real-Time)</text>
+
+                <rect x="20" y="280" width="180" height="50" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+                <text x="110" y="302" text-anchor="middle" fill="#e2e8f0" font-size="10">Every API Request</text>
+                <text x="110" y="318" text-anchor="middle" fill="#64748b" font-size="8">Latency + cache + confidence logged</text>
+
+                <rect x="220" y="280" width="180" height="50" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+                <text x="310" y="302" text-anchor="middle" fill="#e2e8f0" font-size="10">User Corrections</text>
+                <text x="310" y="318" text-anchor="middle" fill="#64748b" font-size="8">Edit rate on food detection tracked</text>
+
+                <rect x="420" y="280" width="180" height="50" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+                <text x="510" y="302" text-anchor="middle" fill="#e2e8f0" font-size="10">Expert Review Queue</text>
+                <text x="510" y="318" text-anchor="middle" fill="#64748b" font-size="8">Low-confidence + disagreement flagged</text>
+
+                <rect x="620" y="280" width="140" height="50" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+                <text x="690" y="302" text-anchor="middle" fill="#e2e8f0" font-size="10">Weekly Report</text>
+                <text x="690" y="318" text-anchor="middle" fill="#64748b" font-size="8">Auto-generated PDF</text>
+
+                <!-- Bottom summary -->
+                <rect x="100" y="350" width="580" height="25" rx="6" fill="none" stroke="#334155" stroke-width="1"/>
+                <text x="390" y="367" text-anchor="middle" fill="#94a3b8" font-size="9">All metrics stored in benchmark_results table. Trend analysis via Grafana/DataDog dashboards. Monthly model re-evaluation.</text>
+            </svg>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- 8. EVALUATION SCHEDULE -->
+        <!-- ================================================================ -->
+        <h3>8. Evaluation Schedule</h3>
+
+        <table>
+            <thead><tr><th>Frequency</th><th>What's Evaluated</th><th>Output</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td><strong>Every request (real-time)</strong></td>
+                    <td>Latency per step, cache hit/miss, confidence score, model used</td>
+                    <td>Stored in <code>request_benchmarks</code> table, visible in admin dashboard</td>
+                </tr>
+                <tr>
+                    <td><strong>Daily (2 AM UTC)</strong></td>
+                    <td>ML accuracy on test sets (mAP, F1, WER), AI agreement rate, false negative check</td>
+                    <td>Benchmark report, alerts if below target</td>
+                </tr>
+                <tr>
+                    <td><strong>Weekly</strong></td>
+                    <td>User experience metrics (retention, corrections, input mode distribution), cost per request</td>
+                    <td>Weekly summary email to team</td>
+                </tr>
+                <tr>
+                    <td><strong>Monthly</strong></td>
+                    <td>Expert review: 100 results reviewed by dietitian, confidence calibration, decomposition audit</td>
+                    <td>Monthly quality report, model retraining decision</td>
+                </tr>
+                <tr>
+                    <td><strong>Per release</strong></td>
+                    <td>Full regression: all test sets, load testing, security audit, cross-device testing</td>
+                    <td>Release sign-off document</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ================================================================ -->
+        <!-- 9. DATABASE SCHEMA -->
+        <!-- ================================================================ -->
+        <h3>9. Benchmark Data Schema</h3>
+        <div style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; font-family: monospace; font-size: 12px; line-height: 1.8; color: #cbd5e1; overflow-x: auto;">
+<pre style="color: #cbd5e1;">
+<span style="color: #22d3ee;">// PER-REQUEST BENCHMARKS</span>
+request_benchmarks: {
+  id, request_id, user_id, timestamp,
+  input_mode: text|photo|voice|camera,
+
+  <span style="color: #fbbf24;">// Latency (ms)</span>
+  food_identification_ms,
+  dish_decomposition_ms,
+  cache_lookup_ms,
+  ai_analysis_ms,
+  ai_provider: claude|gemini|both,
+  confidence_calc_ms,
+  total_latency_ms,
+
+  <span style="color: #fbbf24;">// Accuracy signals</span>
+  cache_hit: boolean,
+  model_agreement: boolean,
+  foods_detected: int,
+  foods_user_corrected: int,
+  recognition_confidence_avg: float,
+  overall_confidence_score: int,
+
+  <span style="color: #fbbf24;">// Photo/camera specific</span>
+  detection_model: yolo11|vit|convnext,
+  detection_confidence_per_item: jsonb,  <span style="color: #64748b;">// [{food: "dal", confidence: 96}, ...]</span>
+  server_fallback_used: boolean
+}
+
+<span style="color: #22d3ee;">// DAILY EVALUATION RESULTS</span>
+evaluation_results: {
+  id, date, evaluation_type: daily|weekly|monthly|release,
+  metric_name, metric_value, target_value,
+  status: pass|warn|fail,
+  details: jsonb
+}
+
+<span style="color: #22d3ee;">// EXPERT REVIEW LOG</span>
+expert_reviews: {
+  id, reviewer_id, ai_cache_id,
+  ai_severity, expert_severity,
+  ai_correct: boolean,
+  confidence_score, notes,
+  reviewed_at
+}
+</pre>
+        </div>
+
+    </div>
+</body>
+</html>
