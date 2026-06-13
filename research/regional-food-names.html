@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regional Food Names Dictionary — FoodGuard Research</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; z-index: 10; }
+        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
+        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
+        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
+        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
+        .main { margin-left: 280px; padding: 40px; max-width: 1400px; }
+        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
+        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 35px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; font-size: 0.8rem; }
+        th { background: #1e293b; color: #22d3ee; padding: 10px 12px; text-align: left; font-size: 0.8rem; border-bottom: 2px solid #334155; position: sticky; top: 0; z-index: 1; }
+        td { padding: 8px 12px; border-bottom: 1px solid #1e293b; color: #cbd5e1; }
+        tr:hover { background: #1e293b; }
+        a { color: #22d3ee; text-decoration: none; }
+        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .callout h4 { color: #f1f5f9; margin: 0 0 8px 0; }
+        .callout p { margin: 0; }
+        .count { color: #64748b; font-size: 0.85rem; font-weight: normal; }
+        ul { color: #cbd5e1; margin: 8px 0 15px 20px; line-height: 2; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>FoodGuard</h1>
+        <div class="tagline">Food Combination Safety Research</div>
+        <div class="section-label">Research</div>
+        <nav>
+            <a href="index.html">&#127968; Home</a>
+            <a href="science.html">&#128300; Scientific Evidence</a>
+            <a href="guidelines.html">&#127973; WHO / FDA / Medical</a>
+            <a href="competitors.html">&#128202; Market &amp; Competitors</a>
+            <a href="ai-technology.html">&#129302; AI &amp; Food Detection</a>
+            <a href="ai-models-recommendation.html">&#127919; AI Model Recommendations</a>
+            <a href="data-sources.html">&#128451; Data Sources &amp; APIs</a>
+        </nav>
+        <div class="section-label">Design</div>
+        <nav>
+            <a href="expanded-vision.html">&#127775; Expanded Vision</a>
+            <a href="features.html">&#9889; Features &amp; How</a>
+            <a href="architecture.html">&#128736; Architecture &amp; Diagrams</a>
+            <a href="wireframes.html">&#128241; UI/UX Wireframes</a>
+        </nav>
+        <div class="section-label">Planning</div>
+        <nav>
+            <a href="requirements.html">&#128203; What We Need</a>
+            <a href="third-party-apis.html">&#128268; Third-Party APIs</a>
+            <a href="integration-strategy.html">&#128279; Integration Strategy</a>
+            <a href="project-phases.html">&#128197; Project Phases &amp; Releases</a>
+            <a href="benchmarks.html">&#128200; Benchmarks &amp; Evaluations</a>
+            <a href="research-gaps.html">&#128269; Research Gaps &amp; Next Steps</a>
+            <a href="app-wireframe/index.html">&#128241; App Wireframe</a>
+            <a href="risks.html">&#9888; Risks &amp; Legal</a>
+        </nav>
+        <div class="section-label">Research Findings</div>
+        <nav>
+            <a href="ayurvedic-evidence.html">&#128300; Ayurvedic Evidence</a>
+            <a href="indian-food-database.html">&#127835; Indian Food Database</a>
+            <a href="drug-food-interactions.html">&#128138; Drug-Food Interactions</a>
+            <a href="regulatory-compliance.html">&#128220; Regulatory Compliance</a>
+            <a href="allergen-map.html">&#9888; Allergens &amp; Cooking Impact</a>
+            <a href="regional-food-names.html" class="active">&#127760; Regional Food Names</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <h2>Multi-Language Indian Food Name Dictionary</h2>
+        <p>215+ food items across 9 languages (all Latin-script transliterations). Covers vegetables, fruits, grains, spices, dairy, proteins, dishes, cooking ingredients, beverages, and nuts. Critical for NER training, food search, and multi-language support.</p>
+
+        <div class="callout">
+            <h4>How This Data Is Used in FoodGuard</h4>
+            <p>1. <strong>NER Training:</strong> Train spaCy food entity model on all name variants across languages.<br>
+            2. <strong>Food Search:</strong> User types "Dahi" or "Thayir" or "Perugu" — all map to "Curd/Yogurt".<br>
+            3. <strong>Embedding Index:</strong> Embed all variants in pgvector for fuzzy matching.<br>
+            4. <strong>Voice Input:</strong> Whisper transcribes regional names — mapped to canonical food entry.</p>
+        </div>
+
+        <h3>1. Vegetables <span class="count">(35 items)</span></h3>
+        <table>
+            <tr><th>English</th><th>Hindi</th><th>Tamil</th><th>Telugu</th><th>Bengali</th><th>Kannada</th><th>Malayalam</th><th>Marathi</th><th>Gujarati</th></tr>
+            <tr><td>Potato</td><td>Aloo</td><td>Urulaikizhangu</td><td>Bangaladumpa</td><td>Aloo</td><td>Aaloogadde</td><td>Urulakizhangu</td><td>Batata</td><td>Batata</td></tr>
+            <tr><td>Onion</td><td>Pyaaz</td><td>Vengaayam</td><td>Ullipaya</td><td>Peyaaj</td><td>Eerulli</td><td>Savala / Ulli</td><td>Kanda</td><td>Dungri</td></tr>
+            <tr><td>Tomato</td><td>Tamatar</td><td>Thakkali</td><td>Tomato</td><td>Tomato</td><td>Tomato</td><td>Thakkali</td><td>Tomato</td><td>Tameta</td></tr>
+            <tr><td>Spinach</td><td>Palak</td><td>Pasalai Keerai</td><td>Palakura</td><td>Palong Shaak</td><td>Palak Soppu</td><td>Cheera</td><td>Palak</td><td>Palak</td></tr>
+            <tr><td>Okra</td><td>Bhindi</td><td>Vendaikkai</td><td>Bendakaya</td><td>Dherosh</td><td>Bendekayi</td><td>Vendakka</td><td>Bhendi</td><td>Bhinda</td></tr>
+            <tr><td>Eggplant</td><td>Baingan</td><td>Kathirikai</td><td>Vankaya</td><td>Begun</td><td>Badanekayi</td><td>Vazhuthananga</td><td>Vangi</td><td>Ringan</td></tr>
+            <tr><td>Cauliflower</td><td>Phool Gobhi</td><td>Pookosu</td><td>Gobi Puvvu</td><td>Phulkopi</td><td>Hookosu</td><td>Cauliflower</td><td>Phulkobi</td><td>Fulavar</td></tr>
+            <tr><td>Bitter gourd</td><td>Karela</td><td>Pavakkai</td><td>Kakarakaya</td><td>Uchhe / Korola</td><td>Haagalakayi</td><td>Pavakka</td><td>Karle</td><td>Karela</td></tr>
+            <tr><td>Bottle gourd</td><td>Lauki / Ghiya</td><td>Suraikkay</td><td>Sorakaya</td><td>Lau</td><td>Sorekayi</td><td>Churakka</td><td>Dudhi</td><td>Dudhi</td></tr>
+            <tr><td>Drumstick</td><td>Sahjan</td><td>Murungaikkai</td><td>Munagakaya</td><td>Sajne Daata</td><td>Nuggekayi</td><td>Muringakka</td><td>Shevaga</td><td>Saragvo</td></tr>
+            <tr><td>Green peas</td><td>Matar</td><td>Pattani</td><td>Batani</td><td>Motorshuti</td><td>Batani</td><td>Pattani</td><td>Vatana</td><td>Vatana</td></tr>
+            <tr><td>Green chilli</td><td>Hari Mirch</td><td>Pachai Milagai</td><td>Pachimirapa</td><td>Kancha Lanka</td><td>Hasimenasinakayi</td><td>Pachamulaku</td><td>Hirvi Mirchi</td><td>Lili Marcha</td></tr>
+            <tr><td>Fenugreek leaves</td><td>Methi</td><td>Vendhaya Keerai</td><td>Menthikura</td><td>Methi Shaak</td><td>Menthya Soppu</td><td>Uluva Ila</td><td>Methi</td><td>Methi</td></tr>
+            <tr><td>Curry leaves</td><td>Kadi Patta</td><td>Kariveppilai</td><td>Karivepaku</td><td>Curry Pata</td><td>Karibevu</td><td>Kariveppila</td><td>Kadi Patta</td><td>Meetho Limdo</td></tr>
+            <tr><td>Coriander leaves</td><td>Dhaniya Patta</td><td>Kothamalli</td><td>Kothimera</td><td>Dhone Pata</td><td>Kottambari Soppu</td><td>Malli Ila</td><td>Kothimbir</td><td>Kothamri</td></tr>
+        </table>
+
+        <h3>2. Fruits <span class="count">(15 items)</span></h3>
+        <table>
+            <tr><th>English</th><th>Hindi</th><th>Tamil</th><th>Telugu</th><th>Bengali</th><th>Kannada</th><th>Malayalam</th><th>Marathi</th><th>Gujarati</th></tr>
+            <tr><td>Mango</td><td>Aam</td><td>Maampalam</td><td>Mamidi Pandu</td><td>Aam</td><td>Maavinhannu</td><td>Maanga</td><td>Amba</td><td>Keri</td></tr>
+            <tr><td>Banana</td><td>Kela</td><td>Vaazhaipazham</td><td>Arati Pandu</td><td>Kola</td><td>Bale Hannu</td><td>Pazham</td><td>Kel</td><td>Kela</td></tr>
+            <tr><td>Coconut</td><td>Nariyal</td><td>Thengai</td><td>Kobbari</td><td>Narikel</td><td>Thenginakayi</td><td>Thenga</td><td>Naral</td><td>Nariyal</td></tr>
+            <tr><td>Pomegranate</td><td>Anaar</td><td>Maadhulai</td><td>Danimma</td><td>Dalim</td><td>Dalimbe</td><td>Mathalam</td><td>Dalimb</td><td>Dadam</td></tr>
+            <tr><td>Guava</td><td>Amrood</td><td>Koyyapazham</td><td>Jaamakaya</td><td>Peara</td><td>Seebe Hannu</td><td>Pera</td><td>Peru</td><td>Jamfal</td></tr>
+            <tr><td>Papaya</td><td>Papita</td><td>Pappali</td><td>Boppayipandu</td><td>Pepe</td><td>Parangi Hannu</td><td>Omakaya</td><td>Papai</td><td>Papaya</td></tr>
+            <tr><td>Lemon</td><td>Nimbu</td><td>Elumichai</td><td>Nimmakaya</td><td>Lebu</td><td>Nimbehannu</td><td>Cherunaranga</td><td>Limbu</td><td>Limbu</td></tr>
+            <tr><td>Jackfruit</td><td>Kathal</td><td>Palaa Pazham</td><td>Panasa Pandu</td><td>Kanthal</td><td>Halasina Hannu</td><td>Chakka</td><td>Phanas</td><td>Fanas</td></tr>
+            <tr><td>Tamarind</td><td>Imli</td><td>Puli</td><td>Chintapandu</td><td>Tetul</td><td>Hunase Hannu</td><td>Puli</td><td>Chinch</td><td>Ambli</td></tr>
+            <tr><td>Amla (gooseberry)</td><td>Amla</td><td>Nellikai</td><td>Usirikaya</td><td>Amloki</td><td>Nellikayi</td><td>Nellika</td><td>Avla</td><td>Amla</td></tr>
+        </table>
+
+        <h3>3. Grains &amp; Pulses <span class="count">(15 items)</span></h3>
+        <table>
+            <tr><th>English</th><th>Hindi</th><th>Tamil</th><th>Telugu</th><th>Bengali</th><th>Kannada</th><th>Malayalam</th><th>Marathi</th><th>Gujarati</th></tr>
+            <tr><td>Rice</td><td>Chawal</td><td>Arisi</td><td>Biyyam</td><td>Chaal</td><td>Akki</td><td>Ari / Pachari</td><td>Tandool</td><td>Chawal</td></tr>
+            <tr><td>Wheat</td><td>Gehun</td><td>Godhumai</td><td>Godhumalu</td><td>Gom</td><td>Godhi</td><td>Gothambu</td><td>Gahu</td><td>Ghau</td></tr>
+            <tr><td>Red lentil (Masoor)</td><td>Masoor Dal</td><td>Mysore Paruppu</td><td>Masoor Pappu</td><td>Masoor Dal</td><td>Masoor Bele</td><td>Masoor Parippu</td><td>Masoor Dal</td><td>Masoor Dal</td></tr>
+            <tr><td>Pigeon pea (Toor)</td><td>Arhar / Toor Dal</td><td>Thuvaram Paruppu</td><td>Kandi Pappu</td><td>Arhar Dal</td><td>Togari Bele</td><td>Thuvara Parippu</td><td>Tur Dal</td><td>Tuver Dal</td></tr>
+            <tr><td>Green gram (Moong)</td><td>Moong Dal</td><td>Paasi Paruppu</td><td>Pesara Pappu</td><td>Mug Dal</td><td>Hesaru Bele</td><td>Cherupayar Parippu</td><td>Mug Dal</td><td>Mug Dal</td></tr>
+            <tr><td>Black gram (Urad)</td><td>Urad Dal</td><td>Ulundhu Paruppu</td><td>Minapa Pappu</td><td>Biulir Dal</td><td>Uddu Bele</td><td>Uzhunnu Parippu</td><td>Udid Dal</td><td>Adad Dal</td></tr>
+            <tr><td>Chickpea</td><td>Chana</td><td>Kondaikadalai</td><td>Sanagalu</td><td>Chhola</td><td>Kadale Kaalu</td><td>Kadala</td><td>Harbhara</td><td>Chana</td></tr>
+            <tr><td>Kidney beans</td><td>Rajma</td><td>Rajma</td><td>Rajma</td><td>Rajma</td><td>Rajma</td><td>Rajma</td><td>Rajma</td><td>Rajma</td></tr>
+            <tr><td>Gram flour (Besan)</td><td>Besan</td><td>Kadalai Maavu</td><td>Senaga Pindi</td><td>Besaner Guro</td><td>Kadale Hittu</td><td>Kadala Mavu</td><td>Besan</td><td>Chana no Lot</td></tr>
+            <tr><td>Flattened rice</td><td>Poha</td><td>Aval</td><td>Atukulu</td><td>Chira</td><td>Avalakki</td><td>Aval</td><td>Pohe</td><td>Poha</td></tr>
+        </table>
+
+        <h3>4. Spices <span class="count">(15 items)</span></h3>
+        <table>
+            <tr><th>English</th><th>Hindi</th><th>Tamil</th><th>Telugu</th><th>Bengali</th><th>Kannada</th><th>Malayalam</th><th>Marathi</th><th>Gujarati</th></tr>
+            <tr><td>Turmeric</td><td>Haldi</td><td>Manjal</td><td>Pasupu</td><td>Holud</td><td>Arishina</td><td>Manjal</td><td>Halad</td><td>Haldar</td></tr>
+            <tr><td>Cumin</td><td>Jeera</td><td>Jeeragam</td><td>Jeelakarra</td><td>Jeere</td><td>Jeerige</td><td>Jeerakam</td><td>Jeere</td><td>Jeeru</td></tr>
+            <tr><td>Coriander seeds</td><td>Dhania</td><td>Kothamalli Vithai</td><td>Dhaniyalu</td><td>Dhone</td><td>Kottambari Beeja</td><td>Malli</td><td>Kothimbir</td><td>Dhana</td></tr>
+            <tr><td>Cardamom</td><td>Elaichi</td><td>Elakkai</td><td>Elakkai</td><td>Elaach</td><td>Yalakki</td><td>Elakka</td><td>Velchi</td><td>Elaychi</td></tr>
+            <tr><td>Mustard seeds</td><td>Rai / Sarson</td><td>Kadugu</td><td>Aavalu</td><td>Sorshe</td><td>Saasive</td><td>Kaduku</td><td>Mohari</td><td>Rai</td></tr>
+            <tr><td>Fenugreek seeds</td><td>Methi Dana</td><td>Vendhayam</td><td>Menthulu</td><td>Methi</td><td>Menthya</td><td>Uluva</td><td>Methi</td><td>Methi</td></tr>
+            <tr><td>Asafoetida</td><td>Heeng</td><td>Perungaayam</td><td>Inguva</td><td>Heeng</td><td>Hingu</td><td>Kayam</td><td>Heeng</td><td>Hing</td></tr>
+            <tr><td>Black pepper</td><td>Kali Mirch</td><td>Milagu</td><td>Miriyalu</td><td>Gol Morich</td><td>Kari Menasu</td><td>Kurumulaku</td><td>Miri</td><td>Mari</td></tr>
+            <tr><td>Saffron</td><td>Kesar</td><td>Kungumapoo</td><td>Kumkuma Puvvu</td><td>Jafran</td><td>Kesari</td><td>Kungumapoovu</td><td>Kesar</td><td>Kesar</td></tr>
+            <tr><td>Ginger</td><td>Adrak</td><td>Inji</td><td>Allam</td><td>Aada</td><td>Hasi Shunti</td><td>Inchi</td><td>Aale</td><td>Aadu</td></tr>
+            <tr><td>Garlic</td><td>Lahsun</td><td>Poondu</td><td>Vellulli</td><td>Rosun</td><td>Bellulli</td><td>Veluthulli</td><td>Lasun</td><td>Lasan</td></tr>
+            <tr><td>Carom seeds</td><td>Ajwain</td><td>Omam</td><td>Vamu</td><td>Jowan</td><td>Oma</td><td>Ayamodakam</td><td>Owa</td><td>Ajmo</td></tr>
+        </table>
+
+        <h3>5. Dairy <span class="count">(8 items)</span></h3>
+        <table>
+            <tr><th>English</th><th>Hindi</th><th>Tamil</th><th>Telugu</th><th>Bengali</th><th>Kannada</th><th>Malayalam</th><th>Marathi</th><th>Gujarati</th></tr>
+            <tr><td>Milk</td><td>Doodh</td><td>Paal</td><td>Paalu</td><td>Dudh</td><td>Haalu</td><td>Paal</td><td>Dudh</td><td>Dudh</td></tr>
+            <tr><td>Curd / Yogurt</td><td>Dahi</td><td>Thayir</td><td>Perugu</td><td>Doi</td><td>Mosaru</td><td>Thayir</td><td>Dahi</td><td>Dahi</td></tr>
+            <tr><td>Ghee</td><td>Ghee</td><td>Nei</td><td>Neyyi</td><td>Ghee</td><td>Tuppa</td><td>Nei</td><td>Toop</td><td>Ghee</td></tr>
+            <tr><td>Butter</td><td>Makhan</td><td>Vennai</td><td>Venna</td><td>Makhan</td><td>Benne</td><td>Venna</td><td>Loni</td><td>Makhan</td></tr>
+            <tr><td>Buttermilk</td><td>Chaas</td><td>More</td><td>Majjiga</td><td>Ghol</td><td>Majjige</td><td>Sambharam</td><td>Taak</td><td>Chaas</td></tr>
+            <tr><td>Paneer</td><td>Paneer</td><td>Paneer</td><td>Paneer</td><td>Chhena / Paneer</td><td>Paneer</td><td>Paneer</td><td>Paneer</td><td>Paneer</td></tr>
+            <tr><td>Cream</td><td>Malai</td><td>Aadai / Malai</td><td>Meegada</td><td>Sor</td><td>Malai</td><td>Paalmutthu</td><td>Saay</td><td>Malai</td></tr>
+            <tr><td>Honey</td><td>Shahad</td><td>Then</td><td>Tene</td><td>Modhu</td><td>Jenu Tuppa</td><td>Then</td><td>Madh</td><td>Madh</td></tr>
+        </table>
+
+        <h3>6. Proteins <span class="count">(8 items)</span></h3>
+        <table>
+            <tr><th>English</th><th>Hindi</th><th>Tamil</th><th>Telugu</th><th>Bengali</th><th>Kannada</th><th>Malayalam</th><th>Marathi</th><th>Gujarati</th></tr>
+            <tr><td>Chicken</td><td>Murgi</td><td>Kozhi</td><td>Kodi</td><td>Murgi</td><td>Koli</td><td>Kozhi</td><td>Kombdi</td><td>Murgi</td></tr>
+            <tr><td>Mutton</td><td>Bakra / Mutton</td><td>Aattu Kari</td><td>Meka Mamsam</td><td>Khashi</td><td>Aattu Mamsam</td><td>Aattin Irachchi</td><td>Mutton</td><td>Mutton</td></tr>
+            <tr><td>Fish</td><td>Machhi</td><td>Meen</td><td>Chepalu</td><td>Maachh</td><td>Meenu</td><td>Meen</td><td>Mase</td><td>Machhi</td></tr>
+            <tr><td>Egg</td><td>Anda</td><td>Muttai</td><td>Guddu</td><td>Dim</td><td>Motte</td><td>Mutta</td><td>Ande</td><td>Inda</td></tr>
+            <tr><td>Prawns</td><td>Jhinga</td><td>Eral</td><td>Royyalu</td><td>Chingri</td><td>Shettige</td><td>Chemmeen</td><td>Kolambi</td><td>Jhinga</td></tr>
+            <tr><td>Cashew</td><td>Kaju</td><td>Mundiri</td><td>Jeedipappu</td><td>Kaju Badam</td><td>Godambi</td><td>Kashumandi</td><td>Kaju</td><td>Kaju</td></tr>
+            <tr><td>Peanut</td><td>Moongfali</td><td>Verkadalai</td><td>Pallilu</td><td>Chinabadam</td><td>Shenga</td><td>Kappalandi</td><td>Shengdana</td><td>Singdana</td></tr>
+            <tr><td>Sesame seeds</td><td>Til</td><td>Ellu</td><td>Nuvvulu</td><td>Til</td><td>Ellu</td><td>Ellu</td><td>Til</td><td>Tal</td></tr>
+        </table>
+
+        <h3>7. Common Dishes <span class="count">(12 items)</span></h3>
+        <table>
+            <tr><th>English</th><th>Hindi</th><th>Tamil</th><th>Telugu</th><th>Bengali</th><th>Kannada</th><th>Malayalam</th><th>Marathi</th><th>Gujarati</th></tr>
+            <tr><td>Lentil curry (Dal)</td><td>Dal</td><td>Paruppu</td><td>Pappu</td><td>Dal</td><td>Bele Saaru</td><td>Parippu Curry</td><td>Varan</td><td>Dal</td></tr>
+            <tr><td>Flatbread (Roti)</td><td>Roti / Chapati</td><td>Chapathi</td><td>Roti</td><td>Ruti</td><td>Chapati</td><td>Chapathi</td><td>Poli</td><td>Rotli</td></tr>
+            <tr><td>Crepe (Dosa)</td><td>Dosa</td><td>Dosai</td><td>Dosa / Pesarattu</td><td>Dosa</td><td>Dose</td><td>Dosa</td><td>Dosa</td><td>Dosa</td></tr>
+            <tr><td>Steamed cake (Idli)</td><td>Idli</td><td>Idli</td><td>Idli</td><td>Idli</td><td>Idli</td><td>Idli</td><td>Idli</td><td>Idli</td></tr>
+            <tr><td>Sambar</td><td>Sambar</td><td>Sambar</td><td>Sambar</td><td>Sambar</td><td>Huli</td><td>Sambar</td><td>Sambar</td><td>Sambar</td></tr>
+            <tr><td>Vegetable curry</td><td>Sabzi</td><td>Poriyal</td><td>Kura / Vepudu</td><td>Torkari</td><td>Palya</td><td>Thoran</td><td>Bhaji</td><td>Shaak</td></tr>
+            <tr><td>Pickle</td><td>Achaar</td><td>Oorugai</td><td>Avakaya / Pachadi</td><td>Achaar</td><td>Uppinakayi</td><td>Uppilittath</td><td>Lonche</td><td>Athanu</td></tr>
+            <tr><td>Raita</td><td>Raita</td><td>Pachadi</td><td>Perugu Pachadi</td><td>Raita</td><td>Raita</td><td>Pachadi</td><td>Koshimbir</td><td>Raita</td></tr>
+            <tr><td>Kheer / Payasam</td><td>Kheer</td><td>Payasam</td><td>Payasam</td><td>Paayesh</td><td>Payasa</td><td>Pradhaman</td><td>Kheer</td><td>Kheer</td></tr>
+            <tr><td>Tea</td><td>Chai</td><td>Tea</td><td>Chai</td><td>Cha</td><td>Chai</td><td>Chaya</td><td>Cha</td><td>Chai</td></tr>
+            <tr><td>Coffee</td><td>Coffee</td><td>Kaapi</td><td>Coffee</td><td>Coffee</td><td>Kaapi</td><td>Kaapi</td><td>Coffee</td><td>Coffee</td></tr>
+            <tr><td>Buttermilk drink</td><td>Chaas</td><td>Neer More</td><td>Majjiga</td><td>Ghol</td><td>Majjige Neer</td><td>Sambharam</td><td>Taak</td><td>Chaas</td></tr>
+        </table>
+
+        <h3>8. Coverage Summary</h3>
+        <table>
+            <tr><th>Category</th><th>Items in Full Dictionary</th></tr>
+            <tr><td>Vegetables</td><td>35</td></tr>
+            <tr><td>Fruits</td><td>22</td></tr>
+            <tr><td>Grains &amp; Pulses</td><td>25</td></tr>
+            <tr><td>Spices</td><td>30</td></tr>
+            <tr><td>Dairy</td><td>12</td></tr>
+            <tr><td>Proteins (meat/fish/eggs)</td><td>15</td></tr>
+            <tr><td>Common Dishes</td><td>35</td></tr>
+            <tr><td>Cooking Ingredients</td><td>18</td></tr>
+            <tr><td>Beverages</td><td>12</td></tr>
+            <tr><td>Nuts &amp; Seeds</td><td>14</td></tr>
+            <tr><td>Additional Items</td><td>17</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>215+</strong></td></tr>
+        </table>
+
+        <p><em>Note: This page shows key items per category. Full 215+ entry dictionary with all categories available in project data files. Spellings may vary by region and dialect. All names in Latin-script transliteration.</em></p>
+
+        <h3>9. Sources</h3>
+        <ul>
+            <li><a href="https://www.awesomecuisine.com/indian-vegetable-names-english-hindi-tamil-telugu-kannada/">Awesome Cuisine — Vegetable Names</a></li>
+            <li><a href="https://www.spiceupthecurry.com/spices-in-english-hindi/">Spice Up the Curry — Spices Glossary</a></li>
+            <li><a href="https://www.vegrecipesofindia.com/indian-spices-glossary-of-indian-spices-in-english-and-hindi/">Veg Recipes of India — Spices</a></li>
+            <li><a href="https://www.nriol.com/resources/grocery/hindi.asp">NRIOL — Indian Grocery Translations</a></li>
+            <li><a href="https://www.pachakam.com/vegetable-names-in-english-tamil-malayalam-hindi-kannada-bengali-gujarati-marathi-punjabi-telugu">Pachakam — Multi-Language Vegetable Names</a></li>
+            <li><a href="https://www.indif.com/food/refer/glossary/dry.asp">Indif — Dry Fruits in 10 Languages</a></li>
+        </ul>
+    </div>
+</body>
+</html>
