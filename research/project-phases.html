@@ -146,8 +146,7 @@
             <tbody>
                 <tr><td><code>FoodGaurd/foodguard-research</code></td><td>Research docs, wireframes, planning (this repo)</td><td>HTML/CSS</td></tr>
                 <tr><td><code>FoodGaurd/foodguard-api</code></td><td>Backend API server</td><td>FastAPI (Python)</td></tr>
-                <tr><td><code>FoodGaurd/foodguard-mobile</code></td><td>iOS + Android mobile app</td><td>Flutter (Dart)</td></tr>
-                <tr><td><code>FoodGaurd/foodguard-web</code></td><td>Web application</td><td>Next.js 15 (React)</td></tr>
+                <tr><td><code>FoodGaurd/foodguard-app</code></td><td>Web app + PWA (mobile-first, installable on iOS/Android)</td><td>React 19 + Vite + PWA</td></tr>
                 <tr><td><code>FoodGaurd/foodguard-ml</code></td><td>ML model training, datasets, evaluation</td><td>Python (PyTorch)</td></tr>
                 <tr><td><code>FoodGaurd/foodguard-infra</code></td><td>Infrastructure as code, CI/CD</td><td>Terraform, Docker, GitHub Actions</td></tr>
             </tbody>
@@ -170,7 +169,7 @@
             <div class="meta">
                 <span>8 Sprints (16 weeks)</span>
                 <span>Release: <span class="git-tag">v1.0.0</span></span>
-                <span>Repos: api, mobile, web, ml, infra</span>
+                <span>Repos: api, app (PWA), ml, infra</span>
             </div>
         </div>
 
@@ -244,51 +243,88 @@
                 </div>
 
                 <div class="flow">
-                    <h5>Flow 1.1.4: Mobile App Scaffolding</h5>
+                    <h5>Flow 1.1.4: React 19 PWA App Scaffolding (Mobile-First + Web)</h5>
+                    <p style="color: #6ee7b7; font-size: 0.85rem; margin-bottom: 10px;"><strong>Architecture Decision:</strong> Single React 19 codebase. Mobile-first responsive design. PWA for installable mobile app (iOS + Android). No React PWA — one codebase, one team, full web + mobile coverage.</p>
                     <ol class="steps">
-                        <li>Create Flutter project targeting iOS 16+ and Android 12+</li>
-                        <li>Set up folder structure:
+                        <li>Create React 19 project with Vite (fastest build tool):
                             <ol>
-                                <li><code>lib/screens/</code> — UI screens</li>
-                                <li><code>lib/widgets/</code> — reusable components</li>
-                                <li><code>lib/services/</code> — API clients, AI wrappers</li>
-                                <li><code>lib/models/</code> — data models</li>
-                                <li><code>lib/providers/</code> — state management (Riverpod)</li>
-                                <li><code>lib/core/</code> — theme, constants, routes</li>
+                                <li><code>npm create vite@latest foodguard-app -- --template react-ts</code></li>
+                                <li>React 19 with TypeScript strict mode</li>
+                                <li>Vite 6+ for dev server + build</li>
                             </ol>
                         </li>
-                        <li>Add Riverpod for state management</li>
-                        <li>Add dio for HTTP client</li>
-                        <li>Create app theme (colors from wireframe: dark mode default)</li>
-                        <li>Create bottom navigation: Home, Scan, History, Profile</li>
-                        <li>Build on iOS simulator + Android emulator, verify runs</li>
+                        <li>Add core dependencies:
+                            <ol>
+                                <li><code>tailwindcss</code> + <code>shadcn/ui</code> — component library + styling</li>
+                                <li><code>react-router v7</code> — client-side routing</li>
+                                <li><code>zustand</code> — lightweight state management (simpler than Redux)</li>
+                                <li><code>tanstack-query (react-query)</code> — server state, caching, mutations</li>
+                                <li><code>axios</code> — HTTP client for API calls</li>
+                                <li><code>vite-plugin-pwa</code> — PWA manifest, service worker, install prompt</li>
+                                <li><code>workbox</code> — offline caching strategies</li>
+                            </ol>
+                        </li>
+                        <li>Set up folder structure:
+                            <ol>
+                                <li><code>src/pages/</code> — route pages (Home, Scan, History, Profile, Results)</li>
+                                <li><code>src/components/</code> — reusable UI components (alerts, chips, cards)</li>
+                                <li><code>src/components/ui/</code> — shadcn/ui base components</li>
+                                <li><code>src/layouts/</code> — MobileLayout (bottom nav), DesktopLayout (sidebar)</li>
+                                <li><code>src/hooks/</code> — custom hooks (useAuth, useComboCheck, useCamera)</li>
+                                <li><code>src/services/</code> — API client, AI wrappers, cache service</li>
+                                <li><code>src/stores/</code> — Zustand stores (auth, profile, meals)</li>
+                                <li><code>src/types/</code> — TypeScript types and interfaces</li>
+                                <li><code>src/lib/</code> — utilities, constants, helpers</li>
+                                <li><code>public/</code> — PWA manifest, icons, splash screens</li>
+                            </ol>
+                        </li>
+                        <li>PWA Configuration:
+                            <ol>
+                                <li>Create <code>manifest.json</code> — app name, icons (192x192, 512x512), theme color, display: standalone</li>
+                                <li>Configure service worker (Workbox) — cache API responses, cache static assets</li>
+                                <li>Add install prompt: "Add to Home Screen" banner for mobile browsers</li>
+                                <li>Configure offline fallback page</li>
+                                <li>Add splash screens for iOS (apple-touch-startup-image)</li>
+                                <li>Set <code>viewport</code> meta for mobile: <code>width=device-width, initial-scale=1, viewport-fit=cover</code></li>
+                            </ol>
+                        </li>
+                        <li>Mobile-First Responsive Design:
+                            <ol>
+                                <li>Default layout: mobile (bottom navigation bar)</li>
+                                <li>Breakpoint <code>md</code> (768px+): switch to desktop layout (sidebar navigation)</li>
+                                <li>Breakpoint <code>lg</code> (1024px+): wider content area, side panels</li>
+                                <li>Touch-friendly: min 44px tap targets, swipe gestures</li>
+                                <li>Safe area insets for notch/dynamic island (iOS PWA)</li>
+                            </ol>
+                        </li>
+                        <li>Create app theme (from wireframe design system):
+                            <ol>
+                                <li>Dark mode default (matches wireframes)</li>
+                                <li>Light mode support (system preference toggle)</li>
+                                <li>Safety colors: RED danger, ORANGE warning, YELLOW caution, GREEN safe, BLUE info</li>
+                                <li>Brand color: cyan (#22d3ee)</li>
+                            </ol>
+                        </li>
+                        <li>Build bottom navigation (mobile): Home, Scan, History, Profile</li>
+                        <li>Build sidebar navigation (desktop): same routes + expanded options</li>
+                        <li>Create landing page / marketing page (public, SEO-friendly)</li>
+                        <li>Create dashboard layout (authenticated users)</li>
+                        <li>Verify:
+                            <ol>
+                                <li>Dev server runs (<code>npm run dev</code>)</li>
+                                <li>Mobile view in Chrome DevTools looks correct</li>
+                                <li>PWA installable: Chrome shows install prompt</li>
+                                <li>Lighthouse PWA audit passes</li>
+                                <li>iOS Safari: "Add to Home Screen" works, app opens in standalone mode</li>
+                                <li>Android Chrome: install banner appears, app installs to home screen</li>
+                            </ol>
+                        </li>
                     </ol>
-                    <div><span class="deliverable">Deliverable: Flutter app boots on both platforms</span></div>
+                    <div><span class="deliverable">Deliverable: React 19 PWA running, installable on mobile, responsive mobile-first + desktop layouts working</span></div>
                 </div>
 
                 <div class="flow">
-                    <h5>Flow 1.1.5: Web App Scaffolding</h5>
-                    <ol class="steps">
-                        <li>Create Next.js 15 project with App Router</li>
-                        <li>Add Tailwind CSS + shadcn/ui component library</li>
-                        <li>Set up folder structure:
-                            <ol>
-                                <li><code>app/</code> — pages and layouts</li>
-                                <li><code>components/</code> — UI components</li>
-                                <li><code>lib/</code> — utilities, API client</li>
-                                <li><code>services/</code> — API service layer</li>
-                            </ol>
-                        </li>
-                        <li>Create landing page layout</li>
-                        <li>Create dashboard layout (sidebar + main)</li>
-                        <li>Add API client wrapper for backend</li>
-                        <li>Verify dev server runs, page loads</li>
-                    </ol>
-                    <div><span class="deliverable">Deliverable: Next.js app runs, landing page visible</span></div>
-                </div>
-
-                <div class="flow">
-                    <h5>Flow 1.1.6: CI/CD Pipeline</h5>
+                    <h5>Flow 1.1.5: CI/CD Pipeline</h5>
                     <ol class="steps">
                         <li>GitHub Actions workflow for <code>foodguard-api</code>:
                             <ol>
@@ -298,18 +334,14 @@
                                 <li>Build Docker image on merge to develop</li>
                             </ol>
                         </li>
-                        <li>GitHub Actions for <code>foodguard-mobile</code>:
+                        <li>GitHub Actions for <code>foodguard-app</code> (React 19 PWA):
                             <ol>
-                                <li>Flutter analyze on every PR</li>
-                                <li>Flutter test on every PR</li>
-                                <li>Build APK/IPA on merge to develop</li>
-                            </ol>
-                        </li>
-                        <li>GitHub Actions for <code>foodguard-web</code>:
-                            <ol>
-                                <li>ESLint + TypeScript check on every PR</li>
-                                <li>Build check on every PR</li>
-                                <li>Preview deploy to Vercel on PR</li>
+                                <li>ESLint + TypeScript strict check on every PR</li>
+                                <li>Vitest unit tests on every PR</li>
+                                <li>Playwright E2E tests on every PR</li>
+                                <li>Lighthouse CI audit (PWA score, performance, accessibility)</li>
+                                <li>Preview deploy to Vercel/Netlify on every PR</li>
+                                <li>Production deploy on merge to main</li>
                             </ol>
                         </li>
                         <li>Create Docker Compose for local dev (API + DB + Redis)</li>
@@ -346,22 +378,15 @@
                                 <li>Write tests for all auth endpoints</li>
                             </ol>
                         </li>
-                        <li><strong>Mobile:</strong>
-                            <ol>
-                                <li>Add Firebase Auth Flutter plugin</li>
-                                <li>Build login screen: email/password + Google Sign-In + Apple Sign-In</li>
-                                <li>Build registration screen with name, email, password</li>
-                                <li>Implement token storage (flutter_secure_storage)</li>
-                                <li>Add auth state management (Riverpod AuthNotifier)</li>
-                                <li>Add auth guard — redirect to login if not authenticated</li>
-                            </ol>
-                        </li>
-                        <li><strong>Web:</strong>
+                        <li><strong>App (React 19 PWA):</strong>
                             <ol>
                                 <li>Add Firebase Auth JS SDK</li>
-                                <li>Build login/register page with form validation</li>
-                                <li>Implement session management (httpOnly cookies or token)</li>
-                                <li>Add auth middleware for protected pages</li>
+                                <li>Build login screen: email/password + Google Sign-In + Apple Sign-In (mobile-first layout)</li>
+                                <li>Build registration screen with name, email, password</li>
+                                <li>Implement token storage (localStorage + httpOnly cookie for refresh)</li>
+                                <li>Add auth state in Zustand store (AuthStore)</li>
+                                <li>Add route guard — redirect to login if not authenticated</li>
+                                <li>Responsive: full-screen login on mobile, centered card on desktop</li>
                             </ol>
                         </li>
                     </ol>
@@ -380,23 +405,17 @@
                                 <li>Write tests</li>
                             </ol>
                         </li>
-                        <li><strong>Mobile:</strong>
+                        <li><strong>App (React 19 PWA):</strong>
                             <ol>
-                                <li>Build onboarding flow (3 screens):
+                                <li>Build onboarding flow (3 step wizard — mobile-first, works on desktop too):
                                     <ol>
-                                        <li>Screen 1: Allergies — chip selection from standard list + custom input</li>
-                                        <li>Screen 2: Health conditions — checkbox list + "None" option</li>
-                                        <li>Screen 3: Dietary preferences — single select</li>
+                                        <li>Step 1: Allergies — chip selection from standard list + custom input</li>
+                                        <li>Step 2: Health conditions — checkbox list + "None" option</li>
+                                        <li>Step 3: Dietary preferences — single select</li>
                                     </ol>
                                 </li>
-                                <li>Store profile locally (encrypted) + sync to server</li>
-                                <li>Add "Edit Profile" in settings</li>
-                            </ol>
-                        </li>
-                        <li><strong>Web:</strong>
-                            <ol>
-                                <li>Build profile setup form (single page with sections)</li>
-                                <li>Sync with backend on save</li>
+                                <li>Store profile in Zustand + sync to backend via react-query mutation</li>
+                                <li>Add "Edit Profile" in settings page</li>
                             </ol>
                         </li>
                     </ol>
@@ -416,7 +435,7 @@
                                 <li>Write tests</li>
                             </ol>
                         </li>
-                        <li><strong>Mobile:</strong>
+                        <li><strong>App (React 19 PWA):</strong>
                             <ol>
                                 <li>Build medication list screen</li>
                                 <li>Build "Add Medication" dialog with autocomplete (RxNorm search)</li>
@@ -424,7 +443,7 @@
                                 <li>Accessible from profile settings</li>
                             </ol>
                         </li>
-                        <li><strong>Web:</strong>
+                        <li><strong>Desktop view (same app, responsive):</strong>
                             <ol>
                                 <li>Build medication management in profile section</li>
                                 <li>Autocomplete search for drug names</li>
@@ -695,7 +714,7 @@
                 <div class="flow">
                     <h5>Flow 1.4.4: Text Input UI (Mobile + Web)</h5>
                     <ol class="steps">
-                        <li><strong>Mobile:</strong>
+                        <li><strong>App (React 19 PWA):</strong>
                             <ol>
                                 <li>Build home screen with large text input field</li>
                                 <li>Add autocomplete dropdown (debounced search, 300ms delay)</li>
@@ -706,7 +725,7 @@
                                 <li>Results screen: color-coded alerts, expandable details, suggestions</li>
                             </ol>
                         </li>
-                        <li><strong>Web:</strong>
+                        <li><strong>Desktop view (same app, responsive):</strong>
                             <ol>
                                 <li>Build dashboard with food input component</li>
                                 <li>Same autocomplete + chips UI</li>
@@ -749,7 +768,7 @@
                                 <li>Start from YOLO11 pretrained weights</li>
                                 <li>Train for 100 epochs, batch size 32</li>
                                 <li>Target: 75%+ mAP on test set</li>
-                                <li>Export to CoreML (iOS) + TFLite (Android)</li>
+                                <li>Export to server (TorchServe) + TFLite (Android)</li>
                                 <li>Quantize to INT8 (target <15MB model size)</li>
                             </ol>
                         </li>
@@ -786,22 +805,24 @@
                 </div>
 
                 <div class="flow">
-                    <h5>Flow 1.5.3: On-Device Detection (Mobile)</h5>
+                    <h5>Flow 1.5.3: Photo Detection via Server (PWA Camera Integration)</h5>
                     <ol class="steps">
-                        <li>Integrate YOLO11 model into Flutter:
+                        <li>Camera access in PWA:
                             <ol>
-                                <li>iOS: Add CoreML model to Xcode project, create Swift bridge</li>
-                                <li>Android: Add TFLite model, create Kotlin bridge</li>
-                                <li>Flutter method channel for native model inference</li>
+                                <li>Use <code>&lt;input type="file" accept="image/*" capture="environment"&gt;</code> for mobile camera</li>
+                                <li>Use MediaDevices API (<code>navigator.mediaDevices.getUserMedia</code>) for live preview</li>
+                                <li>Gallery picker: standard file input with image accept</li>
+                                <li>Works on iOS Safari PWA, Android Chrome PWA, Desktop browsers</li>
                             </ol>
                         </li>
-                        <li>Photo flow on mobile:
+                        <li>Photo detection flow:
                             <ol>
                                 <li>User taps camera icon or picks from gallery</li>
-                                <li>Image preprocessed (resize to 640x640)</li>
-                                <li>Run YOLO11 on-device</li>
-                                <li>If confidence >= 70%: show detected items for confirmation</li>
-                                <li>If confidence < 70%: upload to server ViT for higher accuracy</li>
+                                <li>Image resized client-side (canvas API, target 640x640) to reduce upload size</li>
+                                <li>Upload to server → run YOLO11 (primary, fast)</li>
+                                <li>If YOLO11 confidence &gt;= 70%: return detected items</li>
+                                <li>If confidence &lt; 70%: auto-fallback to ViT (higher accuracy)</li>
+                                <li>Return detected foods with recognition % per item</li>
                                 <li>User confirms/edits detected items</li>
                                 <li>Proceed to combo check</li>
                             </ol>
@@ -812,13 +833,13 @@
                         <li>Track recognition benchmark: log each detection's confidence, measure overall mAP</li>
                         <li>Test with 100+ real meal photos, measure accuracy, benchmark against targets</li>
                     </ol>
-                    <div><span class="deliverable">Deliverable: Photo → on-device detection → confirm → check</span></div>
+                    <div><span class="deliverable">Deliverable: Photo → server detection → confirm with recognition % → combo check</span></div>
                 </div>
 
                 <div class="flow">
                     <h5>Flow 1.5.4: Photo Upload UI</h5>
                     <ol class="steps">
-                        <li><strong>Mobile:</strong>
+                        <li><strong>App (React 19 PWA):</strong>
                             <ol>
                                 <li>Add camera button on home screen (next to text input)</li>
                                 <li>Camera permission request flow</li>
@@ -829,7 +850,7 @@
                                 <li>Reuse results screen from text input</li>
                             </ol>
                         </li>
-                        <li><strong>Web:</strong>
+                        <li><strong>Desktop view (same app, responsive):</strong>
                             <ol>
                                 <li>Drag-and-drop photo upload zone</li>
                                 <li>Upload to server for classification</li>
@@ -860,26 +881,26 @@
                     <ol class="steps">
                         <li><strong>On-device (Whisper):</strong>
                             <ol>
-                                <li>Integrate whisper.cpp via Flutter FFI (C binding)</li>
-                                <li>Bundle whisper-tiny model (~75MB) with app</li>
-                                <li>Record audio → run Whisper → get transcript</li>
+                                <li>Use Web Speech API (browser native) or Whisper API (cloud)</li>
+                                <li>Use browser Web Speech API for on-device STT, Whisper API for cloud fallback</li>
+                                <li>Record auaxios → run Whisper → get transcript</li>
                                 <li>Pass transcript through NLP food extraction (spaCy NER via API)</li>
                             </ol>
                         </li>
                         <li><strong>Cloud fallback (Google STT):</strong>
                             <ol>
                                 <li>If Whisper confidence < 80% or device too slow</li>
-                                <li>Stream audio to Google Speech-to-Text API</li>
+                                <li>Stream auaxios to Google Speech-to-Text API</li>
                                 <li>Get transcript → same NLP pipeline</li>
                             </ol>
                         </li>
                         <li><strong>Backend endpoint:</strong>
                             <ol>
-                                <li>Create <code>POST /api/v1/foods/transcribe</code> — accept audio, return transcript + extracted foods</li>
+                                <li>Create <code>POST /api/v1/foods/transcribe</code> — accept auaxios, return transcript + extracted foods</li>
                                 <li>Uses Whisper cloud API as server-side processing</li>
                             </ol>
                         </li>
-                        <li>Write tests with sample audio files</li>
+                        <li>Write tests with sample auaxios files</li>
                     </ol>
                     <div><span class="deliverable">Deliverable: Speak food names → get text → extract foods</span></div>
                 </div>
@@ -984,7 +1005,7 @@
                                 <li>Include: foods, risk score, alerts, timestamp, input mode</li>
                             </ol>
                         </li>
-                        <li><strong>Mobile:</strong>
+                        <li><strong>App (React 19 PWA):</strong>
                             <ol>
                                 <li>History tab in bottom navigation</li>
                                 <li>Calendar view: days with meals marked</li>
@@ -992,7 +1013,7 @@
                                 <li>Tap meal to see full results (reuse results screen)</li>
                             </ol>
                         </li>
-                        <li><strong>Web:</strong>
+                        <li><strong>Desktop view (same app, responsive):</strong>
                             <ol>
                                 <li>History page with table/card view</li>
                                 <li>Filter by date, risk level</li>
@@ -1058,7 +1079,7 @@
                             <ol>
                                 <li>Text input → combo check → results (50 test cases)</li>
                                 <li>Photo upload → detection → check (20 test photos)</li>
-                                <li>Voice input → transcript → check (10 audio files)</li>
+                                <li>Voice input → transcript → check (10 auaxios files)</li>
                                 <li>Drug interaction scenarios (15 known interactions)</li>
                                 <li>Profile edge cases (no allergies, 10+ medications)</li>
                             </ol>
@@ -1093,37 +1114,36 @@
                 </div>
 
                 <div class="flow">
-                    <h5>Flow 1.8.3: App Store Submission</h5>
+                    <h5>Flow 1.8.3: PWA Deployment & Launch</h5>
                     <ol class="steps">
-                        <li>App Store (iOS):
+                        <li>Production deployment (PWA):
                             <ol>
-                                <li>Create App Store Connect listing</li>
-                                <li>Screenshots (6.7", 6.1", iPad)</li>
-                                <li>App description, keywords</li>
-                                <li>Health category classification</li>
-                                <li>Submit for review</li>
+                                <li>Deploy React 19 PWA to Vercel (or Cloudflare Pages)</li>
+                                <li>Custom domain: app.foodguard.io</li>
+                                <li>SSL certificate (auto via Vercel)</li>
+                                <li>CDN configuration for global edge caching</li>
+                                <li>Lighthouse audit: PWA score 90+, Performance 85+, Accessibility 95+</li>
+                                <li>Test PWA install on: iOS Safari, Android Chrome, Desktop Chrome/Edge</li>
+                                <li>Verify offline mode: service worker caches critical assets</li>
                             </ol>
                         </li>
-                        <li>Play Store (Android):
+                        <li>API deployment:
                             <ol>
-                                <li>Create Google Play Console listing</li>
-                                <li>Screenshots, feature graphic</li>
-                                <li>Content rating questionnaire</li>
-                                <li>Data safety section</li>
-                                <li>Submit for review</li>
+                                <li>Deploy FastAPI to AWS ECS Fargate / Cloud Run</li>
+                                <li>Set up auto-scaling (min 1, max 10 containers)</li>
+                                <li>API domain: api.foodguard.io</li>
+                                <li>CORS configured for app domain</li>
                             </ol>
                         </li>
-                        <li>Web deployment:
+                        <li>Optional: TWA (Trusted Web Activity) for Play Store listing
                             <ol>
-                                <li>Deploy to Vercel (web app)</li>
-                                <li>Deploy API to AWS ECS / Cloud Run</li>
-                                <li>Set up custom domain</li>
-                                <li>SSL certificate</li>
-                                <li>CDN configuration</li>
+                                <li>Wrap PWA as Android TWA using Bubblewrap</li>
+                                <li>Submit to Google Play Store (optional, PWA works without it)</li>
+                                <li>Note: iOS App Store does NOT allow PWA wrappers — users install via Safari</li>
                             </ol>
                         </li>
                     </ol>
-                    <div><span class="deliverable">Deliverable: Apps submitted, web live</span></div>
+                    <div><span class="deliverable">Deliverable: PWA live, installable, API deployed</span></div>
                 </div>
 
                 <div class="flow">
@@ -1222,7 +1242,7 @@
                 <div class="flow">
                     <h5>Flow 2.2.1: Barcode Scanner</h5>
                     <ol class="steps">
-                        <li>Integrate barcode scanning library (mobile_scanner Flutter package)</li>
+                        <li>Integrate barcode scanning library (mobile_scanner React PWA package)</li>
                         <li>Scan barcode → query Open Food Facts API</li>
                         <li>Return: product name, ingredients, allergens, nutrition, additives</li>
                         <li>Auto-extract ingredients for combo check</li>
@@ -1288,7 +1308,7 @@
                 <div class="flow">
                     <h5>Flow 2.3.2: Multi-Language Support</h5>
                     <ol class="steps">
-                        <li>Add i18n framework (flutter_localizations)</li>
+                        <li>Add i18n framework (react-i18next)</li>
                         <li>Phase 2 languages: English, Hindi, Spanish, Tamil, Telugu</li>
                         <li>Translate all UI strings</li>
                         <li>Food name dictionary: multi-language food name mappings</li>
@@ -1622,7 +1642,7 @@
                     <h5>Flow 3.4.2: White-Label SDK</h5>
                     <ol class="steps">
                         <li>Package core combo-check as embeddable SDK</li>
-                        <li>Flutter plugin for mobile integration</li>
+                        <li>React PWA plugin for mobile integration</li>
                         <li>React component for web embedding</li>
                         <li>Documentation + sample apps</li>
                         <li>Licensing for B2B customers</li>

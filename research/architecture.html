@@ -149,21 +149,17 @@
                 <rect x="30" y="45" width="740" height="100" rx="10" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="5,5"/>
                 <text x="50" y="65" fill="#64748b" font-size="11" font-weight="bold">CLIENT LAYER</text>
 
-                <rect x="50" y="75" width="140" height="55" rx="8" fill="#1e3a5f" stroke="#22d3ee" stroke-width="1.5"/>
-                <text x="120" y="100" text-anchor="middle" fill="#e2e8f0" font-size="11">iOS App</text>
-                <text x="120" y="118" text-anchor="middle" fill="#64748b" font-size="9">Flutter + CoreML</text>
+                <rect x="50" y="75" width="200" height="55" rx="8" fill="#1e3a5f" stroke="#22d3ee" stroke-width="2"/>
+                <text x="150" y="100" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold">User App (PWA)</text>
+                <text x="150" y="118" text-anchor="middle" fill="#64748b" font-size="9">React 19 + Vite | Mobile-first + Desktop</text>
 
-                <rect x="210" y="75" width="140" height="55" rx="8" fill="#1e3a5f" stroke="#22d3ee" stroke-width="1.5"/>
-                <text x="280" y="100" text-anchor="middle" fill="#e2e8f0" font-size="11">Android App</text>
-                <text x="280" y="118" text-anchor="middle" fill="#64748b" font-size="9">Flutter + TFLite</text>
+                <rect x="280" y="75" width="200" height="55" rx="8" fill="#1e3a5f" stroke="#6ee7b7" stroke-width="1.5"/>
+                <text x="380" y="100" text-anchor="middle" fill="#e2e8f0" font-size="11">PWA Install</text>
+                <text x="380" y="118" text-anchor="middle" fill="#64748b" font-size="9">iOS Safari / Android Chrome / Desktop</text>
 
-                <rect x="370" y="75" width="140" height="55" rx="8" fill="#1e3a5f" stroke="#6ee7b7" stroke-width="1.5"/>
-                <text x="440" y="100" text-anchor="middle" fill="#e2e8f0" font-size="11">Web App</text>
-                <text x="440" y="118" text-anchor="middle" fill="#64748b" font-size="9">Next.js (React)</text>
-
-                <rect x="530" y="75" width="140" height="55" rx="8" fill="#1e3a5f" stroke="#c084fc" stroke-width="1.5"/>
-                <text x="600" y="100" text-anchor="middle" fill="#e2e8f0" font-size="11">Watch App</text>
-                <text x="600" y="118" text-anchor="middle" fill="#64748b" font-size="9">WatchOS / WearOS</text>
+                <rect x="510" y="75" width="200" height="55" rx="8" fill="#1e3a5f" stroke="#c084fc" stroke-width="1.5"/>
+                <text x="610" y="100" text-anchor="middle" fill="#e2e8f0" font-size="11">Admin Panel (Web)</text>
+                <text x="610" y="118" text-anchor="middle" fill="#64748b" font-size="9">React 19 | Web-only | Desktop</text>
 
                 <!-- Arrows down -->
                 <line x1="400" y1="145" x2="400" y2="175" stroke="#334155" stroke-width="2"/>
@@ -259,10 +255,10 @@
         <table>
             <thead><tr><th>Layer</th><th>Technology</th><th>Why</th></tr></thead>
             <tbody>
-                <tr><td><strong>Mobile</strong></td><td>Flutter (Dart)</td><td>Single codebase iOS+Android, strong camera/ML plugins, 120fps rendering</td></tr>
-                <tr><td><strong>Web Frontend</strong></td><td>Next.js 15 (React)</td><td>SSR for SEO, fast loading, great DX, Vercel deployment</td></tr>
+                <tr><td><strong>Frontend (User App)</strong></td><td>React 19 + Vite + PWA</td><td>Single codebase: mobile-first PWA installable on iOS/Android + desktop web. One team, one repo.</td></tr>
+                <tr><td><strong>Frontend (Admin Panel)</strong></td><td>React 19 + Vite</td><td>Web-only admin dashboard for rules management, analytics, connector settings</td></tr>
                 <tr><td><strong>Backend API</strong></td><td>FastAPI (Python)</td><td>Async, fast, great for ML integration, auto-OpenAPI docs</td></tr>
-                <tr><td><strong>ML On-Device</strong></td><td>CoreML (iOS) + TFLite (Android)</td><td>85 FPS detection, no internet needed, privacy-preserving</td></tr>
+                <tr><td><strong>ML Server</strong></td><td>YOLO11 + ViT via TorchServe</td><td>Server-side food detection (PWA sends photos to server for ML processing)</td></tr>
                 <tr><td><strong>ML Server</strong></td><td>PyTorch + TorchServe</td><td>Model training and serving, GPU-accelerated inference</td></tr>
                 <tr><td><strong>Speech-to-Text</strong></td><td>OpenAI Whisper</td><td>99 languages, on-device capable, best accuracy</td></tr>
                 <tr><td><strong>NLP</strong></td><td>spaCy + custom NER</td><td>Fast entity extraction, trainable, production-ready</td></tr>

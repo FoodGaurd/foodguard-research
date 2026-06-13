@@ -317,42 +317,45 @@ STEP 5: Generate response
 
 ---
 
-## 9. WEB + MOBILE APP APPROACH
+## 9. APP APPROACH — REACT 19 PWA (MOBILE-FIRST)
 
-### 9.1 Mobile App (Primary)
+### 9.1 User App — React 19 PWA (Mobile-First + Desktop)
 
-**Framework:** Flutter (single codebase for iOS + Android)
-**Why Flutter:**
-- One codebase, two platforms
-- Strong camera/AR plugin ecosystem
-- TFLite integration via `tflite_flutter` package
-- Good performance for real-time detection
+**Framework:** React 19 + Vite + PWA (single codebase)
+**Why React 19 PWA (not Flutter):**
+- One codebase for mobile AND desktop — no separate repos
+- PWA installable on iOS (Safari) + Android (Chrome) + Desktop
+- Mobile-first responsive design — works everywhere
+- No app store approval needed — deploy instantly via web
+- Full Web API access: camera, microphone, notifications, offline
+- Smaller team — React devs abundant vs Flutter devs scarce
 
-**Key Mobile Components:**
-- Camera module with real-time detection
-- On-device ML model for offline food recognition
-- Local encrypted storage for health profiles
-- Push notifications for meal reminders
-- Barcode scanner integration
+**Key Components:**
+- Camera via Web APIs (MediaDevices + file input with capture)
+- Server-side ML (photos uploaded to server for YOLO11/ViT)
+- Service worker for offline caching (Workbox)
+- Push notifications via Web Push API + FCM
+- Barcode scanner via html5-qrcode
+- Zustand state management, TanStack Query for server state
 
-### 9.2 Web App (Secondary)
+### 9.2 Admin Panel — React 19 (Web-Only, Desktop)
 
-**Framework:** Next.js (React)
+**Framework:** React 19 + Vite (web-only)
 **Features:**
-- Photo upload + text input (no live camera needed on web)
-- Dashboard showing meal history and risk patterns
-- Family profile management
-- Detailed reports and educational content
-- Admin panel for rules management
+- Usage analytics dashboard, benchmark metrics
+- AI knowledge cache management and review queue
+- Connector settings (Direct/StackOne per API)
+- Expert review queue for low-confidence results
+- User management and content management
 
-### 9.3 Shared Backend
+### 9.3 Backend API
 
-**Framework:** FastAPI (Python) or Node.js
+**Framework:** FastAPI (Python)
 **Components:**
 - REST API for combination checking
-- User authentication (OAuth2)
-- Food recognition API (for server-side processing when on-device fails)
-- Rules engine API
+- User authentication (Firebase Auth + JWT)
+- Food recognition API (server-side YOLO11 + ViT)
+- AI analysis engine (Claude + Gemini)
 - Drug interaction lookup API
 - Analytics and logging
 

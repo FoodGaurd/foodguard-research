@@ -164,7 +164,7 @@
                     <td style="color: #6ee7b7;">&lt; 2.0s</td>
                     <td style="color: #6ee7b7;">&lt; 1.0s</td>
                     <td style="color: #6ee7b7;">&lt; 500ms</td>
-                    <td>Native profiler (Xcode/Android Studio)</td>
+                    <td>Server response time (no on-device ML)</td>
                 </tr>
                 <tr>
                     <td><strong>Photo detection (server ViT)</strong></td>
@@ -196,7 +196,7 @@
                     <td>—</td>
                     <td style="color: #6ee7b7;">&gt; 30 FPS</td>
                     <td style="color: #6ee7b7;">&gt; 45 FPS</td>
-                    <td>CoreML/TFLite frame counter</td>
+                    <td>Server-side frame processing rate</td>
                 </tr>
                 <tr>
                     <td><strong>Barcode scan to result</strong></td>
@@ -215,12 +215,12 @@
                     <td>Vision API + NER timer</td>
                 </tr>
                 <tr>
-                    <td><strong>App cold start</strong></td>
+                    <td><strong>PWA cold start</strong></td>
                     <td>Tap icon → home screen interactive</td>
                     <td style="color: #6ee7b7;">&lt; 3.0s</td>
                     <td style="color: #6ee7b7;">&lt; 2.0s</td>
                     <td style="color: #6ee7b7;">&lt; 1.5s</td>
-                    <td>Device profiler</td>
+                    <td>Lighthouse + Web Vitals</td>
                 </tr>
                 <tr>
                     <td><strong>Offline combo check</strong></td>
@@ -472,7 +472,7 @@
                 <tr><td><strong>Day-7 retention</strong></td><td>&gt; 30%</td><td>&gt; 40%</td><td>&gt; 50%</td><td>Firebase Analytics</td></tr>
                 <tr><td><strong>Day-30 retention</strong></td><td>&gt; 15%</td><td>&gt; 25%</td><td>&gt; 35%</td><td>Firebase Analytics</td></tr>
                 <tr><td><strong>App store rating</strong></td><td>&gt; 4.0</td><td>&gt; 4.3</td><td>&gt; 4.5</td><td>App Store / Play Store</td></tr>
-                <tr><td><strong>Crash-free rate</strong></td><td>&gt; 99%</td><td>&gt; 99.5%</td><td>&gt; 99.8%</td><td>Firebase Crashlytics</td></tr>
+                <tr><td><strong>Crash-free rate</strong></td><td>&gt; 99%</td><td>&gt; 99.5%</td><td>&gt; 99.8%</td><td>Sentry (works for PWA)</td></tr>
                 <tr><td><strong>Time to first combo check</strong></td><td>&lt; 60s from install</td><td>&lt; 45s</td><td>&lt; 30s</td><td>Onboarding funnel analytics</td></tr>
                 <tr><td><strong>Photo input usage rate</strong></td><td>&gt; 20%</td><td>&gt; 35%</td><td>&gt; 40%</td><td>Input mode distribution</td></tr>
                 <tr><td><strong>Voice input usage rate</strong></td><td>&gt; 10%</td><td>&gt; 20%</td><td>&gt; 25%</td><td>Input mode distribution</td></tr>
