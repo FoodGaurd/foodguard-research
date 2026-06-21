@@ -4,44 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scientific Evidence — FoodGuard Research</title>
+    <link rel="stylesheet" href="styles.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
-        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; z-index: 100; }
-        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
-        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
-        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; transition: all 0.2s; }
-        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
-        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
-        .main { margin-left: 280px; padding: 40px; max-width: 1100px; }
-        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
-        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
-        h4 { color: #94a3b8; font-size: 1rem; margin: 20px 0 10px; }
-        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
-        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
-        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
-        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; }
-        tr:hover { background: #1e293b; }
-        .evidence-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; }
-        .strong { background: #065f46; color: #6ee7b7; }
-        .moderate { background: #713f12; color: #fbbf24; }
-        .partial { background: #3b0764; color: #c084fc; }
-        .unproven { background: #7f1d1d; color: #fca5a5; }
-        .source-link { color: #22d3ee; text-decoration: none; font-size: 0.8rem; }
-        .source-link:hover { text-decoration: underline; }
-        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
-        .callout.warning { border-left-color: #f87171; }
-        .callout.info { border-left-color: #60a5fa; }
-        .callout h4 { margin: 0 0 8px; color: #f1f5f9; }
-        .callout p { margin: 0; }
-
-        /* Diagram Styles */
-        .diagram { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 30px; margin: 20px 0; text-align: center; }
-        .diagram svg { max-width: 100%; }
-
-        .section-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
-        .section-nav a { padding: 6px 14px; background: #1e293b; border: 1px solid #334155; border-radius: 20px; color: #94a3b8; text-decoration: none; font-size: 0.8rem; }
-        .section-nav a:hover { border-color: #22d3ee; color: #22d3ee; }
+        /* Page-specific styles — none needed, all in shared CSS */
     </style>
 </head>
 <body>
@@ -102,39 +67,39 @@
 
         <!-- EVIDENCE CLASSIFICATION DIAGRAM -->
         <div class="diagram">
-            <h4 style="color: #22d3ee; margin-bottom: 15px;">Evidence Classification System</h4>
+            <h4 style="color: #0891b2; margin-bottom: 15px;">Evidence Classification System</h4>
             <svg width="700" height="200" viewBox="0 0 700 200">
                 <!-- Strong -->
-                <rect x="20" y="30" width="150" height="140" rx="12" fill="#065f46" stroke="#6ee7b7" stroke-width="2"/>
-                <text x="95" y="65" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="bold">STRONG</text>
-                <text x="95" y="90" text-anchor="middle" fill="#a7f3d0" font-size="10">Clinical trials</text>
-                <text x="95" y="105" text-anchor="middle" fill="#a7f3d0" font-size="10">FDA/WHO confirmed</text>
-                <text x="95" y="120" text-anchor="middle" fill="#a7f3d0" font-size="10">Meta-analyses</text>
-                <text x="95" y="150" text-anchor="middle" fill="#6ee7b7" font-size="11">App: RED ALERT</text>
+                <rect x="20" y="30" width="150" height="140" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                <text x="95" y="65" text-anchor="middle" fill="#059669" font-size="14" font-weight="bold">STRONG</text>
+                <text x="95" y="90" text-anchor="middle" fill="#059669" font-size="10">Clinical trials</text>
+                <text x="95" y="105" text-anchor="middle" fill="#059669" font-size="10">FDA/WHO confirmed</text>
+                <text x="95" y="120" text-anchor="middle" fill="#059669" font-size="10">Meta-analyses</text>
+                <text x="95" y="150" text-anchor="middle" fill="#059669" font-size="11">App: RED ALERT</text>
 
                 <!-- Moderate -->
-                <rect x="190" y="30" width="150" height="140" rx="12" fill="#713f12" stroke="#fbbf24" stroke-width="2"/>
+                <rect x="190" y="30" width="150" height="140" rx="12" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
                 <text x="265" y="65" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="bold">MODERATE</text>
-                <text x="265" y="90" text-anchor="middle" fill="#fde68a" font-size="10">Multiple studies</text>
-                <text x="265" y="105" text-anchor="middle" fill="#fde68a" font-size="10">Biochemical evidence</text>
-                <text x="265" y="120" text-anchor="middle" fill="#fde68a" font-size="10">Expert consensus</text>
+                <text x="265" y="90" text-anchor="middle" fill="#b45309" font-size="10">Multiple studies</text>
+                <text x="265" y="105" text-anchor="middle" fill="#b45309" font-size="10">Biochemical evidence</text>
+                <text x="265" y="120" text-anchor="middle" fill="#b45309" font-size="10">Expert consensus</text>
                 <text x="265" y="150" text-anchor="middle" fill="#fbbf24" font-size="11">App: WARNING</text>
 
                 <!-- Partial -->
-                <rect x="360" y="30" width="150" height="140" rx="12" fill="#3b0764" stroke="#c084fc" stroke-width="2"/>
-                <text x="435" y="65" text-anchor="middle" fill="#c084fc" font-size="14" font-weight="bold">PARTIAL</text>
-                <text x="435" y="90" text-anchor="middle" fill="#e9d5ff" font-size="10">Some studies exist</text>
-                <text x="435" y="105" text-anchor="middle" fill="#e9d5ff" font-size="10">Traditional + emerging</text>
-                <text x="435" y="120" text-anchor="middle" fill="#e9d5ff" font-size="10">Individual variation</text>
-                <text x="435" y="150" text-anchor="middle" fill="#c084fc" font-size="11">App: CAUTION</text>
+                <rect x="360" y="30" width="150" height="140" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+                <text x="435" y="65" text-anchor="middle" fill="#7c3aed" font-size="14" font-weight="bold">PARTIAL</text>
+                <text x="435" y="90" text-anchor="middle" fill="#7c3aed" font-size="10">Some studies exist</text>
+                <text x="435" y="105" text-anchor="middle" fill="#7c3aed" font-size="10">Traditional + emerging</text>
+                <text x="435" y="120" text-anchor="middle" fill="#7c3aed" font-size="10">Individual variation</text>
+                <text x="435" y="150" text-anchor="middle" fill="#7c3aed" font-size="11">App: CAUTION</text>
 
                 <!-- Unproven -->
-                <rect x="530" y="30" width="150" height="140" rx="12" fill="#7f1d1d" stroke="#fca5a5" stroke-width="2"/>
-                <text x="605" y="65" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="bold">UNPROVEN</text>
+                <rect x="530" y="30" width="150" height="140" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+                <text x="605" y="65" text-anchor="middle" fill="#dc2626" font-size="14" font-weight="bold">UNPROVEN</text>
                 <text x="605" y="90" text-anchor="middle" fill="#fecaca" font-size="10">No scientific basis</text>
                 <text x="605" y="105" text-anchor="middle" fill="#fecaca" font-size="10">Folk wisdom only</text>
                 <text x="605" y="120" text-anchor="middle" fill="#fecaca" font-size="10">Debunked by studies</text>
-                <text x="605" y="150" text-anchor="middle" fill="#fca5a5" font-size="11">App: INFO ONLY</text>
+                <text x="605" y="150" text-anchor="middle" fill="#dc2626" font-size="11">App: INFO ONLY</text>
             </svg>
         </div>
 

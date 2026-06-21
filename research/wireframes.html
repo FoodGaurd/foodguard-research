@@ -4,61 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UI/UX Wireframes — FoodGuard Research</title>
+    <link rel="stylesheet" href="styles.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
-        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; }
-        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
-        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
-        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
-        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
-        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
-        .main { margin-left: 280px; padding: 40px; max-width: 1200px; }
-        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
-        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
-        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
+        /* Page-specific styles */
         .wireframes { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; margin: 20px 0; }
         .phone-frame {
-            width: 280px; min-height: 500px; background: #1e293b; border: 2px solid #334155;
+            width: 280px; min-height: 500px; background: #ffffff; border: 2px solid #334155;
             border-radius: 30px; padding: 15px; position: relative; flex-shrink: 0;
         }
         .phone-frame .notch {
-            width: 100px; height: 20px; background: #0f172a; border-radius: 0 0 12px 12px;
+            width: 100px; height: 20px; background: #f8fafc; border-radius: 0 0 12px 12px;
             margin: 0 auto 10px; position: relative;
         }
         .phone-frame .status-bar {
             display: flex; justify-content: space-between; padding: 0 5px 8px; font-size: 10px; color: #64748b;
         }
-        .phone-frame .screen { background: #0f172a; border-radius: 15px; padding: 15px; min-height: 420px; }
-        .phone-frame .screen-title { text-align: center; color: #22d3ee; font-size: 14px; font-weight: bold; margin-bottom: 15px; }
+        .phone-frame .screen { background: #f8fafc; border-radius: 15px; padding: 15px; min-height: 420px; }
+        .phone-frame .screen-title { text-align: center; color: #0891b2; font-size: 14px; font-weight: bold; margin-bottom: 15px; }
         .phone-frame .nav-bar {
             display: flex; justify-content: space-around; padding: 10px 0; margin-top: 10px;
             border-top: 1px solid #334155;
         }
         .phone-frame .nav-item { text-align: center; font-size: 9px; color: #64748b; }
-        .phone-frame .nav-item.active { color: #22d3ee; }
+        .phone-frame .nav-item.active { color: #0891b2; }
         .phone-label { text-align: center; color: #94a3b8; font-size: 0.85rem; margin-top: 10px; font-weight: 600; }
 
         /* UI Components */
-        .input-bar { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 10px; margin: 8px 0; display: flex; align-items: center; gap: 8px; }
+        .input-bar { background: #ffffff; border: 1px solid #334155; border-radius: 10px; padding: 10px; margin: 8px 0; display: flex; align-items: center; gap: 8px; }
         .input-bar .placeholder { color: #cbd5e1; font-size: 11px; flex: 1; }
         .input-bar .icon-btn { width: 28px; height: 28px; background: #334155; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
 
-        .food-chip { display: inline-block; background: #065f46; border: 1px solid #6ee7b7; border-radius: 15px; padding: 4px 10px; font-size: 10px; color: #6ee7b7; margin: 3px; }
+        .food-chi
         .food-chip.danger { background: #7f1d1d; border-color: #f87171; color: #fca5a5; }
         .food-chip.warning { background: #713f12; border-color: #fbbf24; color: #fde68a; }
-
-        .alert-card { background: #1e293b; border-radius: 8px; padding: 10px; margin: 8px 0; border-left: 3px solid; }
-        .alert-card.danger { border-left-color: #f87171; }
-        .alert-card.warning { border-left-color: #fbbf24; }
-        .alert-card.safe { border-left-color: #6ee7b7; }
-        .alert-card.info { border-left-color: #60a5fa; }
-        .alert-card .title { font-size: 11px; font-weight: 600; margin-bottom: 3px; }
-        .alert-card .desc { font-size: 9px; color: #94a3b8; line-height: 1.4; }
-        .alert-card .title.danger { color: #f87171; }
-        .alert-card .title.warning { color: #fbbf24; }
-        .alert-card .title.safe { color: #6ee7b7; }
-        .alert-card .title.info { color: #60a5fa; }
 
         .btn { background: #22d3ee; color: #0f172a; border: none; border-radius: 8px; padding: 8px 16px; font-size: 11px; font-weight: 600; text-align: center; margin: 5px 0; display: block; width: 100%; }
         .btn.secondary { background: #334155; color: #cbd5e1; }
@@ -75,21 +53,20 @@
 
         /* Web Dashboard */
         .web-frame {
-            width: 100%; max-width: 900px; background: #1e293b; border: 1px solid #334155;
+            width: 100%; max-width: 900px; background: #ffffff; border: 1px solid #334155;
             border-radius: 12px; padding: 0; overflow: hidden; margin: 20px auto;
         }
         .web-frame .toolbar {
-            background: #0f172a; padding: 8px 15px; display: flex; gap: 6px; align-items: center;
+            background: #f8fafc; padding: 8px 15px; display: flex; gap: 6px; align-items: center;
         }
         .web-frame .dot { width: 10px; height: 10px; border-radius: 50%; }
         .web-frame .dot.r { background: #f87171; }
         .web-frame .dot.y { background: #fbbf24; }
         .web-frame .dot.g { background: #6ee7b7; }
-        .web-frame .url-bar { background: #1e293b; border-radius: 6px; padding: 4px 12px; margin-left: 10px; flex: 1; color: #94a3b8; font-size: 11px; }
+        .web-frame .url-bar { background: #ffffff; border-radius: 6px; padding: 4px 12px; margin-left: 10px; flex: 1; color: #94a3b8; font-size: 11px; }
         .web-frame .content { padding: 20px; }
 
-        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
-        .callout h4 { color: #f1f5f9; margin-bottom: 8px; }
+        .callout 
         .section-label-inline { color: #64748b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 20px; }
     </style>
 </head>
@@ -170,31 +147,31 @@
                         </div>
 
                         <div style="display: flex; gap: 8px; margin: 12px 0;">
-                            <div style="flex:1; background: #1e293b; border-radius: 10px; padding: 12px; text-align: center; border: 1px solid #334155;">
+                            <div style="flex:1; background: #ffffff; border-radius: 10px; padding: 12px; text-align: center; border: 1px solid #334155;">
                                 <div style="font-size: 22px;">&#128247;</div>
                                 <div style="font-size: 9px; color: #94a3b8; margin-top: 4px;">Photo</div>
                             </div>
-                            <div style="flex:1; background: #1e293b; border-radius: 10px; padding: 12px; text-align: center; border: 1px solid #334155;">
+                            <div style="flex:1; background: #ffffff; border-radius: 10px; padding: 12px; text-align: center; border: 1px solid #334155;">
                                 <div style="font-size: 22px;">&#128249;</div>
                                 <div style="font-size: 9px; color: #94a3b8; margin-top: 4px;">Camera</div>
                             </div>
-                            <div style="flex:1; background: #1e293b; border-radius: 10px; padding: 12px; text-align: center; border: 1px solid #334155;">
+                            <div style="flex:1; background: #ffffff; border-radius: 10px; padding: 12px; text-align: center; border: 1px solid #334155;">
                                 <div style="font-size: 22px;">&#127908;</div>
                                 <div style="font-size: 9px; color: #94a3b8; margin-top: 4px;">Voice</div>
                             </div>
-                            <div style="flex:1; background: #1e293b; border-radius: 10px; padding: 12px; text-align: center; border: 1px solid #334155;">
+                            <div style="flex:1; background: #ffffff; border-radius: 10px; padding: 12px; text-align: center; border: 1px solid #334155;">
                                 <div style="font-size: 22px;">&#128271;</div>
                                 <div style="font-size: 9px; color: #94a3b8; margin-top: 4px;">Barcode</div>
                             </div>
                         </div>
 
                         <div style="color: #cbd5e1; font-size: 10px; margin: 15px 0 5px;">RECENT MEALS</div>
-                        <div style="background: #1e293b; border-radius: 8px; padding: 10px; margin: 5px 0; border: 1px solid #334155;">
+                        <div style="background: #ffffff; border-radius: 8px; padding: 10px; margin: 5px 0; border: 1px solid #334155;">
                             <div style="font-size: 11px; color: #e2e8f0;">Lunch — 1:30 PM</div>
                             <div style="font-size: 9px; color: #94a3b8;">Dal, Rice, Raita, Mango</div>
                             <div style="font-size: 9px; color: #fbbf24; margin-top: 3px;">&#9888; 1 warning</div>
                         </div>
-                        <div style="background: #1e293b; border-radius: 8px; padding: 10px; margin: 5px 0; border: 1px solid #334155;">
+                        <div style="background: #ffffff; border-radius: 8px; padding: 10px; margin: 5px 0; border: 1px solid #334155;">
                             <div style="font-size: 11px; color: #e2e8f0;">Breakfast — 8:00 AM</div>
                             <div style="font-size: 9px; color: #94a3b8;">Oats, Banana, Coffee</div>
                             <div style="font-size: 9px; color: #6ee7b7; margin-top: 3px;">&#10003; All safe</div>
@@ -245,7 +222,7 @@
                                 <span style="font-size: 7px; background: #713f12; color: #fbbf24; padding: 2px 6px; border-radius: 4px; font-weight: 600;">65%</span>
                             </div>
                             <div class="desc">Ayurvedic texts warn against combining curd with mango — may cause skin issues. <strong>Evidence: Traditional</strong></div>
-                            <div style="font-size: 8px; color: #22d3ee; margin-top: 4px;">Source: Charaka Samhita &bull; AI: Partial agreement</div>
+                            <div style="font-size: 8px; color: #0891b2; margin-top: 4px;">Source: Charaka Samhita &bull; AI: Partial agreement</div>
                         </div>
 
                         <div class="alert-card warning">
@@ -307,7 +284,7 @@
                         <div style="background: #7f1d1d; border: 1px solid #f87171; border-radius: 8px; padding: 10px; margin: 8px 0;">
                             <div style="font-size: 11px; color: #fca5a5; font-weight: 600;">&#9888; 1 Conflict Detected</div>
                             <div style="font-size: 9px; color: #fca5a5;">Curd + Mango: May cause discomfort</div>
-                            <div style="font-size: 9px; color: #22d3ee; margin-top: 4px;">Tap for details</div>
+                            <div style="font-size: 9px; color: #0891b2; margin-top: 4px;">Tap for details</div>
                         </div>
 
                         <div style="font-size: 9px; color: #64748b; text-align: center; margin-top: 5px;">4 items detected &bull; Analyzing in real-time</div>
@@ -347,14 +324,14 @@
                         </div>
 
                         <div style="color: #cbd5e1; font-size: 10px; margin: 12px 0 5px;">ALLERGIES</div>
-                        <div style="background: #1e293b; border-radius: 8px; padding: 10px; border: 1px solid #334155;">
+                        <div style="background: #ffffff; border-radius: 8px; padding: 10px; border: 1px solid #334155;">
                             <span class="food-chip danger">Peanuts</span>
                             <span class="food-chip danger">Shellfish</span>
-                            <span style="color: #22d3ee; font-size: 10px; cursor: pointer;"> + Add</span>
+                            <span style="color: #0891b2; font-size: 10px; cursor: pointer;"> + Add</span>
                         </div>
 
                         <div style="color: #cbd5e1; font-size: 10px; margin: 12px 0 5px;">MEDICATIONS</div>
-                        <div style="background: #1e293b; border-radius: 8px; padding: 10px; border: 1px solid #334155;">
+                        <div style="background: #ffffff; border-radius: 8px; padding: 10px; border: 1px solid #334155;">
                             <div style="display: flex; justify-content: space-between; margin: 3px 0;">
                                 <span style="font-size: 10px; color: #e2e8f0;">Atorvastatin 20mg</span>
                                 <span style="font-size: 9px; color: #fbbf24;">3 food conflicts</span>
@@ -363,22 +340,22 @@
                                 <span style="font-size: 10px; color: #e2e8f0;">Metformin 500mg</span>
                                 <span style="font-size: 9px; color: #fbbf24;">1 food conflict</span>
                             </div>
-                            <div style="color: #22d3ee; font-size: 10px; margin-top: 5px;"> + Add Medication</div>
+                            <div style="color: #0891b2; font-size: 10px; margin-top: 5px;"> + Add Medication</div>
                         </div>
 
                         <div style="color: #cbd5e1; font-size: 10px; margin: 12px 0 5px;">CONDITIONS</div>
-                        <div style="background: #1e293b; border-radius: 8px; padding: 10px; border: 1px solid #334155;">
+                        <div style="background: #ffffff; border-radius: 8px; padding: 10px; border: 1px solid #334155;">
                             <span class="food-chip" style="background: #1e3a5f; border-color: #60a5fa; color: #93c5fd;">Diabetes Type 2</span>
-                            <span style="color: #22d3ee; font-size: 10px;"> + Add</span>
+                            <span style="color: #0891b2; font-size: 10px;"> + Add</span>
                         </div>
 
                         <div style="color: #cbd5e1; font-size: 10px; margin: 12px 0 5px;">DIET PREFERENCE</div>
-                        <div style="background: #1e293b; border-radius: 8px; padding: 10px; border: 1px solid #334155;">
+                        <div style="background: #ffffff; border-radius: 8px; padding: 10px; border: 1px solid #334155;">
                             <span style="font-size: 10px; color: #e2e8f0;">Non-Vegetarian</span>
                         </div>
 
                         <div style="color: #cbd5e1; font-size: 10px; margin: 12px 0 5px;">EVIDENCE PREFERENCE</div>
-                        <div style="background: #1e293b; border-radius: 8px; padding: 10px; border: 1px solid #334155; display: flex; gap: 8px;">
+                        <div style="background: #ffffff; border-radius: 8px; padding: 10px; border: 1px solid #334155; display: flex; gap: 8px;">
                             <div style="flex:1; background: #22d3ee; color: #0f172a; text-align: center; padding: 5px; border-radius: 6px; font-size: 9px; font-weight: 600;">Science + Traditional</div>
                             <div style="flex:1; background: #334155; text-align: center; padding: 5px; border-radius: 6px; font-size: 9px; color: #94a3b8;">Science Only</div>
                         </div>
@@ -413,8 +390,8 @@
                             <div class="desc">Grapefruit blocks CYP3A4 enzyme in your liver. Your Atorvastatin concentration can increase 2-15x. Risk of severe muscle damage (rhabdomyolysis) and liver damage.</div>
                         </div>
 
-                        <div class="alert-card" style="border-left-color: #22d3ee;">
-                            <div class="title" style="color: #22d3ee;">What To Do:</div>
+                        <div class="alert-card" style="border-left-color: #0891b2;">
+                            <div class="title" style="color: #0891b2;">What To Do:</div>
                             <div class="desc">
                                 &#10006; Remove grapefruit from your meal<br>
                                 &#10003; Safe alternatives: Orange, Apple, Watermelon<br>
@@ -422,16 +399,16 @@
                             </div>
                         </div>
 
-                        <div style="background: #1e293b; border-radius: 8px; padding: 10px; margin: 8px 0; border: 1px solid #334155;">
+                        <div style="background: #ffffff; border-radius: 8px; padding: 10px; margin: 8px 0; border: 1px solid #334155;">
                             <div style="font-size: 10px; color: #64748b;">SOURCE</div>
-                            <div style="font-size: 10px; color: #22d3ee;">FDA Drug Label — Atorvastatin</div>
+                            <div style="font-size: 10px; color: #0891b2;">FDA Drug Label — Atorvastatin</div>
                             <div style="font-size: 9px; color: #6ee7b7;">Evidence Level: STRONG (Clinical)</div>
                         </div>
 
                         <div class="btn" style="background: #f87171;">Remove Grapefruit</div>
                         <div class="btn secondary">View All Drug Conflicts</div>
 
-                        <div style="background: #1e293b; border-radius: 8px; padding: 8px; margin: 8px 0; text-align: center; border: 1px solid #334155;">
+                        <div style="background: #ffffff; border-radius: 8px; padding: 8px; margin: 8px 0; text-align: center; border: 1px solid #334155;">
                             <div style="font-size: 9px; color: #64748b;">This is not medical advice. Consult your doctor.</div>
                         </div>
                     </div>
@@ -447,7 +424,7 @@
                     <div class="screen">
                         <div style="text-align: center; padding-top: 30px;">
                             <div style="font-size: 50px; margin-bottom: 15px;">&#127858;</div>
-                            <div style="font-size: 20px; color: #22d3ee; font-weight: 700; margin-bottom: 8px;">FoodGuard</div>
+                            <div style="font-size: 20px; color: #0891b2; font-weight: 700; margin-bottom: 8px;">FoodGuard</div>
                             <div style="font-size: 11px; color: #94a3b8; margin-bottom: 25px;">Know what's safe to eat together.</div>
                         </div>
 
@@ -484,7 +461,7 @@
 
                         <div style="margin-top: 20px;">
                             <div class="btn">Get Started</div>
-                            <div style="text-align: center; font-size: 10px; color: #cbd5e1; margin-top: 8px;">Already have an account? <span style="color: #22d3ee;">Sign in</span></div>
+                            <div style="text-align: center; font-size: 10px; color: #cbd5e1; margin-top: 8px;">Already have an account? <span style="color: #0891b2;">Sign in</span></div>
                         </div>
                     </div>
                 </div>
@@ -506,8 +483,8 @@
                 <div style="display: flex; gap: 20px;">
                     <!-- Left nav -->
                     <div style="width: 180px; flex-shrink: 0;">
-                        <div style="font-size: 16px; color: #22d3ee; font-weight: 700; margin-bottom: 20px;">&#127858; FoodGuard</div>
-                        <div style="padding: 8px 12px; background: #334155; border-radius: 6px; margin: 4px 0; font-size: 11px; color: #22d3ee;">Dashboard</div>
+                        <div style="font-size: 16px; color: #0891b2; font-weight: 700; margin-bottom: 20px;">&#127858; FoodGuard</div>
+                        <div style="padding: 8px 12px; background: #334155; border-radius: 6px; margin: 4px 0; font-size: 11px; color: #0891b2;">Dashboard</div>
                         <div style="padding: 8px 12px; margin: 4px 0; font-size: 11px; color: #94a3b8;">Check Meal</div>
                         <div style="padding: 8px 12px; margin: 4px 0; font-size: 11px; color: #94a3b8;">History</div>
                         <div style="padding: 8px 12px; margin: 4px 0; font-size: 11px; color: #94a3b8;">Drug Checker</div>
@@ -522,41 +499,41 @@
 
                         <!-- Stats row -->
                         <div style="display: flex; gap: 12px; margin-bottom: 15px;">
-                            <div style="flex: 1; background: #0f172a; border-radius: 8px; padding: 12px; text-align: center;">
-                                <div style="font-size: 20px; color: #22d3ee; font-weight: 700;">47</div>
+                            <div style="flex: 1; background: #f8fafc; border-radius: 8px; padding: 12px; text-align: center;">
+                                <div style="font-size: 20px; color: #0891b2; font-weight: 700;">47</div>
                                 <div style="font-size: 9px; color: #94a3b8;">Meals Checked</div>
                             </div>
-                            <div style="flex: 1; background: #0f172a; border-radius: 8px; padding: 12px; text-align: center;">
+                            <div style="flex: 1; background: #f8fafc; border-radius: 8px; padding: 12px; text-align: center;">
                                 <div style="font-size: 20px; color: #f87171; font-weight: 700;">3</div>
                                 <div style="font-size: 9px; color: #94a3b8;">Dangers Avoided</div>
                             </div>
-                            <div style="flex: 1; background: #0f172a; border-radius: 8px; padding: 12px; text-align: center;">
+                            <div style="flex: 1; background: #f8fafc; border-radius: 8px; padding: 12px; text-align: center;">
                                 <div style="font-size: 20px; color: #fbbf24; font-weight: 700;">8</div>
                                 <div style="font-size: 9px; color: #94a3b8;">Warnings This Week</div>
                             </div>
-                            <div style="flex: 1; background: #0f172a; border-radius: 8px; padding: 12px; text-align: center;">
+                            <div style="flex: 1; background: #f8fafc; border-radius: 8px; padding: 12px; text-align: center;">
                                 <div style="font-size: 20px; color: #6ee7b7; font-weight: 700;">92%</div>
                                 <div style="font-size: 9px; color: #94a3b8;">Safety Score</div>
                             </div>
                         </div>
 
                         <!-- Quick check -->
-                        <div style="background: #0f172a; border-radius: 8px; padding: 15px; margin-bottom: 15px;">
+                        <div style="background: #f8fafc; border-radius: 8px; padding: 15px; margin-bottom: 15px;">
                             <div style="font-size: 12px; color: #e2e8f0; margin-bottom: 8px;">Quick Meal Check</div>
                             <div style="display: flex; gap: 8px;">
-                                <input type="text" placeholder="Type food items separated by commas..." style="flex: 1; background: #1e293b; border: 1px solid #334155; border-radius: 6px; padding: 8px 12px; color: #e2e8f0; font-size: 11px; outline: none;">
+                                <input type="text" placeholder="Type food items separated by commas..." style="flex: 1; background: #ffffff; border: 1px solid #334155; border-radius: 6px; padding: 8px 12px; color: #e2e8f0; font-size: 11px; outline: none;">
                                 <button style="background: #22d3ee; color: #0f172a; border: none; border-radius: 6px; padding: 8px 16px; font-weight: 600; font-size: 11px; cursor: pointer;">Check Safety</button>
                             </div>
                         </div>
 
                         <!-- Recent meals -->
-                        <div style="background: #0f172a; border-radius: 8px; padding: 15px;">
+                        <div style="background: #f8fafc; border-radius: 8px; padding: 15px;">
                             <div style="font-size: 12px; color: #e2e8f0; margin-bottom: 10px;">Recent Meals</div>
-                            <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1e293b; font-size: 11px;">
+                            <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 11px;">
                                 <span style="color: #cbd5e1;">Dinner — Dal, Rice, Raita, Mango</span>
                                 <span style="color: #fbbf24;">1 Warning</span>
                             </div>
-                            <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1e293b; font-size: 11px;">
+                            <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 11px;">
                                 <span style="color: #cbd5e1;">Lunch — Chicken Biryani, Raita, Salad</span>
                                 <span style="color: #6ee7b7;">All Safe</span>
                             </div>
@@ -572,40 +549,40 @@
 
         <!-- USER FLOW -->
         <h3>5. User Flow Diagram</h3>
-        <div style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 30px; margin: 20px 0; text-align: center;">
+        <div style="background: #ffffff; border: 1px solid #334155; border-radius: 12px; padding: 30px; margin: 20px 0; text-align: center;">
             <svg width="750" height="200" viewBox="0 0 750 200">
-                <rect x="10" y="70" width="100" height="50" rx="8" fill="#1e3a5f" stroke="#22d3ee" stroke-width="1.5"/>
-                <text x="60" y="100" text-anchor="middle" fill="#e2e8f0" font-size="10">Open App</text>
+                <rect x="10" y="70" width="100" height="50" rx="8" fill="#eff6ff" stroke="#0891b2" stroke-width="1.5"/>
+                <text x="60" y="100" text-anchor="middle" fill="#1e293b" font-size="10">Open App</text>
 
-                <line x1="110" y1="95" x2="140" y2="95" stroke="#334155" stroke-width="1.5"/>
+                <line x1="110" y1="95" x2="140" y2="95" stroke="#e2e8f0" stroke-width="1.5"/>
 
-                <rect x="140" y="70" width="100" height="50" rx="8" fill="#1e3a5f" stroke="#22d3ee" stroke-width="1.5"/>
-                <text x="190" y="95" text-anchor="middle" fill="#e2e8f0" font-size="10">Choose Input</text>
+                <rect x="140" y="70" width="100" height="50" rx="8" fill="#eff6ff" stroke="#0891b2" stroke-width="1.5"/>
+                <text x="190" y="95" text-anchor="middle" fill="#1e293b" font-size="10">Choose Input</text>
                 <text x="190" y="108" text-anchor="middle" fill="#64748b" font-size="8">Text/Photo/Voice/Cam</text>
 
-                <line x1="240" y1="95" x2="270" y2="95" stroke="#334155" stroke-width="1.5"/>
+                <line x1="240" y1="95" x2="270" y2="95" stroke="#e2e8f0" stroke-width="1.5"/>
 
-                <rect x="270" y="70" width="100" height="50" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
-                <text x="320" y="95" text-anchor="middle" fill="#e2e8f0" font-size="10">AI Detects</text>
-                <text x="320" y="108" text-anchor="middle" fill="#a7f3d0" font-size="8">Food items</text>
+                <rect x="270" y="70" width="100" height="50" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                <text x="320" y="95" text-anchor="middle" fill="#1e293b" font-size="10">AI Detects</text>
+                <text x="320" y="108" text-anchor="middle" fill="#059669" font-size="8">Food items</text>
 
-                <line x1="370" y1="95" x2="400" y2="95" stroke="#334155" stroke-width="1.5"/>
+                <line x1="370" y1="95" x2="400" y2="95" stroke="#e2e8f0" stroke-width="1.5"/>
 
-                <rect x="400" y="70" width="100" height="50" rx="8" fill="#713f12" stroke="#fbbf24" stroke-width="1.5"/>
-                <text x="450" y="95" text-anchor="middle" fill="#e2e8f0" font-size="10">User Confirms</text>
-                <text x="450" y="108" text-anchor="middle" fill="#fde68a" font-size="8">Edit if needed</text>
+                <rect x="400" y="70" width="100" height="50" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+                <text x="450" y="95" text-anchor="middle" fill="#1e293b" font-size="10">User Confirms</text>
+                <text x="450" y="108" text-anchor="middle" fill="#b45309" font-size="8">Edit if needed</text>
 
-                <line x1="500" y1="95" x2="530" y2="95" stroke="#334155" stroke-width="1.5"/>
+                <line x1="500" y1="95" x2="530" y2="95" stroke="#e2e8f0" stroke-width="1.5"/>
 
-                <rect x="530" y="70" width="100" height="50" rx="8" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
-                <text x="580" y="95" text-anchor="middle" fill="#e2e8f0" font-size="10">Safety Check</text>
-                <text x="580" y="108" text-anchor="middle" fill="#fca5a5" font-size="8">AI engine</text>
+                <rect x="530" y="70" width="100" height="50" rx="8" fill="#fef2f2" stroke="#f87171" stroke-width="1.5"/>
+                <text x="580" y="95" text-anchor="middle" fill="#1e293b" font-size="10">Safety Check</text>
+                <text x="580" y="108" text-anchor="middle" fill="#dc2626" font-size="8">AI engine</text>
 
-                <line x1="630" y1="95" x2="660" y2="95" stroke="#334155" stroke-width="1.5"/>
+                <line x1="630" y1="95" x2="660" y2="95" stroke="#e2e8f0" stroke-width="1.5"/>
 
-                <rect x="660" y="70" width="80" height="50" rx="8" fill="#1e3a5f" stroke="#22d3ee" stroke-width="1.5"/>
-                <text x="700" y="95" text-anchor="middle" fill="#22d3ee" font-size="10">Results</text>
-                <text x="700" y="108" text-anchor="middle" fill="#94a3b8" font-size="8">Alerts + Tips</text>
+                <rect x="660" y="70" width="80" height="50" rx="8" fill="#eff6ff" stroke="#0891b2" stroke-width="1.5"/>
+                <text x="700" y="95" text-anchor="middle" fill="#0891b2" font-size="10">Results</text>
+                <text x="700" y="108" text-anchor="middle" fill="#64748b" font-size="8">Alerts + Tips</text>
             </svg>
         </div>
 

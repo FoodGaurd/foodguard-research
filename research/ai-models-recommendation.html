@@ -4,43 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Model Recommendations — FoodGuard Research</title>
+    <link rel="stylesheet" href="styles.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
-        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; }
-        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
-        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
-        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
-        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
-        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
-        .main { margin-left: 280px; padding: 40px; max-width: 1200px; }
-        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
-        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
-        h4 { color: #fbbf24; margin: 20px 0 10px; }
-        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
-        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
-        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
-        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; vertical-align: top; }
-        a { color: #22d3ee; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
-        .callout.success { border-left-color: #22c55e; }
-        .callout.warning { border-left-color: #f87171; }
-        .callout.info { border-left-color: #60a5fa; }
-        .callout h4 { color: #f1f5f9; margin-bottom: 8px; margin-top: 0; }
-        .callout p { margin: 0; }
-        .diagram { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 30px; margin: 20px 0; text-align: center; overflow-x: auto; }
-        .tech-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin: 15px 0; }
-        .tech-card h4 { color: #22d3ee; margin-bottom: 10px; margin-top: 0; }
-        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 15px; }
-        .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
-        .badge.primary { background: #065f46; color: #6ee7b7; }
-        .badge.secondary { background: #713f12; color: #fbbf24; }
-        .badge.tertiary { background: #3b0764; color: #c084fc; }
-        .badge.danger { background: #7f1d1d; color: #fca5a5; }
-        .badge.info { background: #1e3a5f; color: #60a5fa; }
-        ul, ol { color: #cbd5e1; margin: 10px 0 15px 20px; line-height: 2; }
-        code { background: #334155; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; color: #fbbf24; }
+        /* Page-specific styles */
+        
+        .callout 
+        .callout 
+        .tech-card { background: #ffffff; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin: 15px 0; }
     </style>
 </head>
 <body>
@@ -207,49 +177,49 @@
 
         <div class="diagram">
             <svg width="780" height="400" viewBox="0 0 780 400">
-                <text x="390" y="25" text-anchor="middle" fill="#22d3ee" font-size="15" font-weight="bold">Multi-Model Analysis Pipeline</text>
+                <text x="390" y="25" text-anchor="middle" fill="#0891b2" font-size="15" font-weight="bold">Multi-Model Analysis Pipeline</text>
 
                 <!-- Input -->
-                <rect x="280" y="45" width="220" height="50" rx="10" fill="#1e3a5f" stroke="#22d3ee" stroke-width="2"/>
-                <text x="390" y="68" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="bold">Food Items Identified</text>
-                <text x="390" y="84" text-anchor="middle" fill="#94a3b8" font-size="9">[rice, fish curry, milk, banana]</text>
+                <rect x="280" y="45" width="220" height="50" rx="10" fill="#eff6ff" stroke="#0891b2" stroke-width="2"/>
+                <text x="390" y="68" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="bold">Food Items Identified</text>
+                <text x="390" y="84" text-anchor="middle" fill="#64748b" font-size="9">[rice, fish curry, milk, banana]</text>
 
-                <line x1="390" y1="95" x2="390" y2="115" stroke="#334155" stroke-width="2"/>
+                <line x1="390" y1="95" x2="390" y2="115" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- Parallel split -->
                 <text x="390" y="112" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">PARALLEL</text>
 
-                <line x1="390" y1="120" x2="200" y2="150" stroke="#6ee7b7" stroke-width="2"/>
+                <line x1="390" y1="120" x2="200" y2="150" stroke="#059669" stroke-width="2"/>
                 <line x1="390" y1="120" x2="580" y2="150" stroke="#60a5fa" stroke-width="2"/>
 
                 <!-- Claude -->
-                <rect x="100" y="150" width="200" height="80" rx="10" fill="#065f46" stroke="#6ee7b7" stroke-width="2.5"/>
-                <text x="200" y="175" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="bold">Claude (Primary)</text>
-                <text x="200" y="195" text-anchor="middle" fill="#a7f3d0" font-size="9">Best reasoning for nuanced analysis</text>
-                <text x="200" y="210" text-anchor="middle" fill="#a7f3d0" font-size="9">Structured JSON output with citations</text>
-                <text x="200" y="225" text-anchor="middle" fill="#a7f3d0" font-size="8">Latency: ~2-4s | Cost: $3/$15 per 1M</text>
+                <rect x="100" y="150" width="200" height="80" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+                <text x="200" y="175" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">Claude (Primary)</text>
+                <text x="200" y="195" text-anchor="middle" fill="#059669" font-size="9">Best reasoning for nuanced analysis</text>
+                <text x="200" y="210" text-anchor="middle" fill="#059669" font-size="9">Structured JSON output with citations</text>
+                <text x="200" y="225" text-anchor="middle" fill="#059669" font-size="8">Latency: ~2-4s | Cost: $3/$15 per 1M</text>
 
                 <!-- Gemini -->
-                <rect x="480" y="150" width="200" height="80" rx="10" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2.5"/>
+                <rect x="480" y="150" width="200" height="80" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.5"/>
                 <text x="580" y="175" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="bold">Gemini Flash (Validator)</text>
                 <text x="580" y="195" text-anchor="middle" fill="#93c5fd" font-size="9">Fast, cheap cross-validation</text>
                 <text x="580" y="210" text-anchor="middle" fill="#93c5fd" font-size="9">Independent analysis for comparison</text>
                 <text x="580" y="225" text-anchor="middle" fill="#93c5fd" font-size="8">Latency: ~1-2s | Cost: very low</text>
 
                 <!-- Converge -->
-                <line x1="200" y1="230" x2="390" y2="270" stroke="#6ee7b7" stroke-width="2"/>
+                <line x1="200" y1="230" x2="390" y2="270" stroke="#059669" stroke-width="2"/>
                 <line x1="580" y1="230" x2="390" y2="270" stroke="#60a5fa" stroke-width="2"/>
 
                 <!-- Comparison -->
-                <rect x="250" y="270" width="280" height="60" rx="10" fill="#713f12" stroke="#fbbf24" stroke-width="2"/>
+                <rect x="250" y="270" width="280" height="60" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
                 <text x="390" y="295" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">Agreement Check</text>
-                <text x="390" y="315" text-anchor="middle" fill="#fde68a" font-size="9">Both agree? -> High confidence response</text>
-                <text x="390" y="325" text-anchor="middle" fill="#fde68a" font-size="9">Disagree? -> Flag for review + use Claude</text>
+                <text x="390" y="315" text-anchor="middle" fill="#b45309" font-size="9">Both agree? -> High confidence response</text>
+                <text x="390" y="325" text-anchor="middle" fill="#b45309" font-size="9">Disagree? -> Flag for review + use Claude</text>
 
-                <line x1="390" y1="330" x2="390" y2="355" stroke="#334155" stroke-width="2"/>
+                <line x1="390" y1="330" x2="390" y2="355" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- Output -->
-                <rect x="250" y="355" width="280" height="35" rx="8" fill="#065f46" stroke="#22c55e" stroke-width="2"/>
+                <rect x="250" y="355" width="280" height="35" rx="8" fill="#ecfdf5" stroke="#22c55e" stroke-width="2"/>
                 <text x="390" y="377" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="bold">Verified Response + Confidence Score</text>
             </svg>
         </div>
@@ -477,86 +447,86 @@
 
         <div class="diagram">
             <svg width="780" height="500" viewBox="0 0 780 500">
-                <text x="390" y="25" text-anchor="middle" fill="#22d3ee" font-size="15" font-weight="bold">Complete AI Model Integration Map</text>
+                <text x="390" y="25" text-anchor="middle" fill="#0891b2" font-size="15" font-weight="bold">Complete AI Model Integration Map</text>
 
                 <!-- ON-DEVICE -->
-                <rect x="20" y="45" width="350" height="200" rx="12" fill="none" stroke="#6ee7b7" stroke-width="2"/>
-                <rect x="20" y="45" width="350" height="28" rx="12 12 0 0" fill="#065f46"/>
-                <text x="195" y="64" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold">ON-DEVICE MODELS (No Internet)</text>
+                <rect x="20" y="45" width="350" height="200" rx="12" fill="none" stroke="#059669" stroke-width="2"/>
+                <rect x="20" y="45" width="350" height="28" rx="12 12 0 0" fill="#ecfdf5"/>
+                <text x="195" y="64" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">ON-DEVICE MODELS (No Internet)</text>
 
-                <rect x="40" y="85" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
-                <text x="112" y="105" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">YOLO11</text>
+                <rect x="40" y="85" width="145" height="45" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="112" y="105" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">YOLO11</text>
                 <text x="112" y="120" text-anchor="middle" fill="#64748b" font-size="8">Photo + Camera detection</text>
 
-                <rect x="205" y="85" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
-                <text x="277" y="105" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">Whisper (tiny)</text>
+                <rect x="205" y="85" width="145" height="45" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="277" y="105" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">Whisper (tiny)</text>
                 <text x="277" y="120" text-anchor="middle" fill="#64748b" font-size="8">Voice → Text</text>
 
-                <rect x="40" y="140" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
-                <text x="112" y="160" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">spaCy NER (ONNX)</text>
+                <rect x="40" y="140" width="145" height="45" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="112" y="160" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">spaCy NER (ONNX)</text>
                 <text x="112" y="175" text-anchor="middle" fill="#64748b" font-size="8">Food entity extraction</text>
 
-                <rect x="205" y="140" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
-                <text x="277" y="160" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">Local Rules (top 200)</text>
+                <rect x="205" y="140" width="145" height="45" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="277" y="160" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">Local Rules (top 200)</text>
                 <text x="277" y="175" text-anchor="middle" fill="#64748b" font-size="8">Offline safety checks</text>
 
                 <text x="195" y="215" text-anchor="middle" fill="#64748b" font-size="9">Total on-device: ~100MB (quantized INT8)</text>
 
                 <!-- SERVER -->
-                <rect x="410" y="45" width="350" height="200" rx="12" fill="none" stroke="#fbbf24" stroke-width="2"/>
-                <rect x="410" y="45" width="350" height="28" rx="12 12 0 0" fill="#713f12"/>
+                <rect x="410" y="45" width="350" height="200" rx="12" fill="none" stroke="#b45309" stroke-width="2"/>
+                <rect x="410" y="45" width="350" height="28" rx="12 12 0 0" fill="#fffbeb"/>
                 <text x="585" y="64" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">SERVER MODELS (Internet Required)</text>
 
-                <rect x="430" y="85" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
-                <text x="502" y="105" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">Claude API</text>
+                <rect x="430" y="85" width="145" height="45" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="502" y="105" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">Claude API</text>
                 <text x="502" y="120" text-anchor="middle" fill="#64748b" font-size="8">Food safety analysis</text>
 
-                <rect x="595" y="85" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
+                <rect x="595" y="85" width="145" height="45" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
                 <text x="667" y="105" text-anchor="middle" fill="#60a5fa" font-size="10" font-weight="bold">Gemini Flash</text>
                 <text x="667" y="120" text-anchor="middle" fill="#64748b" font-size="8">Cross-validation</text>
 
-                <rect x="430" y="140" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
+                <rect x="430" y="140" width="145" height="45" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
                 <text x="502" y="160" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">ViT (TorchServe)</text>
                 <text x="502" y="175" text-anchor="middle" fill="#64748b" font-size="8">High-acc classification</text>
 
-                <rect x="595" y="140" width="145" height="45" rx="6" fill="#0f172a" stroke="#334155"/>
+                <rect x="595" y="140" width="145" height="45" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
                 <text x="667" y="160" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">Embeddings</text>
                 <text x="667" y="175" text-anchor="middle" fill="#64748b" font-size="8">Food name matching</text>
 
                 <text x="585" y="215" text-anchor="middle" fill="#64748b" font-size="9">Scales with cloud infrastructure</text>
 
                 <!-- FLOW -->
-                <line x1="195" y1="250" x2="195" y2="280" stroke="#6ee7b7" stroke-width="2"/>
-                <line x1="585" y1="250" x2="585" y2="280" stroke="#fbbf24" stroke-width="2"/>
+                <line x1="195" y1="250" x2="195" y2="280" stroke="#059669" stroke-width="2"/>
+                <line x1="585" y1="250" x2="585" y2="280" stroke="#b45309" stroke-width="2"/>
 
                 <!-- Decision -->
-                <rect x="100" y="280" width="580" height="50" rx="10" fill="#713f12" stroke="#fbbf24" stroke-width="2"/>
+                <rect x="100" y="280" width="580" height="50" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
                 <text x="390" y="302" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">Orchestration Layer (FastAPI Backend)</text>
-                <text x="390" y="320" text-anchor="middle" fill="#fde68a" font-size="9">Routes to on-device or server models based on connectivity + confidence thresholds</text>
+                <text x="390" y="320" text-anchor="middle" fill="#b45309" font-size="9">Routes to on-device or server models based on connectivity + confidence thresholds</text>
 
-                <line x1="390" y1="330" x2="390" y2="355" stroke="#334155" stroke-width="2"/>
+                <line x1="390" y1="330" x2="390" y2="355" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- Cache -->
-                <rect x="200" y="355" width="170" height="45" rx="8" fill="#3b0764" stroke="#c084fc" stroke-width="1.5"/>
-                <text x="285" y="375" text-anchor="middle" fill="#c084fc" font-size="10" font-weight="bold">Knowledge Cache</text>
-                <text x="285" y="390" text-anchor="middle" fill="#e9d5ff" font-size="8">PostgreSQL + Redis</text>
+                <rect x="200" y="355" width="170" height="45" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="285" y="375" text-anchor="middle" fill="#7c3aed" font-size="10" font-weight="bold">Knowledge Cache</text>
+                <text x="285" y="390" text-anchor="middle" fill="#7c3aed" font-size="8">PostgreSQL + Redis</text>
 
-                <rect x="410" y="355" width="170" height="45" rx="8" fill="#065f46" stroke="#22c55e" stroke-width="1.5"/>
+                <rect x="410" y="355" width="170" height="45" rx="8" fill="#ecfdf5" stroke="#22c55e" stroke-width="1.5"/>
                 <text x="495" y="375" text-anchor="middle" fill="#22c55e" font-size="10" font-weight="bold">User Response</text>
-                <text x="495" y="390" text-anchor="middle" fill="#a7f3d0" font-size="8">Alerts + Suggestions</text>
+                <text x="495" y="390" text-anchor="middle" fill="#059669" font-size="8">Alerts + Suggestions</text>
 
                 <!-- Phase labels -->
-                <rect x="20" y="430" width="240" height="50" rx="8" fill="#1e293b" stroke="#6ee7b7" stroke-width="1"/>
-                <text x="140" y="450" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">MVP Models (6)</text>
-                <text x="140" y="468" text-anchor="middle" fill="#94a3b8" font-size="8">YOLO11, ViT, Claude, Gemini, Whisper, spaCy</text>
+                <rect x="20" y="430" width="240" height="50" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1"/>
+                <text x="140" y="450" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">MVP Models (6)</text>
+                <text x="140" y="468" text-anchor="middle" fill="#64748b" font-size="8">YOLO11, ViT, Claude, Gemini, Whisper, spaCy</text>
 
-                <rect x="280" y="430" width="240" height="50" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1"/>
+                <rect x="280" y="430" width="240" height="50" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1"/>
                 <text x="400" y="450" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">V2 Models (+4)</text>
-                <text x="400" y="468" text-anchor="middle" fill="#94a3b8" font-size="8">YOLOv8-seg, ConvNeXt, GPT-4o, Google Vision</text>
+                <text x="400" y="468" text-anchor="middle" fill="#64748b" font-size="8">YOLOv8-seg, ConvNeXt, GPT-4o, Google Vision</text>
 
-                <rect x="540" y="430" width="220" height="50" rx="8" fill="#1e293b" stroke="#c084fc" stroke-width="1"/>
-                <text x="650" y="450" text-anchor="middle" fill="#c084fc" font-size="10" font-weight="bold">V3 Models (+1)</text>
-                <text x="650" y="468" text-anchor="middle" fill="#94a3b8" font-size="8">MobileNetV2 (budget devices)</text>
+                <rect x="540" y="430" width="220" height="50" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1"/>
+                <text x="650" y="450" text-anchor="middle" fill="#7c3aed" font-size="10" font-weight="bold">V3 Models (+1)</text>
+                <text x="650" y="468" text-anchor="middle" fill="#64748b" font-size="8">MobileNetV2 (budget devices)</text>
             </svg>
         </div>
 

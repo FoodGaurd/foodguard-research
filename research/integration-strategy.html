@@ -4,45 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Integration Strategy — FoodGuard Research</title>
+    <link rel="stylesheet" href="styles.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
-        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; }
-        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
-        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
-        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
-        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
-        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
-        .main { margin-left: 280px; padding: 40px; max-width: 1200px; }
-        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
-        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
-        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
-        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
-        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
-        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; vertical-align: top; }
-        a { color: #22d3ee; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
-        .callout.warning { border-left-color: #f87171; }
-        .callout.success { border-left-color: #6ee7b7; }
-        .callout.info { border-left-color: #60a5fa; }
-        .callout h4 { color: #f1f5f9; margin-bottom: 8px; }
-        .callout p { margin: 0; }
-        .diagram { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 30px; margin: 20px 0; text-align: center; overflow-x: auto; }
+        /* Page-specific styles */
 
         /* Settings Page Wireframe */
-        .app-frame { background: #1e293b; border: 1px solid #334155; border-radius: 12px; overflow: hidden; margin: 20px 0; }
-        .app-toolbar { background: #0f172a; padding: 8px 15px; display: flex; gap: 6px; align-items: center; }
+        .callout 
+        .callout 
+        .app-frame { background: #ffffff; border: 1px solid #334155; border-radius: 12px; overflow: hidden; margin: 20px 0; }
+        .app-toolbar { background: #f8fafc; padding: 8px 15px; display: flex; gap: 6px; align-items: center; }
         .app-toolbar .dot { width: 10px; height: 10px; border-radius: 50%; }
         .app-toolbar .dot.r { background: #f87171; }
         .app-toolbar .dot.y { background: #fbbf24; }
         .app-toolbar .dot.g { background: #6ee7b7; }
-        .app-toolbar .url-bar { background: #1e293b; border-radius: 6px; padding: 4px 12px; margin-left: 10px; flex: 1; color: #94a3b8; font-size: 11px; }
+        .app-toolbar .url-bar { background: #ffffff; border-radius: 6px; padding: 4px 12px; margin-left: 10px; flex: 1; color: #94a3b8; font-size: 11px; }
         .app-content { padding: 20px; }
 
         /* Card components */
         .connector-row {
-            background: #0f172a; border: 1px solid #1e293b; border-radius: 10px;
+            background: #f8fafc; border: 1px solid #1e293b; border-radius: 10px;
             padding: 14px 18px; margin: 8px 0; display: flex; align-items: center;
             gap: 15px; transition: border-color 0.2s;
         }
@@ -58,23 +38,16 @@
         .connector-controls { display: flex; align-items: center; gap: 12px; }
 
         /* Toggle switch */
-        .toggle-group { display: flex; border-radius: 6px; overflow: hidden; border: 1px solid #334155; }
+        .toggle-grou
         .toggle-opt {
             padding: 4px 10px; font-size: 9px; font-weight: 600; cursor: pointer;
-            background: #0f172a; color: #64748b; transition: all 0.2s;
+            background: #f8fafc; color: #64748b; transition: all 0.2s;
         }
         .toggle-opt.active-direct { background: #065f46; color: #6ee7b7; }
         .toggle-opt.active-stackone { background: #1e3a5f; color: #60a5fa; }
         .toggle-opt.active-off { background: #334155; color: #94a3b8; }
 
         /* Status badges */
-        .badge { padding: 3px 8px; border-radius: 10px; font-size: 8px; font-weight: 600; }
-        .badge.ok { background: #065f46; color: #6ee7b7; }
-        .badge.error { background: #7f1d1d; color: #fca5a5; }
-        .badge.pending { background: #713f12; color: #fde68a; }
-        .badge.off { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; }
-        .badge.stackone { background: #1e3a5f; color: #60a5fa; }
-        .badge.direct { background: #065f46; color: #6ee7b7; }
 
         /* Buttons */
         .btn { padding: 6px 14px; border-radius: 6px; font-size: 10px; font-weight: 600; border: none; cursor: pointer; }
@@ -84,22 +57,22 @@
         .btn.sm { padding: 3px 8px; font-size: 9px; }
 
         /* Input */
-        .input { background: #1e293b; border: 1px solid #334155; border-radius: 6px; padding: 6px 10px; color: #e2e8f0; font-size: 10px; }
+        .input { background: #ffffff; border: 1px solid #334155; border-radius: 6px; padding: 6px 10px; color: #e2e8f0; font-size: 10px; }
 
         /* Section card */
-        .section-card { background: #0f172a; border-radius: 10px; padding: 18px; margin: 12px 0; }
-        .section-card h5 { font-size: 13px; margin-bottom: 12px; }
+        .section-card { background: #f8fafc; border-radius: 10px; padding: 18px; margin: 12px 0; }
 
         /* Code block */
+        .section-card 
         .code-block {
-            background: #0f172a; border: 1px solid #1e293b; border-radius: 8px;
+            background: #f8fafc; border: 1px solid #1e293b; border-radius: 8px;
             padding: 20px; font-family: 'Fira Code', 'Cascadia Code', monospace;
             font-size: 12px; line-height: 1.8; color: #cbd5e1; overflow-x: auto;
         }
         .code-comment { color: #64748b; }
         .code-keyword { color: #c084fc; }
         .code-string { color: #6ee7b7; }
-        .code-type { color: #22d3ee; }
+        .code-type { color: #0891b2; }
         .code-fn { color: #fbbf24; }
     </style>
 </head>
@@ -173,90 +146,90 @@
 
         <div class="diagram">
             <svg width="800" height="520" viewBox="0 0 800 520">
-                <text x="400" y="25" text-anchor="middle" fill="#22d3ee" font-size="15" font-weight="bold">FoodGuard — Flexible API Integration Architecture</text>
+                <text x="400" y="25" text-anchor="middle" fill="#0891b2" font-size="15" font-weight="bold">FoodGuard — Flexible API Integration Architecture</text>
 
                 <!-- FoodGuard Backend -->
-                <rect x="280" y="45" width="240" height="55" rx="10" fill="#1e3a5f" stroke="#22d3ee" stroke-width="2.5"/>
-                <text x="400" y="70" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="bold">FoodGuard Backend</text>
-                <text x="400" y="87" text-anchor="middle" fill="#94a3b8" font-size="9">Service Layer</text>
+                <rect x="280" y="45" width="240" height="55" rx="10" fill="#eff6ff" stroke="#0891b2" stroke-width="2.5"/>
+                <text x="400" y="70" text-anchor="middle" fill="#0891b2" font-size="13" font-weight="bold">FoodGuard Backend</text>
+                <text x="400" y="87" text-anchor="middle" fill="#64748b" font-size="9">Service Layer</text>
 
                 <!-- API Router -->
-                <line x1="400" y1="100" x2="400" y2="120" stroke="#334155" stroke-width="2"/>
-                <rect x="250" y="120" width="300" height="45" rx="8" fill="#3b0764" stroke="#c084fc" stroke-width="2"/>
-                <text x="400" y="143" text-anchor="middle" fill="#c084fc" font-size="12" font-weight="bold">API Router (Per-Connector Switch)</text>
-                <text x="400" y="157" text-anchor="middle" fill="#e9d5ff" font-size="9">Reads admin settings, routes to Direct or StackOne</text>
+                <line x1="400" y1="100" x2="400" y2="120" stroke="#e2e8f0" stroke-width="2"/>
+                <rect x="250" y="120" width="300" height="45" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+                <text x="400" y="143" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="bold">API Router (Per-Connector Switch)</text>
+                <text x="400" y="157" text-anchor="middle" fill="#7c3aed" font-size="9">Reads admin settings, routes to Direct or StackOne</text>
 
                 <!-- Split into two paths -->
-                <line x1="330" y1="165" x2="180" y2="200" stroke="#6ee7b7" stroke-width="2"/>
+                <line x1="330" y1="165" x2="180" y2="200" stroke="#059669" stroke-width="2"/>
                 <line x1="470" y1="165" x2="620" y2="200" stroke="#60a5fa" stroke-width="2"/>
 
                 <!-- LEFT: Direct APIs (Primary) -->
-                <rect x="30" y="190" width="310" height="310" rx="12" fill="none" stroke="#6ee7b7" stroke-width="2"/>
-                <rect x="30" y="190" width="310" height="30" rx="12 12 0 0" fill="#065f46"/>
-                <text x="185" y="210" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold">DIRECT API (Primary / Default)</text>
+                <rect x="30" y="190" width="310" height="310" rx="12" fill="none" stroke="#059669" stroke-width="2"/>
+                <rect x="30" y="190" width="310" height="30" rx="12 12 0 0" fill="#ecfdf5"/>
+                <text x="185" y="210" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">DIRECT API (Primary / Default)</text>
 
                 <text x="50" y="240" fill="#64748b" font-size="9">Individual credentials per API</text>
 
-                <rect x="50" y="252" width="130" height="38" rx="6" fill="#0f172a" stroke="#334155"/>
-                <text x="115" y="268" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">USDA FoodData</text>
+                <rect x="50" y="252" width="130" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="115" y="268" text-anchor="middle" fill="#059669" font-size="9" font-weight="600">USDA FoodData</text>
                 <text x="115" y="281" text-anchor="middle" fill="#64748b" font-size="7">api_key=***</text>
 
-                <rect x="195" y="252" width="130" height="38" rx="6" fill="#0f172a" stroke="#334155"/>
-                <text x="260" y="268" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">Open Food Facts</text>
+                <rect x="195" y="252" width="130" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="260" y="268" text-anchor="middle" fill="#059669" font-size="9" font-weight="600">Open Food Facts</text>
                 <text x="260" y="281" text-anchor="middle" fill="#64748b" font-size="7">no auth needed</text>
 
-                <rect x="50" y="298" width="130" height="38" rx="6" fill="#0f172a" stroke="#334155"/>
-                <text x="115" y="314" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">OpenAI Whisper</text>
+                <rect x="50" y="298" width="130" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="115" y="314" text-anchor="middle" fill="#059669" font-size="9" font-weight="600">OpenAI Whisper</text>
                 <text x="115" y="327" text-anchor="middle" fill="#64748b" font-size="7">bearer=***</text>
 
-                <rect x="195" y="298" width="130" height="38" rx="6" fill="#0f172a" stroke="#334155"/>
-                <text x="260" y="314" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">Google Vision</text>
+                <rect x="195" y="298" width="130" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="260" y="314" text-anchor="middle" fill="#059669" font-size="9" font-weight="600">Google Vision</text>
                 <text x="260" y="327" text-anchor="middle" fill="#64748b" font-size="7">api_key=AIza***</text>
 
-                <rect x="50" y="344" width="130" height="38" rx="6" fill="#0f172a" stroke="#334155"/>
-                <text x="115" y="360" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">FDA DailyMed</text>
+                <rect x="50" y="344" width="130" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="115" y="360" text-anchor="middle" fill="#059669" font-size="9" font-weight="600">FDA DailyMed</text>
                 <text x="115" y="373" text-anchor="middle" fill="#64748b" font-size="7">public / no auth</text>
 
-                <rect x="195" y="344" width="130" height="38" rx="6" fill="#0f172a" stroke="#334155"/>
-                <text x="260" y="360" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">RxNorm</text>
+                <rect x="195" y="344" width="130" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="260" y="360" text-anchor="middle" fill="#059669" font-size="9" font-weight="600">RxNorm</text>
                 <text x="260" y="373" text-anchor="middle" fill="#64748b" font-size="7">public / no auth</text>
 
                 <!-- Showing 6 direct -->
-                <text x="185" y="410" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="600">6 connectors on Direct</text>
+                <text x="185" y="410" text-anchor="middle" fill="#059669" font-size="10" font-weight="600">6 connectors on Direct</text>
                 <text x="185" y="425" text-anchor="middle" fill="#64748b" font-size="9">Each uses its own credentials</text>
 
                 <!-- Example label -->
-                <rect x="80" y="440" width="200" height="25" rx="5" fill="#065f46" stroke="#6ee7b7" stroke-width="1"/>
-                <text x="180" y="457" text-anchor="middle" fill="#a7f3d0" font-size="9">Full control, no dependency</text>
+                <rect x="80" y="440" width="200" height="25" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+                <text x="180" y="457" text-anchor="middle" fill="#059669" font-size="9">Full control, no dependency</text>
 
                 <!-- RIGHT: StackOne (Alternative) -->
                 <rect x="460" y="190" width="310" height="310" rx="12" fill="none" stroke="#60a5fa" stroke-width="2"/>
-                <rect x="460" y="190" width="310" height="30" rx="12 12 0 0" fill="#1e3a5f"/>
+                <rect x="460" y="190" width="310" height="30" rx="12 12 0 0" fill="#eff6ff"/>
                 <text x="615" y="210" text-anchor="middle" fill="#60a5fa" font-size="12" font-weight="bold">STACKONE (Alternative / Optional)</text>
 
                 <text x="480" y="240" fill="#64748b" font-size="9">Single StackOne API Key for selected connectors</text>
 
                 <!-- StackOne Hub -->
-                <rect x="510" y="252" width="210" height="45" rx="8" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
+                <rect x="510" y="252" width="210" height="45" rx="8" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.5"/>
                 <text x="615" y="272" text-anchor="middle" fill="#60a5fa" font-size="11" font-weight="bold">StackOne API Gateway</text>
                 <text x="615" y="287" text-anchor="middle" fill="#64748b" font-size="8">key: api_key_***</text>
 
                 <!-- StackOne connectors -->
                 <line x1="615" y1="297" x2="615" y2="310" stroke="#60a5fa" stroke-width="1"/>
 
-                <rect x="480" y="312" width="130" height="38" rx="6" fill="#0f172a" stroke="#334155"/>
+                <rect x="480" y="312" width="130" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
                 <text x="545" y="328" text-anchor="middle" fill="#93c5fd" font-size="9" font-weight="600">FatSecret</text>
                 <text x="545" y="341" text-anchor="middle" fill="#64748b" font-size="7">via StackOne connector</text>
 
-                <rect x="625" y="312" width="130" height="38" rx="6" fill="#0f172a" stroke="#334155"/>
+                <rect x="625" y="312" width="130" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
                 <text x="690" y="328" text-anchor="middle" fill="#93c5fd" font-size="9" font-weight="600">OpenFDA</text>
                 <text x="690" y="341" text-anchor="middle" fill="#64748b" font-size="7">via StackOne connector</text>
 
-                <rect x="480" y="358" width="130" height="38" rx="6" fill="#0f172a" stroke="#334155"/>
+                <rect x="480" y="358" width="130" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
                 <text x="545" y="374" text-anchor="middle" fill="#93c5fd" font-size="9" font-weight="600">Nutritics</text>
                 <text x="545" y="387" text-anchor="middle" fill="#64748b" font-size="7">via StackOne connector</text>
 
-                <rect x="625" y="358" width="130" height="38" rx="6" fill="#0f172a" stroke="#334155"/>
+                <rect x="625" y="358" width="130" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
                 <text x="690" y="374" text-anchor="middle" fill="#93c5fd" font-size="9" font-weight="600">Google Translate</text>
                 <text x="690" y="387" text-anchor="middle" fill="#64748b" font-size="7">via StackOne connector</text>
 
@@ -264,7 +237,7 @@
                 <text x="615" y="425" text-anchor="middle" fill="#60a5fa" font-size="10" font-weight="600">4 connectors on StackOne</text>
                 <text x="615" y="440" text-anchor="middle" fill="#64748b" font-size="9">Managed via StackOne dashboard</text>
 
-                <rect x="510" y="455" width="200" height="25" rx="5" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1"/>
+                <rect x="510" y="455" width="200" height="25" rx="5" fill="#eff6ff" stroke="#60a5fa" stroke-width="1"/>
                 <text x="610" y="472" text-anchor="middle" fill="#93c5fd" font-size="9">Centralized, one API key</text>
             </svg>
         </div>
@@ -441,10 +414,10 @@
                 <div style="display: flex; gap: 20px;">
                     <!-- Sidebar Nav -->
                     <div style="width: 180px; flex-shrink: 0;">
-                        <div style="font-size: 15px; color: #22d3ee; font-weight: 700; margin-bottom: 18px;">&#128736; Settings</div>
+                        <div style="font-size: 15px; color: #0891b2; font-weight: 700; margin-bottom: 18px;">&#128736; Settings</div>
                         <div style="padding: 8px 12px; margin: 3px 0; font-size: 11px; color: #94a3b8; border-radius: 6px;">General</div>
                         <div style="padding: 8px 12px; margin: 3px 0; font-size: 11px; color: #94a3b8; border-radius: 6px;">Profile</div>
-                        <div style="padding: 8px 12px; margin: 3px 0; font-size: 11px; background: #334155; color: #22d3ee; border-radius: 6px;">&#128268; API Integrations</div>
+                        <div style="padding: 8px 12px; margin: 3px 0; font-size: 11px; background: #334155; color: #0891b2; border-radius: 6px;">&#128268; API Integrations</div>
                         <div style="padding: 8px 12px; margin: 3px 0; font-size: 11px; color: #94a3b8; border-radius: 6px;">Notifications</div>
                         <div style="padding: 8px 12px; margin: 3px 0; font-size: 11px; color: #94a3b8; border-radius: 6px;">Billing</div>
                         <div style="padding: 8px 12px; margin: 3px 0; font-size: 11px; color: #94a3b8; border-radius: 6px;">Team</div>
@@ -465,19 +438,19 @@
 
                         <!-- Summary bar -->
                         <div style="display: flex; gap: 12px; margin-bottom: 18px;">
-                            <div style="flex:1; background: #0f172a; border-radius: 8px; padding: 12px; text-align: center; border: 1px solid #065f46;">
+                            <div style="flex:1; background: #f8fafc; border-radius: 8px; padding: 12px; text-align: center; border: 1px solid #065f46;">
                                 <div style="font-size: 22px; color: #6ee7b7; font-weight: 700;">8</div>
                                 <div style="font-size: 9px; color: #6ee7b7;">Direct Active</div>
                             </div>
-                            <div style="flex:1; background: #0f172a; border-radius: 8px; padding: 12px; text-align: center; border: 1px solid #1e3a5f;">
+                            <div style="flex:1; background: #f8fafc; border-radius: 8px; padding: 12px; text-align: center; border: 1px solid #1e3a5f;">
                                 <div style="font-size: 22px; color: #60a5fa; font-weight: 700;">3</div>
                                 <div style="font-size: 9px; color: #60a5fa;">StackOne Active</div>
                             </div>
-                            <div style="flex:1; background: #0f172a; border-radius: 8px; padding: 12px; text-align: center; border: 1px solid #334155;">
+                            <div style="flex:1; background: #f8fafc; border-radius: 8px; padding: 12px; text-align: center; border: 1px solid #334155;">
                                 <div style="font-size: 22px; color: #cbd5e1; font-weight: 700;">0</div>
                                 <div style="font-size: 9px; color: #cbd5e1;">Disabled</div>
                             </div>
-                            <div style="flex:1; background: #0f172a; border-radius: 8px; padding: 12px; text-align: center; border: 1px solid #334155;">
+                            <div style="flex:1; background: #f8fafc; border-radius: 8px; padding: 12px; text-align: center; border: 1px solid #334155;">
                                 <div style="font-size: 22px; color: #f87171; font-weight: 700;">1</div>
                                 <div style="font-size: 9px; color: #f87171;">Error</div>
                             </div>
@@ -749,13 +722,13 @@
 
                         <div class="section-card" style="border: 1px solid #334155;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                                <h5 style="color: #22d3ee; margin: 0;">USDA FoodData Central — Configuration</h5>
+                                <h5 style="color: #0891b2; margin: 0;">USDA FoodData Central — Configuration</h5>
                                 <button class="btn sm danger">&#10006; Close</button>
                             </div>
 
                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                                 <!-- Direct Config -->
-                                <div style="background: #1e293b; border-radius: 8px; padding: 12px; border: 1px solid #065f46;">
+                                <div style="background: #ffffff; border-radius: 8px; padding: 12px; border: 1px solid #065f46;">
                                     <div style="font-size: 11px; color: #6ee7b7; font-weight: 600; margin-bottom: 8px;">Direct API Configuration</div>
                                     <div style="margin: 6px 0;">
                                         <div style="font-size: 9px; color: #64748b;">API Key</div>
@@ -779,7 +752,7 @@
                                 </div>
 
                                 <!-- StackOne Config -->
-                                <div style="background: #1e293b; border-radius: 8px; padding: 12px; border: 1px solid #334155;">
+                                <div style="background: #ffffff; border-radius: 8px; padding: 12px; border: 1px solid #334155;">
                                     <div style="font-size: 11px; color: #60a5fa; font-weight: 600; margin-bottom: 8px;">StackOne Connector Config</div>
                                     <div style="margin: 6px 0;">
                                         <div style="font-size: 9px; color: #64748b;">Connector Slug</div>
@@ -800,7 +773,7 @@
                             </div>
 
                             <!-- Health / Logs -->
-                            <div style="margin-top: 12px; background: #1e293b; border-radius: 8px; padding: 12px;">
+                            <div style="margin-top: 12px; background: #ffffff; border-radius: 8px; padding: 12px;">
                                 <div style="font-size: 10px; color: #94a3b8; font-weight: 600; margin-bottom: 6px;">Recent Activity</div>
                                 <div style="font-size: 9px; color: #64748b; line-height: 1.8;">
                                     <div><span style="color: #6ee7b7;">&#10003;</span> 2 min ago — search_foods("chicken") — Direct — 234ms — 200 OK</div>
@@ -815,30 +788,30 @@
                         <div class="section-card" style="margin-top: 20px; border: 1px solid #334155;">
                             <h5 style="color: #e2e8f0; margin-bottom: 12px; font-size: 13px;">&#9881; Global Settings</h5>
 
-                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #1e293b;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9;">
                                 <div>
                                     <div style="font-size: 11px; color: #cbd5e1;">Default mode for new connectors</div>
                                     <div style="font-size: 9px; color: #64748b;">Applied when adding a new connector</div>
                                 </div>
-                                <select style="background: #1e293b; border: 1px solid #334155; border-radius: 4px; color: #6ee7b7; font-size: 10px; padding: 4px 8px;">
+                                <select style="background: #ffffff; border: 1px solid #334155; border-radius: 4px; color: #6ee7b7; font-size: 10px; padding: 4px 8px;">
                                     <option selected>Direct (recommended)</option>
                                     <option>StackOne</option>
                                 </select>
                             </div>
 
-                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #1e293b;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9;">
                                 <div>
                                     <div style="font-size: 11px; color: #cbd5e1;">Health check interval</div>
                                     <div style="font-size: 9px; color: #64748b;">Auto-verify all connections periodically</div>
                                 </div>
-                                <select style="background: #1e293b; border: 1px solid #334155; border-radius: 4px; color: #e2e8f0; font-size: 10px; padding: 4px 8px;">
+                                <select style="background: #ffffff; border: 1px solid #334155; border-radius: 4px; color: #e2e8f0; font-size: 10px; padding: 4px 8px;">
                                     <option>Every 5 minutes</option>
                                     <option selected>Every 15 minutes</option>
                                     <option>Every hour</option>
                                 </select>
                             </div>
 
-                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #1e293b;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9;">
                                 <div>
                                     <div style="font-size: 11px; color: #cbd5e1;">API call logging</div>
                                     <div style="font-size: 9px; color: #64748b;">Store call logs for debugging (last 7 days)</div>

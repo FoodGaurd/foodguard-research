@@ -4,36 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Market & Competitors — FoodGuard Research</title>
+    <link rel="stylesheet" href="styles.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
-        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; }
-        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
-        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
-        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
-        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
-        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
-        .main { margin-left: 280px; padding: 40px; max-width: 1100px; }
-        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
-        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
-        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
-        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
-        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
-        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; }
-        .market-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin: 15px 0; }
-        .market-card h4 { color: #22d3ee; margin-bottom: 10px; }
+        /* Page-specific styles */
+        .market-card { background: #ffffff; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin: 15px 0; }
+        .market-card 
         .key-stat { display: flex; gap: 20px; flex-wrap: wrap; margin: 20px 0; }
-        .stat-box { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 20px; flex: 1; min-width: 200px; text-align: center; }
-        .stat-box .num { font-size: 1.8rem; font-weight: 700; color: #22d3ee; }
+        .stat-box { background: #ffffff; border: 1px solid #334155; border-radius: 10px; padding: 20px; flex: 1; min-width: 200px; text-align: center; }
+        .stat-box .num { font-size: 1.8rem; font-weight: 700; color: #0891b2; }
         .stat-box .label { font-size: 0.8rem; color: #94a3b8; margin-top: 5px; }
-        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
-        .callout h4 { color: #f1f5f9; margin-bottom: 8px; }
+        
+        .callout 
         .yes { color: #6ee7b7; }
         .no { color: #f87171; }
-        .partial { color: #fbbf24; }
 
         /* Competitor comparison diagram */
-        .diagram { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 30px; margin: 20px 0; }
     </style>
 </head>
 <body>
@@ -106,9 +91,9 @@
                 </tbody>
             </table>
             <p style="color: #94a3b8; font-size: 0.85rem; margin-top: 10px;">
-                Sources: <a href="https://www.grandviewresearch.com/industry-analysis/diet-nutrition-apps-market-report" target="_blank" style="color: #22d3ee;">Grand View Research</a>,
-                <a href="https://www.verifiedmarketreports.com/product/food-safety-software-market/" target="_blank" style="color: #22d3ee;">Verified Market Reports</a>,
-                <a href="https://www.businessresearchinsights.com/market-reports/nutrition-apps-market-113878" target="_blank" style="color: #22d3ee;">Business Research Insights</a>
+                Sources: <a href="https://www.grandviewresearch.com/industry-analysis/diet-nutrition-apps-market-report" target="_blank" style="color: #0891b2;">Grand View Research</a>,
+                <a href="https://www.verifiedmarketreports.com/product/food-safety-software-market/" target="_blank" style="color: #0891b2;">Verified Market Reports</a>,
+                <a href="https://www.businessresearchinsights.com/market-reports/nutrition-apps-market-113878" target="_blank" style="color: #0891b2;">Business Research Insights</a>
             </p>
         </div>
 
@@ -125,7 +110,7 @@
                     <th>Zoe</th>
                     <th>HealthifyMe</th>
                     <th>Noom</th>
-                    <th style="color: #22d3ee;">FoodGuard (Ours)</th>
+                    <th style="color: #0891b2;">FoodGuard (Ours)</th>
                 </tr>
             </thead>
             <tbody>
@@ -214,8 +199,8 @@
         <div class="diagram">
             <svg width="750" height="350" viewBox="0 0 750 350">
                 <!-- Axes -->
-                <line x1="80" y1="300" x2="720" y2="300" stroke="#334155" stroke-width="2"/>
-                <line x1="80" y1="50" x2="80" y2="300" stroke="#334155" stroke-width="2"/>
+                <line x1="80" y1="300" x2="720" y2="300" stroke="#e2e8f0" stroke-width="2"/>
+                <line x1="80" y1="50" x2="80" y2="300" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- Y axis labels -->
                 <text x="30" y="300" fill="#64748b" font-size="10">Low</text>
@@ -223,20 +208,20 @@
                 <text x="30" y="60" fill="#64748b" font-size="10">High</text>
 
                 <!-- X axis labels -->
-                <text x="110" y="330" fill="#94a3b8" font-size="9" text-anchor="middle">Calorie</text>
-                <text x="110" y="342" fill="#94a3b8" font-size="9" text-anchor="middle">Track</text>
-                <text x="200" y="330" fill="#94a3b8" font-size="9" text-anchor="middle">Combo</text>
-                <text x="200" y="342" fill="#94a3b8" font-size="9" text-anchor="middle">Safety</text>
-                <text x="290" y="330" fill="#94a3b8" font-size="9" text-anchor="middle">Drug</text>
-                <text x="290" y="342" fill="#94a3b8" font-size="9" text-anchor="middle">Interact</text>
-                <text x="380" y="330" fill="#94a3b8" font-size="9" text-anchor="middle">Live</text>
-                <text x="380" y="342" fill="#94a3b8" font-size="9" text-anchor="middle">Camera</text>
-                <text x="470" y="330" fill="#94a3b8" font-size="9" text-anchor="middle">Voice</text>
-                <text x="470" y="342" fill="#94a3b8" font-size="9" text-anchor="middle">Input</text>
-                <text x="560" y="330" fill="#94a3b8" font-size="9" text-anchor="middle">Evidence</text>
-                <text x="560" y="342" fill="#94a3b8" font-size="9" text-anchor="middle">Sources</text>
-                <text x="650" y="330" fill="#94a3b8" font-size="9" text-anchor="middle">Offline</text>
-                <text x="650" y="342" fill="#94a3b8" font-size="9" text-anchor="middle">Mode</text>
+                <text x="110" y="330" fill="#64748b" font-size="9" text-anchor="middle">Calorie</text>
+                <text x="110" y="342" fill="#64748b" font-size="9" text-anchor="middle">Track</text>
+                <text x="200" y="330" fill="#64748b" font-size="9" text-anchor="middle">Combo</text>
+                <text x="200" y="342" fill="#64748b" font-size="9" text-anchor="middle">Safety</text>
+                <text x="290" y="330" fill="#64748b" font-size="9" text-anchor="middle">Drug</text>
+                <text x="290" y="342" fill="#64748b" font-size="9" text-anchor="middle">Interact</text>
+                <text x="380" y="330" fill="#64748b" font-size="9" text-anchor="middle">Live</text>
+                <text x="380" y="342" fill="#64748b" font-size="9" text-anchor="middle">Camera</text>
+                <text x="470" y="330" fill="#64748b" font-size="9" text-anchor="middle">Voice</text>
+                <text x="470" y="342" fill="#64748b" font-size="9" text-anchor="middle">Input</text>
+                <text x="560" y="330" fill="#64748b" font-size="9" text-anchor="middle">Evidence</text>
+                <text x="560" y="342" fill="#64748b" font-size="9" text-anchor="middle">Sources</text>
+                <text x="650" y="330" fill="#64748b" font-size="9" text-anchor="middle">Offline</text>
+                <text x="650" y="342" fill="#64748b" font-size="9" text-anchor="middle">Mode</text>
 
                 <!-- Competitors line (avg) - gray -->
                 <polyline points="110,100 200,290 290,290 380,280 470,290 560,220 650,260"
@@ -244,7 +229,7 @@
 
                 <!-- FoodGuard line - cyan -->
                 <polyline points="110,180 200,60 290,60 380,60 470,60 560,70 650,80"
-                    fill="none" stroke="#22d3ee" stroke-width="3"/>
+                    fill="none" stroke="#0891b2" stroke-width="3"/>
 
                 <!-- Dots - Competitors -->
                 <circle cx="110" cy="100" r="4" fill="#64748b"/>
@@ -256,17 +241,17 @@
                 <circle cx="650" cy="260" r="4" fill="#64748b"/>
 
                 <!-- Dots - FoodGuard -->
-                <circle cx="110" cy="180" r="5" fill="#22d3ee"/>
-                <circle cx="200" cy="60" r="5" fill="#22d3ee"/>
-                <circle cx="290" cy="60" r="5" fill="#22d3ee"/>
-                <circle cx="380" cy="60" r="5" fill="#22d3ee"/>
-                <circle cx="470" cy="60" r="5" fill="#22d3ee"/>
-                <circle cx="560" cy="70" r="5" fill="#22d3ee"/>
-                <circle cx="650" cy="80" r="5" fill="#22d3ee"/>
+                <circle cx="110" cy="180" r="5" fill="#0891b2"/>
+                <circle cx="200" cy="60" r="5" fill="#0891b2"/>
+                <circle cx="290" cy="60" r="5" fill="#0891b2"/>
+                <circle cx="380" cy="60" r="5" fill="#0891b2"/>
+                <circle cx="470" cy="60" r="5" fill="#0891b2"/>
+                <circle cx="560" cy="70" r="5" fill="#0891b2"/>
+                <circle cx="650" cy="80" r="5" fill="#0891b2"/>
 
                 <!-- Legend -->
-                <line x1="420" y1="20" x2="450" y2="20" stroke="#22d3ee" stroke-width="3"/>
-                <text x="455" y="24" fill="#22d3ee" font-size="11">FoodGuard</text>
+                <line x1="420" y1="20" x2="450" y2="20" stroke="#0891b2" stroke-width="3"/>
+                <text x="455" y="24" fill="#0891b2" font-size="11">FoodGuard</text>
                 <line x1="540" y1="20" x2="570" y2="20" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5"/>
                 <text x="575" y="24" fill="#64748b" font-size="11">Competitors (avg)</text>
             </svg>
@@ -307,40 +292,40 @@
         <div class="diagram">
             <svg width="700" height="320" viewBox="0 0 700 320">
                 <!-- Segment boxes -->
-                <rect x="20" y="20" width="200" height="130" rx="10" fill="#1e3a5f" stroke="#22d3ee" stroke-width="1.5"/>
-                <text x="120" y="50" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="bold">Health-Conscious</text>
-                <text x="120" y="75" text-anchor="middle" fill="#94a3b8" font-size="10">Ages 25-45</text>
-                <text x="120" y="95" text-anchor="middle" fill="#94a3b8" font-size="10">Already use nutrition apps</text>
-                <text x="120" y="115" text-anchor="middle" fill="#94a3b8" font-size="10">Want safety + nutrition</text>
-                <text x="120" y="135" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">~800M globally</text>
+                <rect x="20" y="20" width="200" height="130" rx="10" fill="#eff6ff" stroke="#0891b2" stroke-width="1.5"/>
+                <text x="120" y="50" text-anchor="middle" fill="#0891b2" font-size="13" font-weight="bold">Health-Conscious</text>
+                <text x="120" y="75" text-anchor="middle" fill="#64748b" font-size="10">Ages 25-45</text>
+                <text x="120" y="95" text-anchor="middle" fill="#64748b" font-size="10">Already use nutrition apps</text>
+                <text x="120" y="115" text-anchor="middle" fill="#64748b" font-size="10">Want safety + nutrition</text>
+                <text x="120" y="135" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">~800M globally</text>
 
-                <rect x="250" y="20" width="200" height="130" rx="10" fill="#1e3a5f" stroke="#fbbf24" stroke-width="1.5"/>
+                <rect x="250" y="20" width="200" height="130" rx="10" fill="#eff6ff" stroke="#b45309" stroke-width="1.5"/>
                 <text x="350" y="50" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="bold">Parents</text>
-                <text x="350" y="75" text-anchor="middle" fill="#94a3b8" font-size="10">Ages 28-45</text>
-                <text x="350" y="95" text-anchor="middle" fill="#94a3b8" font-size="10">Worried about kids' food</text>
-                <text x="350" y="115" text-anchor="middle" fill="#94a3b8" font-size="10">Allergies, baby food safety</text>
-                <text x="350" y="135" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">~500M globally</text>
+                <text x="350" y="75" text-anchor="middle" fill="#64748b" font-size="10">Ages 28-45</text>
+                <text x="350" y="95" text-anchor="middle" fill="#64748b" font-size="10">Worried about kids' food</text>
+                <text x="350" y="115" text-anchor="middle" fill="#64748b" font-size="10">Allergies, baby food safety</text>
+                <text x="350" y="135" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">~500M globally</text>
 
-                <rect x="480" y="20" width="200" height="130" rx="10" fill="#1e3a5f" stroke="#f87171" stroke-width="1.5"/>
+                <rect x="480" y="20" width="200" height="130" rx="10" fill="#eff6ff" stroke="#f87171" stroke-width="1.5"/>
                 <text x="580" y="50" text-anchor="middle" fill="#f87171" font-size="13" font-weight="bold">Medication Users</text>
-                <text x="580" y="75" text-anchor="middle" fill="#94a3b8" font-size="10">Ages 40+</text>
-                <text x="580" y="95" text-anchor="middle" fill="#94a3b8" font-size="10">On daily medication</text>
-                <text x="580" y="115" text-anchor="middle" fill="#94a3b8" font-size="10">Need drug-food checks</text>
-                <text x="580" y="135" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">~2B globally</text>
+                <text x="580" y="75" text-anchor="middle" fill="#64748b" font-size="10">Ages 40+</text>
+                <text x="580" y="95" text-anchor="middle" fill="#64748b" font-size="10">On daily medication</text>
+                <text x="580" y="115" text-anchor="middle" fill="#64748b" font-size="10">Need drug-food checks</text>
+                <text x="580" y="135" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">~2B globally</text>
 
-                <rect x="130" y="180" width="200" height="130" rx="10" fill="#1e3a5f" stroke="#c084fc" stroke-width="1.5"/>
-                <text x="230" y="210" text-anchor="middle" fill="#c084fc" font-size="13" font-weight="bold">Pregnant Women</text>
-                <text x="230" y="235" text-anchor="middle" fill="#94a3b8" font-size="10">Hyper-aware of food safety</text>
-                <text x="230" y="255" text-anchor="middle" fill="#94a3b8" font-size="10">Mercury, listeria concerns</text>
-                <text x="230" y="275" text-anchor="middle" fill="#94a3b8" font-size="10">High engagement</text>
-                <text x="230" y="295" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">~140M/year</text>
+                <rect x="130" y="180" width="200" height="130" rx="10" fill="#eff6ff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="230" y="210" text-anchor="middle" fill="#7c3aed" font-size="13" font-weight="bold">Pregnant Women</text>
+                <text x="230" y="235" text-anchor="middle" fill="#64748b" font-size="10">Hyper-aware of food safety</text>
+                <text x="230" y="255" text-anchor="middle" fill="#64748b" font-size="10">Mercury, listeria concerns</text>
+                <text x="230" y="275" text-anchor="middle" fill="#64748b" font-size="10">High engagement</text>
+                <text x="230" y="295" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">~140M/year</text>
 
-                <rect x="370" y="180" width="200" height="130" rx="10" fill="#1e3a5f" stroke="#fb923c" stroke-width="1.5"/>
+                <rect x="370" y="180" width="200" height="130" rx="10" fill="#eff6ff" stroke="#fb923c" stroke-width="1.5"/>
                 <text x="470" y="210" text-anchor="middle" fill="#fb923c" font-size="13" font-weight="bold">Allergy Sufferers</text>
-                <text x="470" y="235" text-anchor="middle" fill="#94a3b8" font-size="10">All ages</text>
-                <text x="470" y="255" text-anchor="middle" fill="#94a3b8" font-size="10">Cross-reactivity fear</text>
-                <text x="470" y="275" text-anchor="middle" fill="#94a3b8" font-size="10">Life-threatening stakes</text>
-                <text x="470" y="295" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">~520M globally</text>
+                <text x="470" y="235" text-anchor="middle" fill="#64748b" font-size="10">All ages</text>
+                <text x="470" y="255" text-anchor="middle" fill="#64748b" font-size="10">Cross-reactivity fear</text>
+                <text x="470" y="275" text-anchor="middle" fill="#64748b" font-size="10">Life-threatening stakes</text>
+                <text x="470" y="295" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">~520M globally</text>
             </svg>
         </div>
 

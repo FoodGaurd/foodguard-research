@@ -4,35 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expanded Vision — FoodGuard Research</title>
+    <link rel="stylesheet" href="styles.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
-        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; }
-        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
-        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
-        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
-        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
-        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
-        .main { margin-left: 280px; padding: 40px; max-width: 1100px; }
-        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
-        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
-        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
-        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
-        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
-        td { padding: 12px 15px; border-bottom: 1px solid #1e293b; font-size: 0.9rem; color: #cbd5e1; vertical-align: top; }
-        a { color: #22d3ee; text-decoration: none; }
-        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
-        .callout.success { border-left-color: #22c55e; }
-        .callout h4 { color: #f1f5f9; margin-bottom: 8px; }
-        .diagram { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 30px; margin: 20px 0; }
+        /* Page-specific styles */
+        
+        .callout 
         .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 20px 0; }
-        .feature-box { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
-        .feature-box h4 { color: #22c55e; font-size: 1rem; margin-bottom: 8px; }
+        .feature-box { background: #ffffff; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+        .feature-box 
         .feature-box .phase { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; margin-bottom: 8px; }
-        .feature-box .phase.mvp { background: #065f46; color: #6ee7b7; }
+        .feature-box .phase.mv
         .feature-box .phase.v2 { background: #713f12; color: #fbbf24; }
         .feature-box .phase.v3 { background: #3b0764; color: #c084fc; }
-        .feature-box p { font-size: 0.85rem; margin: 0; }
+        .feature-box 
         .feature-box ul { color: #94a3b8; font-size: 0.85rem; margin: 8px 0 0 16px; line-height: 1.8; }
     </style>
 </head>
@@ -94,67 +78,67 @@
 
         <div class="diagram">
             <svg width="750" height="360" viewBox="0 0 750 360">
-                <text x="375" y="22" text-anchor="middle" fill="#22d3ee" font-size="14" font-weight="bold">AI-First Query Flow (with Re-Verification)</text>
+                <text x="375" y="22" text-anchor="middle" fill="#0891b2" font-size="14" font-weight="bold">AI-First Query Flow (with Re-Verification)</text>
 
                 <!-- Step 1: User -->
-                <rect x="10" y="50" width="100" height="50" rx="8" fill="#1e3a5f" stroke="#22c55e" stroke-width="2"/>
-                <text x="60" y="72" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="bold">1. User Asks</text>
-                <text x="60" y="88" text-anchor="middle" fill="#94a3b8" font-size="8">"egg + milk?"</text>
+                <rect x="10" y="50" width="100" height="50" rx="8" fill="#eff6ff" stroke="#22c55e" stroke-width="2"/>
+                <text x="60" y="72" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="bold">1. User Asks</text>
+                <text x="60" y="88" text-anchor="middle" fill="#64748b" font-size="8">"egg + milk?"</text>
 
                 <text x="120" y="78" fill="#64748b" font-size="14">&rarr;</text>
 
                 <!-- Step 2: AI First Call -->
-                <rect x="135" y="42" width="130" height="65" rx="8" fill="#065f46" stroke="#22c55e" stroke-width="2"/>
-                <text x="200" y="64" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="bold">2. AI Analyzes</text>
-                <text x="200" y="80" text-anchor="middle" fill="#a7f3d0" font-size="8">Claude / Gemini / GPT</text>
-                <text x="200" y="94" text-anchor="middle" fill="#a7f3d0" font-size="8">Gets fresh response</text>
+                <rect x="135" y="42" width="130" height="65" rx="8" fill="#ecfdf5" stroke="#22c55e" stroke-width="2"/>
+                <text x="200" y="64" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="bold">2. AI Analyzes</text>
+                <text x="200" y="80" text-anchor="middle" fill="#059669" font-size="8">Claude / Gemini / GPT</text>
+                <text x="200" y="94" text-anchor="middle" fill="#059669" font-size="8">Gets fresh response</text>
 
                 <text x="275" y="78" fill="#64748b" font-size="14">&rarr;</text>
 
                 <!-- Step 3: Check DB -->
-                <rect x="290" y="42" width="120" height="65" rx="8" fill="#3b0764" stroke="#c084fc" stroke-width="2"/>
-                <text x="350" y="64" text-anchor="middle" fill="#c084fc" font-size="10" font-weight="bold">3. Check DB</text>
-                <text x="350" y="80" text-anchor="middle" fill="#e9d5ff" font-size="8">Prior results exist?</text>
-                <text x="350" y="94" text-anchor="middle" fill="#e9d5ff" font-size="8">Fetch if yes</text>
+                <rect x="290" y="42" width="120" height="65" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+                <text x="350" y="64" text-anchor="middle" fill="#7c3aed" font-size="10" font-weight="bold">3. Check DB</text>
+                <text x="350" y="80" text-anchor="middle" fill="#7c3aed" font-size="8">Prior results exist?</text>
+                <text x="350" y="94" text-anchor="middle" fill="#7c3aed" font-size="8">Fetch if yes</text>
 
                 <!-- Branch: Prior exists -->
-                <line x1="350" y1="107" x2="350" y2="135" stroke="#fbbf24" stroke-width="2"/>
+                <line x1="350" y1="107" x2="350" y2="135" stroke="#b45309" stroke-width="2"/>
                 <text x="350" y="130" text-anchor="middle" fill="#fbbf24" font-size="8" font-weight="bold">Prior exists &darr;</text>
 
                 <!-- Step 4: Re-verify with AI -->
-                <rect x="250" y="140" width="200" height="65" rx="10" fill="#713f12" stroke="#fbbf24" stroke-width="2.5"/>
+                <rect x="250" y="140" width="200" height="65" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="2.5"/>
                 <text x="350" y="160" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="bold">4. AI Re-Verifies</text>
-                <text x="350" y="177" text-anchor="middle" fill="#fde68a" font-size="8">"Prior we stored X, now AI says Y"</text>
-                <text x="350" y="192" text-anchor="middle" fill="#fde68a" font-size="8">AI gives final verified answer</text>
+                <text x="350" y="177" text-anchor="middle" fill="#b45309" font-size="8">"Prior we stored X, now AI says Y"</text>
+                <text x="350" y="192" text-anchor="middle" fill="#b45309" font-size="8">AI gives final verified answer</text>
 
-                <line x1="350" y1="205" x2="350" y2="230" stroke="#334155" stroke-width="2"/>
+                <line x1="350" y1="205" x2="350" y2="230" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- Step 5: Update DB + Respond -->
-                <rect x="250" y="230" width="200" height="45" rx="8" fill="#065f46" stroke="#22c55e" stroke-width="2"/>
+                <rect x="250" y="230" width="200" height="45" rx="8" fill="#ecfdf5" stroke="#22c55e" stroke-width="2"/>
                 <text x="350" y="250" text-anchor="middle" fill="#22c55e" font-size="10" font-weight="bold">5. Update DB + Respond</text>
-                <text x="350" y="266" text-anchor="middle" fill="#a7f3d0" font-size="8">Store latest verified &rarr; show user</text>
+                <text x="350" y="266" text-anchor="middle" fill="#059669" font-size="8">Store latest verified &rarr; show user</text>
 
                 <!-- Branch: No prior (direct path) -->
-                <line x1="410" y1="75" x2="500" y2="75" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="410" y1="75" x2="500" y2="75" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="4,3"/>
                 <text x="455" y="67" fill="#64748b" font-size="8">No prior data</text>
 
-                <rect x="500" y="50" width="110" height="50" rx="8" fill="#1e3a5f" stroke="#22d3ee" stroke-width="1.5"/>
-                <text x="555" y="72" text-anchor="middle" fill="#22d3ee" font-size="10" font-weight="bold">Store + Show</text>
-                <text x="555" y="88" text-anchor="middle" fill="#94a3b8" font-size="8">New entry in DB</text>
+                <rect x="500" y="50" width="110" height="50" rx="8" fill="#eff6ff" stroke="#0891b2" stroke-width="1.5"/>
+                <text x="555" y="72" text-anchor="middle" fill="#0891b2" font-size="10" font-weight="bold">Store + Show</text>
+                <text x="555" y="88" text-anchor="middle" fill="#64748b" font-size="8">New entry in DB</text>
 
                 <!-- DB -->
-                <rect x="550" y="145" width="170" height="55" rx="8" fill="#1e293b" stroke="#c084fc" stroke-width="1.5"/>
-                <text x="635" y="168" text-anchor="middle" fill="#c084fc" font-size="11" font-weight="bold">Knowledge Cache DB</text>
-                <text x="635" y="185" text-anchor="middle" fill="#94a3b8" font-size="8">Auto-grows &bull; Always re-verified</text>
+                <rect x="550" y="145" width="170" height="55" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="635" y="168" text-anchor="middle" fill="#7c3aed" font-size="11" font-weight="bold">Knowledge Cache DB</text>
+                <text x="635" y="185" text-anchor="middle" fill="#64748b" font-size="8">Auto-grows &bull; Always re-verified</text>
 
                 <!-- Arrows to DB -->
-                <line x1="555" y1="100" x2="610" y2="145" stroke="#c084fc" stroke-width="1" stroke-dasharray="3,3"/>
-                <line x1="450" y1="252" x2="550" y2="190" stroke="#c084fc" stroke-width="1" stroke-dasharray="3,3"/>
+                <line x1="555" y1="100" x2="610" y2="145" stroke="#7c3aed" stroke-width="1" stroke-dasharray="3,3"/>
+                <line x1="450" y1="252" x2="550" y2="190" stroke="#7c3aed" stroke-width="1" stroke-dasharray="3,3"/>
 
                 <!-- Summary -->
-                <rect x="10" y="295" width="720" height="50" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-                <text x="375" y="315" text-anchor="middle" fill="#22d3ee" font-size="10" font-weight="bold">Key: AI always runs first. If prior data exists, AI re-verifies with BOTH contexts before responding.</text>
-                <text x="375" y="333" text-anchor="middle" fill="#94a3b8" font-size="9">Data stays fresh. Conflicting info gets resolved. Knowledge base is always AI-verified, never stale.</text>
+                <rect x="10" y="295" width="720" height="50" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+                <text x="375" y="315" text-anchor="middle" fill="#0891b2" font-size="10" font-weight="bold">Key: AI always runs first. If prior data exists, AI re-verifies with BOTH contexts before responding.</text>
+                <text x="375" y="333" text-anchor="middle" fill="#64748b" font-size="9">Data stays fresh. Conflicting info gets resolved. Knowledge base is always AI-verified, never stale.</text>
             </svg>
         </div>
 
@@ -323,24 +307,24 @@
 
         <div class="diagram">
             <svg width="700" height="250" viewBox="0 0 700 250">
-                <text x="350" y="25" text-anchor="middle" fill="#22d3ee" font-size="14" font-weight="bold">More Users = Better Product = More Users</text>
+                <text x="350" y="25" text-anchor="middle" fill="#0891b2" font-size="14" font-weight="bold">More Users = Better Product = More Users</text>
 
                 <!-- Flywheel circles -->
                 <circle cx="175" cy="140" r="60" fill="none" stroke="#22c55e" stroke-width="2"/>
-                <text x="175" y="130" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold">More Users</text>
-                <text x="175" y="148" text-anchor="middle" fill="#94a3b8" font-size="9">Log more meals</text>
+                <text x="175" y="130" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">More Users</text>
+                <text x="175" y="148" text-anchor="middle" fill="#64748b" font-size="9">Log more meals</text>
 
                 <text x="270" y="110" fill="#22c55e" font-size="16">&rarr;</text>
 
-                <circle cx="350" cy="140" r="60" fill="none" stroke="#fbbf24" stroke-width="2"/>
-                <text x="350" y="130" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold">More Data</text>
-                <text x="350" y="148" text-anchor="middle" fill="#94a3b8" font-size="9">AI cache grows</text>
+                <circle cx="350" cy="140" r="60" fill="none" stroke="#b45309" stroke-width="2"/>
+                <text x="350" y="130" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">More Data</text>
+                <text x="350" y="148" text-anchor="middle" fill="#64748b" font-size="9">AI cache grows</text>
 
                 <text x="445" y="110" fill="#fbbf24" font-size="16">&rarr;</text>
 
-                <circle cx="525" cy="140" r="60" fill="none" stroke="#c084fc" stroke-width="2"/>
-                <text x="525" y="130" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold">Better AI</text>
-                <text x="525" y="148" text-anchor="middle" fill="#94a3b8" font-size="9">Smarter suggestions</text>
+                <circle cx="525" cy="140" r="60" fill="none" stroke="#7c3aed" stroke-width="2"/>
+                <text x="525" y="130" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">Better AI</text>
+                <text x="525" y="148" text-anchor="middle" fill="#64748b" font-size="9">Smarter suggestions</text>
 
                 <!-- Loop back arrow -->
                 <path d="M 565 190 Q 600 230 350 230 Q 100 230 135 190" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="5,3"/>

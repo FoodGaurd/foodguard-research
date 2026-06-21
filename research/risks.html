@@ -4,30 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Risks & Legal — FoodGuard Research</title>
+    <link rel="stylesheet" href="styles.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
-        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; }
-        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
-        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
-        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
-        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
-        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
-        .main { margin-left: 280px; padding: 40px; max-width: 1100px; }
-        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
-        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
-        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
-        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
-        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
-        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; }
-        .risk-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin: 12px 0; }
-        .risk-card h4 { margin-bottom: 8px; }
+        /* Page-specific styles */
+        .risk-card { background: #ffffff; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin: 12px 0; }
+        .risk-card 
         .risk-card .severity { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; margin-left: 8px; }
         .risk-card .high { background: #7f1d1d; color: #fca5a5; }
         .risk-card .medium { background: #713f12; color: #fde68a; }
         .risk-card .low { background: #065f46; color: #a7f3d0; }
-        .callout { background: #1e293b; border-left: 4px solid #f87171; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
-        .callout h4 { color: #f1f5f9; margin-bottom: 8px; }
     </style>
 </head>
 <body>
@@ -161,14 +146,14 @@
 
         <div class="risk-card">
             <h4 style="color: #f87171;">Medical Disclaimer (Required Everywhere)</h4>
-            <div style="background: #0f172a; border: 1px solid #f87171; border-radius: 8px; padding: 15px; margin: 10px 0; font-size: 0.85rem; color: #fca5a5;">
+            <div style="background: #f8fafc; border: 1px solid #f87171; border-radius: 8px; padding: 15px; margin: 10px 0; font-size: 0.85rem; color: #fca5a5;">
                 "FoodGuard provides food safety information for educational and informational purposes only. This app is not intended to diagnose, treat, cure, or prevent any disease or medical condition. The information provided should not be used as a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician, pharmacist, or other qualified health provider with any questions you may have regarding food safety, medication interactions, or medical conditions. In case of a medical emergency, contact your local emergency services immediately. The developers of FoodGuard are not liable for any health outcomes resulting from the use of this application."
             </div>
             <p style="color: #94a3b8; font-size: 0.85rem;">This disclaimer must appear: during onboarding (acceptance required), in app settings, on every drug interaction alert, in the About section, in Terms of Service, and on the website.</p>
         </div>
 
         <div class="risk-card">
-            <h4 style="color: #22d3ee;">Privacy Policy Requirements</h4>
+            <h4 style="color: #0891b2;">Privacy Policy Requirements</h4>
             <ul style="color: #cbd5e1; margin: 10px 0 0 20px; line-height: 2;">
                 <li><strong>GDPR (EU):</strong> Right to access, rectify, delete health data. Data processing consent. DPO appointment if processing health data at scale.</li>
                 <li><strong>CCPA (California):</strong> Right to know, delete, opt-out of data sale. Must disclose categories of personal info collected.</li>
@@ -180,7 +165,7 @@
         </div>
 
         <div class="risk-card">
-            <h4 style="color: #22d3ee;">FDA Classification Strategy</h4>
+            <h4 style="color: #0891b2;">FDA Classification Strategy</h4>
             <p style="color: #cbd5e1;">To avoid FDA medical device classification:</p>
             <ul style="color: #cbd5e1; margin: 10px 0 0 20px; line-height: 2;">
                 <li>Position as <strong>"informational/educational wellness tool"</strong> — NOT diagnostic</li>
@@ -188,14 +173,14 @@
                 <li>Never claim to "prevent disease" — use "may help you make informed choices"</li>
                 <li>Drug-food interaction feature shows <strong>"general information"</strong> — not personalized medical advice</li>
                 <li>Always include: "Consult your healthcare provider"</li>
-                <li>Reference: FDA's <a href="https://www.fda.gov/media/121313/download" target="_blank" style="color: #22d3ee;">Digital Health Policy</a> — general wellness apps are NOT regulated</li>
+                <li>Reference: FDA's <a href="https://www.fda.gov/media/121313/download" target="_blank" style="color: #0891b2;">Digital Health Policy</a> — general wellness apps are NOT regulated</li>
             </ul>
         </div>
 
         <h3>3. Intellectual Property</h3>
 
         <div class="risk-card">
-            <h4 style="color: #22d3ee;">What We Can Protect</h4>
+            <h4 style="color: #0891b2;">What We Can Protect</h4>
             <ul style="color: #cbd5e1; margin: 10px 0 0 20px; line-height: 2;">
                 <li><strong>Trademark:</strong> "FoodGuard" name, logo, brand identity</li>
                 <li><strong>Trade secret:</strong> AI knowledge cache — auto-built from millions of user queries (our core IP)</li>

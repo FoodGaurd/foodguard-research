@@ -4,47 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Research Gaps & Next Steps — FoodGuard Research</title>
+    <link rel="stylesheet" href="styles.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
-        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; z-index: 10; }
-        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
-        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
-        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
-        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
-        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
-        .main { margin-left: 280px; padding: 40px; max-width: 1300px; }
-        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
-        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 35px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
-        h4 { color: #fbbf24; margin: 20px 0 10px; font-size: 1.1rem; }
-        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
-        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
-        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
-        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; vertical-align: top; }
-        a { color: #22d3ee; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
-        .callout.critical { border-left-color: #f87171; }
-        .callout.success { border-left-color: #22c55e; }
-        .callout.info { border-left-color: #60a5fa; }
-        .callout h4 { color: #f1f5f9; margin: 0 0 8px 0; }
-        .callout p { margin: 0; }
-        .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
-        .badge.critical { background: #7f1d1d; color: #fca5a5; }
-        .badge.high { background: #713f12; color: #fbbf24; }
-        .badge.medium { background: #1e3a5f; color: #60a5fa; }
-        .badge.low { background: #334155; color: #94a3b8; }
-        .badge.mvp { background: #065f46; color: #6ee7b7; }
-        .badge.v2 { background: #713f12; color: #fbbf24; }
-        .badge.v3 { background: #3b0764; color: #c084fc; }
-        .badge.done { background: #065f46; color: #6ee7b7; }
-        .badge.todo { background: #7f1d1d; color: #fca5a5; }
-        .badge.partial { background: #713f12; color: #fbbf24; }
-        ul, ol { color: #cbd5e1; margin: 8px 0 15px 20px; line-height: 2; font-size: 0.9rem; }
-        code { background: #334155; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; color: #fbbf24; }
-        .gap-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin: 15px 0; }
-        .gap-card h5 { color: #22d3ee; margin-bottom: 8px; font-size: 1rem; }
-        .gap-card .meta { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+        /* Page-specific styles — none needed, all in shared CSS */
     </style>
 </head>
 <body>
@@ -110,13 +72,13 @@
                 <tr><td>Architecture</td><td><span class="badge done">Done</span></td><td>AI-first + tech stack</td><td>—</td></tr>
                 <tr><td>Wireframes</td><td><span class="badge done">Done</span></td><td>Mobile + web</td><td>—</td></tr>
                 <tr><td>Legal/regulatory</td><td><span class="badge partial">Partial</span></td><td>FDA, WHO guidelines</td><td>India FSSAI regulations, EU MDR</td></tr>
-                <tr><td>Indian food ingredient mapping</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Full research needed</td></tr>
-                <tr><td>Regional food name synonyms</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Full research needed</td></tr>
-                <tr><td>Ayurvedic validation studies</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Systematic review needed</td></tr>
+                <tr><td>Indian food ingredient mapping</td><td><span class="badge done">Done</span></td><td>IFCT + NIN + recipe sites mapped</td><td>Expert validation of AI decompositions</td></tr>
+                <tr><td>Regional food name synonyms</td><td><span class="badge done">Done</span></td><td>215+ items, 9 languages</td><td>Expand to 2000+ entries</td></tr>
+                <tr><td>Ayurvedic validation studies</td><td><span class="badge partial">Partial</span></td><td>23 combinations classified</td><td>Expand to 50+ with full evidence review</td></tr>
                 <tr><td>Portion-size impact</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Research needed</td></tr>
                 <tr><td>Cooking method impact</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Research needed</td></tr>
                 <tr><td>Time-separation evidence</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Clinical source verification</td></tr>
-                <tr><td>User experience research</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Trust + confidence score UX</td></tr>
+                <tr><td>User experience research</td><td><span class="badge done">Done</span></td><td>26 actual study citations</td><td>User testing with prototype</td></tr>
                 <tr><td>Pregnancy food safety by trimester</td><td><span class="badge todo">Not Started</span></td><td>—</td><td>Trimester-specific data</td></tr>
                 <tr><td>Allergen cross-reactivity completeness</td><td><span class="badge partial">Partial</span></td><td>Latex-fruit, birch-pollen</td><td>Other patterns</td></tr>
                 <tr><td>Benchmarking framework</td><td><span class="badge done">Done</span></td><td>Full framework designed</td><td>—</td></tr>

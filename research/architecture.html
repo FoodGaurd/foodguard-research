@@ -4,27 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Architecture & Diagrams — FoodGuard Research</title>
+    <link rel="stylesheet" href="styles.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
-        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; }
-        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
-        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
-        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
-        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
-        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
-        .main { margin-left: 280px; padding: 40px; max-width: 1100px; }
-        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
-        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
-        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
-        .diagram { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 30px; margin: 20px 0; text-align: center; overflow-x: auto; }
-        .diagram h4 { color: #22d3ee; margin-bottom: 15px; text-align: left; }
-        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
-        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
-        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; }
-        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
-        .callout h4 { color: #f1f5f9; margin-bottom: 8px; }
-        a { color: #22d3ee; text-decoration: none; }
+        /* Page-specific styles — none needed, all in shared CSS */
     </style>
 </head>
 <body>
@@ -78,72 +60,72 @@
         <h3>0. AI-First Query Engine (Core Innovation)</h3>
         <div class="diagram">
             <svg width="780" height="380" viewBox="0 0 780 380">
-                <text x="390" y="25" text-anchor="middle" fill="#22d3ee" font-size="15" font-weight="bold">AI-First Architecture — No Static Rules</text>
+                <text x="390" y="25" text-anchor="middle" fill="#0891b2" font-size="15" font-weight="bold">AI-First Architecture — No Static Rules</text>
 
                 <!-- User Input -->
-                <rect x="20" y="55" width="140" height="60" rx="10" fill="#1e3a5f" stroke="#22d3ee" stroke-width="2"/>
-                <text x="90" y="80" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="bold">User Query</text>
-                <text x="90" y="98" text-anchor="middle" fill="#94a3b8" font-size="9">Photo / Text / Voice</text>
+                <rect x="20" y="55" width="140" height="60" rx="10" fill="#eff6ff" stroke="#0891b2" stroke-width="2"/>
+                <text x="90" y="80" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="bold">User Query</text>
+                <text x="90" y="98" text-anchor="middle" fill="#64748b" font-size="9">Photo / Text / Voice</text>
 
-                <line x1="160" y1="85" x2="195" y2="85" stroke="#334155" stroke-width="2"/>
+                <line x1="160" y1="85" x2="195" y2="85" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- Food ID -->
-                <rect x="195" y="55" width="130" height="60" rx="10" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
-                <text x="260" y="80" text-anchor="middle" fill="#e2e8f0" font-size="11">Food Identifier</text>
-                <text x="260" y="96" text-anchor="middle" fill="#a7f3d0" font-size="9">YOLO / NLP / Whisper</text>
+                <rect x="195" y="55" width="130" height="60" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                <text x="260" y="80" text-anchor="middle" fill="#1e293b" font-size="11">Food Identifier</text>
+                <text x="260" y="96" text-anchor="middle" fill="#059669" font-size="9">YOLO / NLP / Whisper</text>
 
-                <line x1="325" y1="85" x2="355" y2="85" stroke="#334155" stroke-width="2"/>
+                <line x1="325" y1="85" x2="355" y2="85" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- AI Engine (Main) -->
-                <rect x="355" y="40" width="180" height="90" rx="12" fill="#713f12" stroke="#fbbf24" stroke-width="2.5"/>
-                <text x="445" y="68" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="bold">AI Analysis Engine</text>
-                <text x="445" y="86" text-anchor="middle" fill="#fde68a" font-size="9">Claude (primary)</text>
-                <text x="445" y="100" text-anchor="middle" fill="#fde68a" font-size="9">Gemini / GPT (fallback)</text>
-                <text x="445" y="114" text-anchor="middle" fill="#fde68a" font-size="9">Cross-validate for confidence</text>
+                <rect x="355" y="40" width="180" height="90" rx="12" fill="#fffbeb" stroke="#b45309" stroke-width="2.5"/>
+                <text x="445" y="68" text-anchor="middle" fill="#b45309" font-size="13" font-weight="bold">AI Analysis Engine</text>
+                <text x="445" y="86" text-anchor="middle" fill="#b45309" font-size="9">Claude (primary)</text>
+                <text x="445" y="100" text-anchor="middle" fill="#b45309" font-size="9">Gemini / GPT (fallback)</text>
+                <text x="445" y="114" text-anchor="middle" fill="#b45309" font-size="9">Cross-validate for confidence</text>
 
-                <line x1="535" y1="85" x2="565" y2="85" stroke="#334155" stroke-width="2"/>
+                <line x1="535" y1="85" x2="565" y2="85" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- Check DB -->
-                <line x1="535" y1="85" x2="555" y2="85" stroke="#334155" stroke-width="2"/>
-                <rect x="555" y="50" width="100" height="80" rx="10" fill="#3b0764" stroke="#c084fc" stroke-width="1.5"/>
-                <text x="605" y="72" text-anchor="middle" fill="#c084fc" font-size="10" font-weight="bold">Check DB</text>
-                <text x="605" y="88" text-anchor="middle" fill="#e9d5ff" font-size="8">Prior results</text>
-                <text x="605" y="102" text-anchor="middle" fill="#e9d5ff" font-size="8">exist?</text>
+                <line x1="535" y1="85" x2="555" y2="85" stroke="#e2e8f0" stroke-width="2"/>
+                <rect x="555" y="50" width="100" height="80" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="605" y="72" text-anchor="middle" fill="#7c3aed" font-size="10" font-weight="bold">Check DB</text>
+                <text x="605" y="88" text-anchor="middle" fill="#7c3aed" font-size="8">Prior results</text>
+                <text x="605" y="102" text-anchor="middle" fill="#7c3aed" font-size="8">exist?</text>
                 <text x="605" y="118" text-anchor="middle" fill="#fbbf24" font-size="8">If YES &darr;</text>
 
                 <!-- DB Cache below -->
-                <line x1="605" y1="130" x2="605" y2="160" stroke="#c084fc" stroke-width="1.5"/>
-                <rect x="530" y="160" width="150" height="45" rx="8" fill="#1e293b" stroke="#c084fc" stroke-width="1.5"/>
-                <text x="605" y="180" text-anchor="middle" fill="#c084fc" font-size="10" font-weight="bold">Knowledge Cache</text>
-                <text x="605" y="195" text-anchor="middle" fill="#94a3b8" font-size="8">Prior AI responses</text>
+                <line x1="605" y1="130" x2="605" y2="160" stroke="#7c3aed" stroke-width="1.5"/>
+                <rect x="530" y="160" width="150" height="45" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="605" y="180" text-anchor="middle" fill="#7c3aed" font-size="10" font-weight="bold">Knowledge Cache</text>
+                <text x="605" y="195" text-anchor="middle" fill="#64748b" font-size="8">Prior AI responses</text>
 
                 <!-- RE-VERIFY with AI (key step) -->
-                <line x1="530" y1="182" x2="400" y2="182" stroke="#fbbf24" stroke-width="2"/>
-                <line x1="400" y1="130" x2="400" y2="182" stroke="#fbbf24" stroke-width="2"/>
+                <line x1="530" y1="182" x2="400" y2="182" stroke="#b45309" stroke-width="2"/>
+                <line x1="400" y1="130" x2="400" y2="182" stroke="#b45309" stroke-width="2"/>
                 <text x="465" y="175" text-anchor="middle" fill="#fbbf24" font-size="8" font-weight="bold">Send both to AI</text>
 
-                <rect x="310" y="215" width="250" height="55" rx="10" fill="#713f12" stroke="#fbbf24" stroke-width="2"/>
-                <text x="435" y="237" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="bold">AI Re-Verification</text>
-                <text x="435" y="253" text-anchor="middle" fill="#fde68a" font-size="8">"Prior we got X, now we got Y — verify &amp; give final"</text>
-                <text x="435" y="265" text-anchor="middle" fill="#fde68a" font-size="8">Updates/confirms with latest knowledge</text>
+                <rect x="310" y="215" width="250" height="55" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+                <text x="435" y="237" text-anchor="middle" fill="#b45309" font-size="11" font-weight="bold">AI Re-Verification</text>
+                <text x="435" y="253" text-anchor="middle" fill="#b45309" font-size="8">"Prior we got X, now we got Y — verify &amp; give final"</text>
+                <text x="435" y="265" text-anchor="middle" fill="#b45309" font-size="8">Updates/confirms with latest knowledge</text>
 
-                <line x1="435" y1="270" x2="435" y2="295" stroke="#334155" stroke-width="2"/>
+                <line x1="435" y1="270" x2="435" y2="295" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- Update DB + Respond -->
-                <rect x="350" y="295" width="170" height="40" rx="8" fill="#065f46" stroke="#22c55e" stroke-width="2"/>
+                <rect x="350" y="295" width="170" height="40" rx="8" fill="#ecfdf5" stroke="#22c55e" stroke-width="2"/>
                 <text x="435" y="315" text-anchor="middle" fill="#22c55e" font-size="10" font-weight="bold">Update DB + Respond</text>
-                <text x="435" y="328" text-anchor="middle" fill="#a7f3d0" font-size="8">Store verified result &rarr; show user</text>
+                <text x="435" y="328" text-anchor="middle" fill="#059669" font-size="8">Store verified result &rarr; show user</text>
 
                 <!-- No prior data path -->
-                <line x1="655" y1="90" x2="720" y2="90" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="655" y1="90" x2="720" y2="90" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="4,3"/>
                 <text x="690" y="82" fill="#64748b" font-size="7">No prior</text>
-                <rect x="700" y="70" width="60" height="40" rx="6" fill="#1e3a5f" stroke="#22d3ee" stroke-width="1"/>
-                <text x="730" y="88" text-anchor="middle" fill="#22d3ee" font-size="8">Store +</text>
-                <text x="730" y="100" text-anchor="middle" fill="#22d3ee" font-size="8">Respond</text>
+                <rect x="700" y="70" width="60" height="40" rx="6" fill="#eff6ff" stroke="#0891b2" stroke-width="1"/>
+                <text x="730" y="88" text-anchor="middle" fill="#0891b2" font-size="8">Store +</text>
+                <text x="730" y="100" text-anchor="middle" fill="#0891b2" font-size="8">Respond</text>
 
                 <!-- Bottom: Flow summary -->
-                <rect x="20" y="350" width="740" height="25" rx="6" fill="none" stroke="#334155" stroke-width="1"/>
-                <text x="390" y="367" text-anchor="middle" fill="#94a3b8" font-size="9">Flow: AI first &rarr; check DB for prior &rarr; if exists, re-verify with AI using both contexts &rarr; update DB &rarr; respond</text>
+                <rect x="20" y="350" width="740" height="25" rx="6" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+                <text x="390" y="367" text-anchor="middle" fill="#64748b" font-size="9">Flow: AI first &rarr; check DB for prior &rarr; if exists, re-verify with AI using both contexts &rarr; update DB &rarr; respond</text>
             </svg>
         </div>
 
@@ -152,110 +134,110 @@
         <div class="diagram">
             <svg width="800" height="650" viewBox="0 0 800 650">
                 <!-- Title -->
-                <text x="400" y="25" text-anchor="middle" fill="#22d3ee" font-size="16" font-weight="bold">FoodGuard System Architecture</text>
+                <text x="400" y="25" text-anchor="middle" fill="#0891b2" font-size="16" font-weight="bold">FoodGuard System Architecture</text>
 
                 <!-- CLIENT LAYER -->
-                <rect x="30" y="45" width="740" height="100" rx="10" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="5,5"/>
+                <rect x="30" y="45" width="740" height="100" rx="10" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="5,5"/>
                 <text x="50" y="65" fill="#64748b" font-size="11" font-weight="bold">CLIENT LAYER</text>
 
-                <rect x="50" y="75" width="200" height="55" rx="8" fill="#1e3a5f" stroke="#22d3ee" stroke-width="2"/>
-                <text x="150" y="100" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold">User App (PWA)</text>
+                <rect x="50" y="75" width="200" height="55" rx="8" fill="#eff6ff" stroke="#0891b2" stroke-width="2"/>
+                <text x="150" y="100" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">User App (PWA)</text>
                 <text x="150" y="118" text-anchor="middle" fill="#64748b" font-size="9">React 19 + Vite | Mobile-first + Desktop</text>
 
-                <rect x="280" y="75" width="200" height="55" rx="8" fill="#1e3a5f" stroke="#6ee7b7" stroke-width="1.5"/>
-                <text x="380" y="100" text-anchor="middle" fill="#e2e8f0" font-size="11">PWA Install</text>
+                <rect x="280" y="75" width="200" height="55" rx="8" fill="#eff6ff" stroke="#059669" stroke-width="1.5"/>
+                <text x="380" y="100" text-anchor="middle" fill="#1e293b" font-size="11">PWA Install</text>
                 <text x="380" y="118" text-anchor="middle" fill="#64748b" font-size="9">iOS Safari / Android Chrome / Desktop</text>
 
-                <rect x="510" y="75" width="200" height="55" rx="8" fill="#1e3a5f" stroke="#c084fc" stroke-width="1.5"/>
-                <text x="610" y="100" text-anchor="middle" fill="#e2e8f0" font-size="11">Admin Panel (Web)</text>
+                <rect x="510" y="75" width="200" height="55" rx="8" fill="#eff6ff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="610" y="100" text-anchor="middle" fill="#1e293b" font-size="11">Admin Panel (Web)</text>
                 <text x="610" y="118" text-anchor="middle" fill="#64748b" font-size="9">React 19 | Web-only | Desktop</text>
 
                 <!-- Arrows down -->
-                <line x1="400" y1="145" x2="400" y2="175" stroke="#334155" stroke-width="2"/>
+                <line x1="400" y1="145" x2="400" y2="175" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- API GATEWAY -->
-                <rect x="200" y="175" width="400" height="45" rx="8" fill="#713f12" stroke="#fbbf24" stroke-width="2"/>
-                <text x="400" y="202" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="bold">API Gateway (Kong / AWS API Gateway)</text>
+                <rect x="200" y="175" width="400" height="45" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+                <text x="400" y="202" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="bold">API Gateway (FastAPI Middleware)</text>
 
-                <line x1="400" y1="220" x2="400" y2="250" stroke="#334155" stroke-width="2"/>
+                <line x1="400" y1="220" x2="400" y2="250" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- BACKEND SERVICES -->
-                <rect x="30" y="250" width="740" height="160" rx="10" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="5,5"/>
+                <rect x="30" y="250" width="740" height="160" rx="10" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="5,5"/>
                 <text x="50" y="270" fill="#64748b" font-size="11" font-weight="bold">BACKEND SERVICES (FastAPI / Node.js)</text>
 
-                <rect x="50" y="280" width="150" height="55" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
-                <text x="125" y="302" text-anchor="middle" fill="#e2e8f0" font-size="10">Auth Service</text>
-                <text x="125" y="320" text-anchor="middle" fill="#a7f3d0" font-size="8">OAuth2 / JWT</text>
+                <rect x="50" y="280" width="150" height="55" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                <text x="125" y="302" text-anchor="middle" fill="#1e293b" font-size="10">Auth Service</text>
+                <text x="125" y="320" text-anchor="middle" fill="#059669" font-size="8">argon2id + JWT</text>
 
-                <rect x="220" y="280" width="150" height="55" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
-                <text x="295" y="302" text-anchor="middle" fill="#e2e8f0" font-size="10">Food Recognition</text>
-                <text x="295" y="320" text-anchor="middle" fill="#a7f3d0" font-size="8">ML Model Server</text>
+                <rect x="220" y="280" width="150" height="55" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                <text x="295" y="302" text-anchor="middle" fill="#1e293b" font-size="10">Food Recognition</text>
+                <text x="295" y="320" text-anchor="middle" fill="#059669" font-size="8">ML Model Server</text>
 
-                <rect x="390" y="280" width="150" height="55" rx="8" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
-                <text x="465" y="302" text-anchor="middle" fill="#e2e8f0" font-size="10">AI Analysis Engine</text>
-                <text x="465" y="320" text-anchor="middle" fill="#fca5a5" font-size="8">AI-powered combo check</text>
+                <rect x="390" y="280" width="150" height="55" rx="8" fill="#fef2f2" stroke="#f87171" stroke-width="1.5"/>
+                <text x="465" y="302" text-anchor="middle" fill="#1e293b" font-size="10">AI Analysis Engine</text>
+                <text x="465" y="320" text-anchor="middle" fill="#dc2626" font-size="8">AI-powered combo check</text>
 
-                <rect x="560" y="280" width="150" height="55" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
-                <text x="635" y="302" text-anchor="middle" fill="#e2e8f0" font-size="10">User Profile</text>
-                <text x="635" y="320" text-anchor="middle" fill="#a7f3d0" font-size="8">Health data mgmt</text>
+                <rect x="560" y="280" width="150" height="55" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                <text x="635" y="302" text-anchor="middle" fill="#1e293b" font-size="10">User Profile</text>
+                <text x="635" y="320" text-anchor="middle" fill="#059669" font-size="8">Health data mgmt</text>
 
-                <rect x="50" y="345" width="150" height="55" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
-                <text x="125" y="367" text-anchor="middle" fill="#e2e8f0" font-size="10">Drug Interaction</text>
-                <text x="125" y="385" text-anchor="middle" fill="#a7f3d0" font-size="8">DDID + FDA lookup</text>
+                <rect x="50" y="345" width="150" height="55" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                <text x="125" y="367" text-anchor="middle" fill="#1e293b" font-size="10">Drug Interaction</text>
+                <text x="125" y="385" text-anchor="middle" fill="#059669" font-size="8">DDID + FDA lookup</text>
 
-                <rect x="220" y="345" width="150" height="55" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
-                <text x="295" y="367" text-anchor="middle" fill="#e2e8f0" font-size="10">Allergen Service</text>
-                <text x="295" y="385" text-anchor="middle" fill="#a7f3d0" font-size="8">Cross-reactivity</text>
+                <rect x="220" y="345" width="150" height="55" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                <text x="295" y="367" text-anchor="middle" fill="#1e293b" font-size="10">Allergen Service</text>
+                <text x="295" y="385" text-anchor="middle" fill="#059669" font-size="8">Cross-reactivity</text>
 
-                <rect x="390" y="345" width="150" height="55" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
-                <text x="465" y="367" text-anchor="middle" fill="#e2e8f0" font-size="10">Notification</text>
-                <text x="465" y="385" text-anchor="middle" fill="#a7f3d0" font-size="8">Push + In-app</text>
+                <rect x="390" y="345" width="150" height="55" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                <text x="465" y="367" text-anchor="middle" fill="#1e293b" font-size="10">Notification</text>
+                <text x="465" y="385" text-anchor="middle" fill="#059669" font-size="8">Push + In-app</text>
 
-                <rect x="560" y="345" width="150" height="55" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
-                <text x="635" y="367" text-anchor="middle" fill="#e2e8f0" font-size="10">Analytics</text>
-                <text x="635" y="385" text-anchor="middle" fill="#a7f3d0" font-size="8">Usage tracking</text>
+                <rect x="560" y="345" width="150" height="55" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                <text x="635" y="367" text-anchor="middle" fill="#1e293b" font-size="10">Analytics</text>
+                <text x="635" y="385" text-anchor="middle" fill="#059669" font-size="8">Usage tracking</text>
 
                 <!-- Arrow down -->
-                <line x1="400" y1="410" x2="400" y2="440" stroke="#334155" stroke-width="2"/>
+                <line x1="400" y1="410" x2="400" y2="440" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- DATA LAYER -->
-                <rect x="30" y="440" width="740" height="90" rx="10" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="5,5"/>
+                <rect x="30" y="440" width="740" height="90" rx="10" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="5,5"/>
                 <text x="50" y="460" fill="#64748b" font-size="11" font-weight="bold">DATA LAYER</text>
 
-                <rect x="50" y="470" width="130" height="45" rx="8" fill="#3b0764" stroke="#c084fc" stroke-width="1.5"/>
-                <text x="115" y="497" text-anchor="middle" fill="#e2e8f0" font-size="10">PostgreSQL</text>
+                <rect x="50" y="470" width="130" height="45" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="115" y="497" text-anchor="middle" fill="#1e293b" font-size="10">PostgreSQL</text>
 
-                <rect x="200" y="470" width="130" height="45" rx="8" fill="#3b0764" stroke="#c084fc" stroke-width="1.5"/>
-                <text x="265" y="492" text-anchor="middle" fill="#e2e8f0" font-size="10">Redis Cache</text>
+                <rect x="200" y="470" width="130" height="45" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="265" y="492" text-anchor="middle" fill="#1e293b" font-size="10">Redis Cache</text>
 
-                <rect x="350" y="470" width="130" height="45" rx="8" fill="#3b0764" stroke="#c084fc" stroke-width="1.5"/>
-                <text x="415" y="492" text-anchor="middle" fill="#e2e8f0" font-size="10">S3 / Blob</text>
-                <text x="415" y="506" text-anchor="middle" fill="#e9d5ff" font-size="8">Images + Models</text>
+                <rect x="350" y="470" width="130" height="45" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="415" y="492" text-anchor="middle" fill="#1e293b" font-size="10">S3 / Blob</text>
+                <text x="415" y="506" text-anchor="middle" fill="#7c3aed" font-size="8">Images + Models</text>
 
-                <rect x="500" y="470" width="130" height="45" rx="8" fill="#3b0764" stroke="#c084fc" stroke-width="1.5"/>
-                <text x="565" y="492" text-anchor="middle" fill="#e2e8f0" font-size="10">Knowledge Cache</text>
-                <text x="565" y="506" text-anchor="middle" fill="#e9d5ff" font-size="8">AI query results cache</text>
+                <rect x="500" y="470" width="130" height="45" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="565" y="492" text-anchor="middle" fill="#1e293b" font-size="10">Knowledge Cache</text>
+                <text x="565" y="506" text-anchor="middle" fill="#7c3aed" font-size="8">AI query results cache</text>
 
                 <!-- External APIs -->
-                <line x1="400" y1="530" x2="400" y2="560" stroke="#334155" stroke-width="2"/>
+                <line x1="400" y1="530" x2="400" y2="560" stroke="#e2e8f0" stroke-width="2"/>
 
-                <rect x="30" y="560" width="740" height="70" rx="10" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="5,5"/>
+                <rect x="30" y="560" width="740" height="70" rx="10" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="5,5"/>
                 <text x="50" y="580" fill="#64748b" font-size="11" font-weight="bold">EXTERNAL APIs</text>
 
-                <rect x="50" y="590" width="120" height="30" rx="6" fill="#1e3a5f" stroke="#334155"/>
-                <text x="110" y="610" text-anchor="middle" fill="#94a3b8" font-size="9">USDA FoodData</text>
+                <rect x="50" y="590" width="120" height="30" rx="6" fill="#eff6ff" stroke="#e2e8f0"/>
+                <text x="110" y="610" text-anchor="middle" fill="#64748b" font-size="9">USDA (Pre-seeded)</text>
 
-                <rect x="185" y="590" width="120" height="30" rx="6" fill="#1e3a5f" stroke="#334155"/>
-                <text x="245" y="610" text-anchor="middle" fill="#94a3b8" font-size="9">Open Food Facts</text>
+                <rect x="185" y="590" width="120" height="30" rx="6" fill="#eff6ff" stroke="#e2e8f0"/>
+                <text x="245" y="610" text-anchor="middle" fill="#64748b" font-size="9">Open Food Facts</text>
 
-                <rect x="320" y="590" width="120" height="30" rx="6" fill="#1e3a5f" stroke="#334155"/>
-                <text x="380" y="610" text-anchor="middle" fill="#94a3b8" font-size="9">FDA DailyMed</text>
+                <rect x="320" y="590" width="120" height="30" rx="6" fill="#eff6ff" stroke="#e2e8f0"/>
+                <text x="380" y="610" text-anchor="middle" fill="#64748b" font-size="9">FDA DailyMed</text>
 
-                <rect x="455" y="590" width="120" height="30" rx="6" fill="#1e3a5f" stroke="#334155"/>
-                <text x="515" y="610" text-anchor="middle" fill="#94a3b8" font-size="9">FatSecret API</text>
+                <rect x="455" y="590" width="120" height="30" rx="6" fill="#eff6ff" stroke="#e2e8f0"/>
+                <text x="515" y="610" text-anchor="middle" fill="#64748b" font-size="9">FatSecret API</text>
 
-                <rect x="590" y="590" width="120" height="30" rx="6" fill="#1e3a5f" stroke="#334155"/>
-                <text x="650" y="610" text-anchor="middle" fill="#94a3b8" font-size="9">Google Speech</text>
+                <rect x="590" y="590" width="120" height="30" rx="6" fill="#eff6ff" stroke="#e2e8f0"/>
+                <text x="650" y="610" text-anchor="middle" fill="#64748b" font-size="9">Web Speech API</text>
             </svg>
         </div>
 
@@ -264,21 +246,36 @@
         <table>
             <thead><tr><th>Layer</th><th>Technology</th><th>Why</th></tr></thead>
             <tbody>
-                <tr><td><strong>Frontend (User App)</strong></td><td>React 19 + Vite + PWA</td><td>Single codebase: mobile-first PWA installable on iOS/Android + desktop web. One team, one repo.</td></tr>
-                <tr><td><strong>Frontend (Admin Panel)</strong></td><td>React 19 + Vite</td><td>Web-only admin dashboard for rules management, analytics, connector settings</td></tr>
+                <tr><td><strong>Frontend (User + Admin)</strong></td><td>React 19 + Vite + PWA</td><td>Single codebase: mobile-first PWA + admin panel via route-based separation. One team, one repo.</td></tr>
                 <tr><td><strong>Backend API</strong></td><td>FastAPI (Python)</td><td>Async, fast, great for ML integration, auto-OpenAPI docs</td></tr>
+                <tr><td><strong>API Gateway</strong></td><td>FastAPI Middleware</td><td>Rate limiting, CORS, auth middleware built into FastAPI. No external gateway.</td></tr>
+                <tr><td><strong>Auth</strong></td><td>In-house (argon2id + JWT + Redis Bloom Filter)</td><td>No Firebase/Auth0. Password hashing via argon2id, JWT tokens (15min access + 7d refresh), Redis Bloom filter for token blacklist and email dedup.</td></tr>
                 <tr><td><strong>ML Server</strong></td><td>YOLO11 + ViT via TorchServe</td><td>Server-side food detection (PWA sends photos to server for ML processing)</td></tr>
-                <tr><td><strong>ML Server</strong></td><td>PyTorch + TorchServe</td><td>Model training and serving, GPU-accelerated inference</td></tr>
-                <tr><td><strong>Speech-to-Text</strong></td><td>OpenAI Whisper</td><td>99 languages, on-device capable, best accuracy</td></tr>
+                <tr><td><strong>ML Framework</strong></td><td>PyTorch + TorchServe</td><td>Model training and serving, GPU-accelerated inference</td></tr>
+                <tr><td><strong>Speech-to-Text</strong></td><td>Web Speech API (default) + OpenAI Whisper (configurable)</td><td>Browser-native free STT default. Switch to Whisper via config for higher accuracy. Both always available.</td></tr>
                 <tr><td><strong>NLP</strong></td><td>spaCy + custom NER</td><td>Fast entity extraction, trainable, production-ready</td></tr>
+                <tr><td><strong>Embeddings</strong></td><td>sentence-transformers local (default) + OpenAI (configurable)</td><td>all-MiniLM-L6-v2 (80MB) runs locally. OpenAI text-embedding-3-small available via config.</td></tr>
                 <tr><td><strong>Database</strong></td><td>PostgreSQL</td><td>ACID, JSON support, full-text search, proven at scale</td></tr>
-                <tr><td><strong>Graph DB</strong></td><td>Redis / PostgreSQL</td><td>AI response cache, query dedup, fast lookup for repeat combos</td></tr>
-                <tr><td><strong>Cache</strong></td><td>Redis</td><td>Sub-ms response for common food combo lookups</td></tr>
-                <tr><td><strong>Object Storage</strong></td><td>AWS S3 / CloudFlare R2</td><td>ML models, user photos, static assets</td></tr>
-                <tr><td><strong>Auth</strong></td><td>Firebase Auth / Auth0</td><td>Social login, phone auth, secure token management</td></tr>
+                <tr><td><strong>Cache</strong></td><td>Redis</td><td>Sub-ms response for common combos + Bloom filter for auth token blacklist + email existence check</td></tr>
+                <tr><td><strong>Object Storage</strong></td><td>AWS S3</td><td>ML models, user photos, static assets</td></tr>
+                <tr><td><strong>Food Data</strong></td><td>Pre-seeded USDA CSV dump + local DB</td><td>No live USDA API calls. Full data dump loaded at setup. 400K+ foods locally.</td></tr>
+                <tr><td><strong>Drug Data</strong></td><td>Pre-seeded RxNorm dump + DDID import</td><td>No live RxNorm API calls. Full RxNorm data + 23,950 DDID records stored locally.</td></tr>
+                <tr><td><strong>Push Notifications</strong></td><td>Web Push API (default) + FCM (configurable)</td><td>Native PWA push default. FCM available via config toggle.</td></tr>
                 <tr><td><strong>CI/CD</strong></td><td>GitHub Actions</td><td>Automated testing, build, deploy</td></tr>
-                <tr><td><strong>Hosting</strong></td><td>AWS (ECS/Lambda) or GCP (Cloud Run)</td><td>Auto-scaling, global CDN, cost-efficient</td></tr>
-                <tr><td><strong>Monitoring</strong></td><td>Sentry + DataDog</td><td>Error tracking, performance monitoring, alerts</td></tr>
+                <tr><td><strong>Hosting</strong></td><td>AWS EC2 + Docker Compose (MVP)</td><td>Single EC2 with Docker Compose for MVP. Split to ECS/Cloud Run when scaling.</td></tr>
+                <tr><td><strong>CDN</strong></td><td>Nginx reverse proxy + gzip (MVP)</td><td>Upgrade to CloudFront when scaling.</td></tr>
+                <tr><td><strong>Monitoring</strong></td><td>Structured logging + admin dashboard</td><td>Python logging (JSON) + simple admin page. No Sentry/DataDog for MVP.</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Configurable Service Pattern</h4>
+        <p>Several services support dual providers with runtime configuration switching. Default provider runs without external API keys. Premium provider available via environment config or admin UI toggle.</p>
+        <table>
+            <thead><tr><th>Service</th><th>Default (Free / Local)</th><th>Premium (Configurable)</th><th>Config Key</th></tr></thead>
+            <tbody>
+                <tr><td>Speech-to-Text</td><td>Web Speech API (browser native)</td><td>OpenAI Whisper API</td><td><code>STT_PROVIDER</code></td></tr>
+                <tr><td>Embeddings</td><td>sentence-transformers (local, 80MB)</td><td>OpenAI text-embedding-3-small</td><td><code>EMBEDDING_PROVIDER</code></td></tr>
+                <tr><td>Push Notifications</td><td>Web Push API (native PWA)</td><td>Firebase Cloud Messaging</td><td><code>PUSH_PROVIDER</code></td></tr>
             </tbody>
         </table>
 
@@ -287,65 +284,65 @@
         <div class="diagram">
             <svg width="750" height="420" viewBox="0 0 750 420">
                 <!-- Step 1 -->
-                <rect x="20" y="20" width="160" height="50" rx="8" fill="#1e3a5f" stroke="#22d3ee" stroke-width="1.5"/>
-                <text x="100" y="50" text-anchor="middle" fill="#e2e8f0" font-size="11">User Input</text>
+                <rect x="20" y="20" width="160" height="50" rx="8" fill="#eff6ff" stroke="#0891b2" stroke-width="1.5"/>
+                <text x="100" y="50" text-anchor="middle" fill="#1e293b" font-size="11">User Input</text>
                 <text x="180" y="50" fill="#64748b" font-size="20">&rarr;</text>
 
                 <!-- Step 2 -->
-                <rect x="210" y="20" width="160" height="50" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
-                <text x="290" y="45" text-anchor="middle" fill="#e2e8f0" font-size="10">Food Identification</text>
+                <rect x="210" y="20" width="160" height="50" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                <text x="290" y="45" text-anchor="middle" fill="#1e293b" font-size="10">Food Identification</text>
                 <text x="370" y="50" fill="#64748b" font-size="20">&rarr;</text>
 
                 <!-- Step 3 -->
-                <rect x="400" y="20" width="160" height="50" rx="8" fill="#713f12" stroke="#fbbf24" stroke-width="1.5"/>
-                <text x="480" y="45" text-anchor="middle" fill="#e2e8f0" font-size="10">User Confirms Items</text>
+                <rect x="400" y="20" width="160" height="50" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+                <text x="480" y="45" text-anchor="middle" fill="#1e293b" font-size="10">User Confirms Items</text>
                 <text x="560" y="50" fill="#64748b" font-size="20">&rarr;</text>
 
                 <!-- Step 4 -->
-                <rect x="590" y="20" width="140" height="50" rx="8" fill="#3b0764" stroke="#c084fc" stroke-width="1.5"/>
-                <text x="660" y="45" text-anchor="middle" fill="#e2e8f0" font-size="10">Decompose Dishes</text>
+                <rect x="590" y="20" width="140" height="50" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="660" y="45" text-anchor="middle" fill="#1e293b" font-size="10">Decompose Dishes</text>
 
                 <!-- Arrow down from step 4 -->
-                <line x1="660" y1="70" x2="660" y2="100" stroke="#334155" stroke-width="1.5"/>
+                <line x1="660" y1="70" x2="660" y2="100" stroke="#e2e8f0" stroke-width="1.5"/>
 
                 <!-- Step 5 -->
-                <rect x="520" y="100" width="200" height="50" rx="8" fill="#7f1d1d" stroke="#f87171" stroke-width="2"/>
-                <text x="620" y="130" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold">Generate All Pairs</text>
+                <rect x="520" y="100" width="200" height="50" rx="8" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+                <text x="620" y="130" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">Generate All Pairs</text>
 
-                <line x1="620" y1="150" x2="620" y2="180" stroke="#334155" stroke-width="1.5"/>
+                <line x1="620" y1="150" x2="620" y2="180" stroke="#e2e8f0" stroke-width="1.5"/>
 
                 <!-- Parallel checks -->
-                <rect x="30" y="180" width="700" height="100" rx="10" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="5,5"/>
+                <rect x="30" y="180" width="700" height="100" rx="10" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="5,5"/>
                 <text x="50" y="200" fill="#64748b" font-size="10" font-weight="bold">PARALLEL RULE CHECKS</text>
 
-                <rect x="50" y="210" width="150" height="55" rx="8" fill="#1e3a5f" stroke="#f87171" stroke-width="1"/>
-                <text x="125" y="233" text-anchor="middle" fill="#e2e8f0" font-size="9">Food Combo Rules</text>
-                <text x="125" y="250" text-anchor="middle" fill="#94a3b8" font-size="8">AI real-time analysis</text>
+                <rect x="50" y="210" width="150" height="55" rx="8" fill="#eff6ff" stroke="#f87171" stroke-width="1"/>
+                <text x="125" y="233" text-anchor="middle" fill="#1e293b" font-size="9">Food Combo Rules</text>
+                <text x="125" y="250" text-anchor="middle" fill="#64748b" font-size="8">AI real-time analysis</text>
 
-                <rect x="220" y="210" width="150" height="55" rx="8" fill="#1e3a5f" stroke="#fbbf24" stroke-width="1"/>
-                <text x="295" y="233" text-anchor="middle" fill="#e2e8f0" font-size="9">Drug Interactions</text>
-                <text x="295" y="250" text-anchor="middle" fill="#94a3b8" font-size="8">23,950 records</text>
+                <rect x="220" y="210" width="150" height="55" rx="8" fill="#eff6ff" stroke="#b45309" stroke-width="1"/>
+                <text x="295" y="233" text-anchor="middle" fill="#1e293b" font-size="9">Drug Interactions</text>
+                <text x="295" y="250" text-anchor="middle" fill="#64748b" font-size="8">23,950 records</text>
 
-                <rect x="390" y="210" width="150" height="55" rx="8" fill="#1e3a5f" stroke="#6ee7b7" stroke-width="1"/>
-                <text x="465" y="233" text-anchor="middle" fill="#e2e8f0" font-size="9">Allergen Check</text>
-                <text x="465" y="250" text-anchor="middle" fill="#94a3b8" font-size="8">14+ allergens</text>
+                <rect x="390" y="210" width="150" height="55" rx="8" fill="#eff6ff" stroke="#059669" stroke-width="1"/>
+                <text x="465" y="233" text-anchor="middle" fill="#1e293b" font-size="9">Allergen Check</text>
+                <text x="465" y="250" text-anchor="middle" fill="#64748b" font-size="8">14+ allergens</text>
 
-                <rect x="560" y="210" width="150" height="55" rx="8" fill="#1e3a5f" stroke="#c084fc" stroke-width="1"/>
-                <text x="635" y="233" text-anchor="middle" fill="#e2e8f0" font-size="9">Nutrient Interaction</text>
-                <text x="635" y="250" text-anchor="middle" fill="#94a3b8" font-size="8">Blocking/boosting</text>
+                <rect x="560" y="210" width="150" height="55" rx="8" fill="#eff6ff" stroke="#7c3aed" stroke-width="1"/>
+                <text x="635" y="233" text-anchor="middle" fill="#1e293b" font-size="9">Nutrient Interaction</text>
+                <text x="635" y="250" text-anchor="middle" fill="#64748b" font-size="8">Blocking/boosting</text>
 
                 <!-- Converge -->
-                <line x1="375" y1="280" x2="375" y2="310" stroke="#334155" stroke-width="2"/>
+                <line x1="375" y1="280" x2="375" y2="310" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- Score -->
-                <rect x="250" y="310" width="250" height="45" rx="8" fill="#713f12" stroke="#fbbf24" stroke-width="2"/>
-                <text x="375" y="338" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="bold">Score & Rank Risks</text>
+                <rect x="250" y="310" width="250" height="45" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+                <text x="375" y="338" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="bold">Score & Rank Risks</text>
 
-                <line x1="375" y1="355" x2="375" y2="380" stroke="#334155" stroke-width="2"/>
+                <line x1="375" y1="355" x2="375" y2="380" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- Output -->
-                <rect x="150" y="380" width="450" height="35" rx="8" fill="#1e3a5f" stroke="#22d3ee" stroke-width="2"/>
-                <text x="375" y="402" text-anchor="middle" fill="#22d3ee" font-size="12" font-weight="bold">Display Alerts + Suggestions + Sources</text>
+                <rect x="150" y="380" width="450" height="35" rx="8" fill="#eff6ff" stroke="#0891b2" stroke-width="2"/>
+                <text x="375" y="402" text-anchor="middle" fill="#0891b2" font-size="12" font-weight="bold">Display Alerts + Suggestions + Sources</text>
             </svg>
         </div>
 
@@ -354,50 +351,50 @@
         <div class="diagram">
             <svg width="700" height="250" viewBox="0 0 700 250">
                 <!-- On-device -->
-                <rect x="20" y="20" width="310" height="210" rx="12" fill="#1e3a5f" stroke="#6ee7b7" stroke-width="2"/>
-                <text x="175" y="50" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="bold">ON-DEVICE (No Internet)</text>
+                <rect x="20" y="20" width="310" height="210" rx="12" fill="#eff6ff" stroke="#059669" stroke-width="2"/>
+                <text x="175" y="50" text-anchor="middle" fill="#059669" font-size="14" font-weight="bold">ON-DEVICE (No Internet)</text>
 
-                <text x="40" y="80" fill="#cbd5e1" font-size="11">&#10003; Real-time camera detection (YOLO11)</text>
-                <text x="40" y="105" fill="#cbd5e1" font-size="11">&#10003; Photo classification (MobileNetV2)</text>
-                <text x="40" y="130" fill="#cbd5e1" font-size="11">&#10003; Basic combo rules (top 200)</text>
-                <text x="40" y="155" fill="#cbd5e1" font-size="11">&#10003; Speech-to-text (Whisper)</text>
-                <text x="40" y="180" fill="#cbd5e1" font-size="11">&#10003; User profile + health data</text>
-                <text x="40" y="205" fill="#cbd5e1" font-size="11">&#10003; Offline food database (5000 items)</text>
+                <text x="40" y="80" fill="#334155" font-size="11">&#10003; Real-time camera detection (YOLO11)</text>
+                <text x="40" y="105" fill="#334155" font-size="11">&#10003; Photo classification (MobileNetV2)</text>
+                <text x="40" y="130" fill="#334155" font-size="11">&#10003; Basic combo rules (top 200)</text>
+                <text x="40" y="155" fill="#334155" font-size="11">&#10003; Speech-to-text (Whisper)</text>
+                <text x="40" y="180" fill="#334155" font-size="11">&#10003; User profile + health data</text>
+                <text x="40" y="205" fill="#334155" font-size="11">&#10003; Offline food database (5000 items)</text>
 
                 <!-- Server -->
-                <rect x="370" y="20" width="310" height="210" rx="12" fill="#1e3a5f" stroke="#fbbf24" stroke-width="2"/>
-                <text x="525" y="50" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="bold">SERVER (Internet Required)</text>
+                <rect x="370" y="20" width="310" height="210" rx="12" fill="#eff6ff" stroke="#b45309" stroke-width="2"/>
+                <text x="525" y="50" text-anchor="middle" fill="#b45309" font-size="14" font-weight="bold">SERVER (Internet Required)</text>
 
-                <text x="390" y="80" fill="#cbd5e1" font-size="11">&#10003; High-accuracy classification (ViT)</text>
-                <text x="390" y="105" fill="#cbd5e1" font-size="11">&#10003; AI engine + knowledge cache</text>
-                <text x="390" y="130" fill="#cbd5e1" font-size="11">&#10003; Drug-food interactions (23,950)</text>
-                <text x="390" y="155" fill="#cbd5e1" font-size="11">&#10003; USDA / OFF API lookups</text>
-                <text x="390" y="180" fill="#cbd5e1" font-size="11">&#10003; Cross-reactivity analysis</text>
-                <text x="390" y="205" fill="#cbd5e1" font-size="11">&#10003; Outbreak alerts (CDC/EFSA)</text>
+                <text x="390" y="80" fill="#334155" font-size="11">&#10003; High-accuracy classification (ViT)</text>
+                <text x="390" y="105" fill="#334155" font-size="11">&#10003; AI engine + knowledge cache</text>
+                <text x="390" y="130" fill="#334155" font-size="11">&#10003; Drug-food interactions (23,950)</text>
+                <text x="390" y="155" fill="#334155" font-size="11">&#10003; USDA / OFF API lookups</text>
+                <text x="390" y="180" fill="#334155" font-size="11">&#10003; Cross-reactivity analysis</text>
+                <text x="390" y="205" fill="#334155" font-size="11">&#10003; Outbreak alerts (CDC/EFSA)</text>
             </svg>
         </div>
 
         <!-- DATABASE SCHEMA OVERVIEW -->
         <h3>5. Core Database Schema (Simplified)</h3>
-        <div class="diagram" style="text-align: left; font-family: monospace; font-size: 13px; line-height: 1.8; color: #cbd5e1;">
-<pre style="color: #cbd5e1;">
-<span style="color: #22d3ee;">// USERS</span>
+        <div class="diagram" style="text-align: left; font-family: monospace; font-size: 13px; line-height: 1.8; color: #334155;">
+<pre style="color: #334155;">
+<span style="color: #0891b2;">// USERS</span>
 users: { id, email, name, age, created_at }
 health_profiles: { user_id, allergies[], conditions[], diet_type, pregnancy_status }
 user_medications: { user_id, drug_name, drug_id, dosage, frequency, timing }
 
-<span style="color: #22d3ee;">// FOOD DATA</span>
+<span style="color: #0891b2;">// FOOD DATA</span>
 foods: { id, name, names_i18n{}, category, cuisine, is_dish, ingredients[] }
 food_ingredients: { dish_id, ingredient_id, quantity, is_primary }
 food_nutrients: { food_id, nutrient_id, amount, unit }
 
-<span style="color: #22d3ee;">// AI KNOWLEDGE CACHE</span>
+<span style="color: #0891b2;">// AI KNOWLEDGE CACHE</span>
 ai_cache: { id, food_items[], severity, ai_response, ai_provider, confidence, query_count, first_cached, last_updated }
 ai_verifications: { cache_id, ai_provider, response, confidence, verified_by_admin, verified_at }
 user_queries: { id, user_id, food_items[], cache_hit, response_time, ai_provider, timestamp }
 drug_interactions_cache: { id, drug_id, food_id, severity, ai_response, source, last_verified }
 
-<span style="color: #22d3ee;">// MEAL HISTORY</span>
+<span style="color: #0891b2;">// MEAL HISTORY</span>
 meals: { id, user_id, items[], timestamp, risk_score, alerts[] }
 meal_items: { meal_id, food_id, quantity, input_mode(text/photo/voice/camera) }
 </pre>

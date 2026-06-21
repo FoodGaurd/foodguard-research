@@ -4,42 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Benchmarks & Evaluations — FoodGuard Research</title>
+    <link rel="stylesheet" href="styles.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
-        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: #1e293b; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; z-index: 10; }
-        .sidebar h1 { font-size: 1.5rem; color: #22d3ee; margin-bottom: 8px; }
-        .sidebar .tagline { font-size: 0.8rem; color: #94a3b8; margin-bottom: 30px; }
-        .sidebar nav a { display: block; padding: 10px 15px; margin: 4px 0; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
-        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: #22d3ee; }
-        .sidebar .section-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px 15px; }
-        .main { margin-left: 280px; padding: 40px; max-width: 1300px; }
-        h2 { color: #22d3ee; font-size: 1.8rem; margin-bottom: 20px; }
-        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 35px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
-        h4 { color: #fbbf24; margin: 20px 0 10px; font-size: 1.1rem; }
-        p { color: #94a3b8; line-height: 1.7; margin-bottom: 15px; }
-        table { width: 100%; border-collapse: collapse; margin: 15px 0 25px; }
-        th { background: #1e293b; color: #22d3ee; padding: 12px 15px; text-align: left; font-size: 0.85rem; border-bottom: 2px solid #334155; }
-        td { padding: 10px 15px; border-bottom: 1px solid #1e293b; font-size: 0.85rem; color: #cbd5e1; vertical-align: top; }
-        a { color: #22d3ee; text-decoration: none; }
-        .callout { background: #1e293b; border-left: 4px solid #22d3ee; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
-        .callout.success { border-left-color: #22c55e; }
-        .callout.warning { border-left-color: #f87171; }
-        .callout h4 { color: #f1f5f9; margin: 0 0 8px 0; }
-        .callout p { margin: 0; }
-        .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
-        .badge.mvp { background: #065f46; color: #6ee7b7; }
-        .badge.v2 { background: #713f12; color: #fbbf24; }
-        .badge.v3 { background: #3b0764; color: #c084fc; }
-        .badge.pass { background: #065f46; color: #6ee7b7; }
-        .badge.fail { background: #7f1d1d; color: #fca5a5; }
-        .badge.warn { background: #713f12; color: #fbbf24; }
-        ul, ol { color: #cbd5e1; margin: 8px 0 15px 20px; line-height: 2; font-size: 0.9rem; }
-        code { background: #334155; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; color: #fbbf24; }
-        .diagram { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 30px; margin: 20px 0; text-align: center; overflow-x: auto; }
-        .metric-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin: 12px 0; }
-        .metric-card h5 { color: #22d3ee; margin-bottom: 10px; font-size: 1rem; }
-        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+        /* Page-specific styles */
+        
+
+        .callout 
+        .callout 
+        .badge.mv
+        .metric-card { background: #ffffff; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin: 12px 0; }
+        
+        .metric-card 
         .target-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #0f172a; }
         .target-row .label { flex: 1; font-size: 0.85rem; }
         .target-row .bar { flex: 2; height: 8px; background: #334155; border-radius: 4px; overflow: hidden; }
@@ -538,71 +513,71 @@
 
         <div class="diagram">
             <svg width="780" height="380" viewBox="0 0 780 380">
-                <text x="390" y="25" text-anchor="middle" fill="#22d3ee" font-size="15" font-weight="bold">Continuous Evaluation Pipeline</text>
+                <text x="390" y="25" text-anchor="middle" fill="#0891b2" font-size="15" font-weight="bold">Continuous Evaluation Pipeline</text>
 
                 <!-- Scheduled -->
-                <rect x="20" y="50" width="150" height="55" rx="10" fill="#1e3a5f" stroke="#22d3ee" stroke-width="2"/>
-                <text x="95" y="73" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold">Scheduled Trigger</text>
-                <text x="95" y="90" text-anchor="middle" fill="#94a3b8" font-size="8">Daily at 2 AM UTC</text>
+                <rect x="20" y="50" width="150" height="55" rx="10" fill="#eff6ff" stroke="#0891b2" stroke-width="2"/>
+                <text x="95" y="73" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">Scheduled Trigger</text>
+                <text x="95" y="90" text-anchor="middle" fill="#64748b" font-size="8">Daily at 2 AM UTC</text>
 
-                <line x1="170" y1="77" x2="210" y2="77" stroke="#334155" stroke-width="2"/>
+                <line x1="170" y1="77" x2="210" y2="77" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- Test Sets -->
-                <rect x="210" y="50" width="160" height="55" rx="10" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
-                <text x="290" y="73" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold">Run Test Sets</text>
-                <text x="290" y="90" text-anchor="middle" fill="#a7f3d0" font-size="8">500 images + 200 text + 50 combos</text>
+                <rect x="210" y="50" width="160" height="55" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                <text x="290" y="73" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">Run Test Sets</text>
+                <text x="290" y="90" text-anchor="middle" fill="#059669" font-size="8">500 images + 200 text + 50 combos</text>
 
-                <line x1="370" y1="77" x2="410" y2="77" stroke="#334155" stroke-width="2"/>
+                <line x1="370" y1="77" x2="410" y2="77" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- Compute metrics -->
-                <rect x="410" y="50" width="160" height="55" rx="10" fill="#713f12" stroke="#fbbf24" stroke-width="1.5"/>
-                <text x="490" y="73" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold">Compute Metrics</text>
-                <text x="490" y="90" text-anchor="middle" fill="#fde68a" font-size="8">mAP, F1, WER, latency, accuracy</text>
+                <rect x="410" y="50" width="160" height="55" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+                <text x="490" y="73" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">Compute Metrics</text>
+                <text x="490" y="90" text-anchor="middle" fill="#b45309" font-size="8">mAP, F1, WER, latency, accuracy</text>
 
-                <line x1="570" y1="77" x2="610" y2="77" stroke="#334155" stroke-width="2"/>
+                <line x1="570" y1="77" x2="610" y2="77" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- Compare -->
-                <rect x="610" y="50" width="150" height="55" rx="10" fill="#3b0764" stroke="#c084fc" stroke-width="1.5"/>
-                <text x="685" y="73" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold">Compare Targets</text>
-                <text x="685" y="90" text-anchor="middle" fill="#e9d5ff" font-size="8">Pass / Warn / Fail per metric</text>
+                <rect x="610" y="50" width="150" height="55" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="685" y="73" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">Compare Targets</text>
+                <text x="685" y="90" text-anchor="middle" fill="#7c3aed" font-size="8">Pass / Warn / Fail per metric</text>
 
                 <!-- Branch -->
-                <line x1="685" y1="105" x2="685" y2="140" stroke="#334155" stroke-width="2"/>
+                <line x1="685" y1="105" x2="685" y2="140" stroke="#e2e8f0" stroke-width="2"/>
 
                 <!-- Pass path -->
-                <line x1="685" y1="140" x2="500" y2="170" stroke="#6ee7b7" stroke-width="1.5"/>
-                <rect x="380" y="170" width="240" height="45" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
-                <text x="500" y="190" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="bold">All Pass → Store in Dashboard</text>
-                <text x="500" y="205" text-anchor="middle" fill="#a7f3d0" font-size="8">Trend charts updated, weekly report generated</text>
+                <line x1="685" y1="140" x2="500" y2="170" stroke="#059669" stroke-width="1.5"/>
+                <rect x="380" y="170" width="240" height="45" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                <text x="500" y="190" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">All Pass → Store in Dashboard</text>
+                <text x="500" y="205" text-anchor="middle" fill="#059669" font-size="8">Trend charts updated, weekly report generated</text>
 
                 <!-- Fail path -->
                 <line x1="685" y1="140" x2="685" y2="170" stroke="#f87171" stroke-width="1.5"/>
-                <rect x="580" y="170" width="180" height="45" rx="8" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
-                <text x="670" y="190" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="bold">Any Fail → Alert</text>
-                <text x="670" y="205" text-anchor="middle" fill="#fca5a5" font-size="8">Slack + Email + PagerDuty</text>
+                <rect x="580" y="170" width="180" height="45" rx="8" fill="#fef2f2" stroke="#f87171" stroke-width="1.5"/>
+                <text x="670" y="190" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">Any Fail → Alert</text>
+                <text x="670" y="205" text-anchor="middle" fill="#dc2626" font-size="8">Slack + Email + PagerDuty</text>
 
                 <!-- Production monitoring (separate) -->
-                <text x="390" y="260" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="bold">Production Monitoring (Real-Time)</text>
+                <text x="390" y="260" text-anchor="middle" fill="#0891b2" font-size="13" font-weight="bold">Production Monitoring (Real-Time)</text>
 
-                <rect x="20" y="280" width="180" height="50" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-                <text x="110" y="302" text-anchor="middle" fill="#e2e8f0" font-size="10">Every API Request</text>
+                <rect x="20" y="280" width="180" height="50" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+                <text x="110" y="302" text-anchor="middle" fill="#1e293b" font-size="10">Every API Request</text>
                 <text x="110" y="318" text-anchor="middle" fill="#64748b" font-size="8">Latency + cache + confidence logged</text>
 
-                <rect x="220" y="280" width="180" height="50" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-                <text x="310" y="302" text-anchor="middle" fill="#e2e8f0" font-size="10">User Corrections</text>
+                <rect x="220" y="280" width="180" height="50" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+                <text x="310" y="302" text-anchor="middle" fill="#1e293b" font-size="10">User Corrections</text>
                 <text x="310" y="318" text-anchor="middle" fill="#64748b" font-size="8">Edit rate on food detection tracked</text>
 
-                <rect x="420" y="280" width="180" height="50" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-                <text x="510" y="302" text-anchor="middle" fill="#e2e8f0" font-size="10">Expert Review Queue</text>
+                <rect x="420" y="280" width="180" height="50" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+                <text x="510" y="302" text-anchor="middle" fill="#1e293b" font-size="10">Expert Review Queue</text>
                 <text x="510" y="318" text-anchor="middle" fill="#64748b" font-size="8">Low-confidence + disagreement flagged</text>
 
-                <rect x="620" y="280" width="140" height="50" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-                <text x="690" y="302" text-anchor="middle" fill="#e2e8f0" font-size="10">Weekly Report</text>
+                <rect x="620" y="280" width="140" height="50" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+                <text x="690" y="302" text-anchor="middle" fill="#1e293b" font-size="10">Weekly Report</text>
                 <text x="690" y="318" text-anchor="middle" fill="#64748b" font-size="8">Auto-generated PDF</text>
 
                 <!-- Bottom summary -->
-                <rect x="100" y="350" width="580" height="25" rx="6" fill="none" stroke="#334155" stroke-width="1"/>
-                <text x="390" y="367" text-anchor="middle" fill="#94a3b8" font-size="9">All metrics stored in benchmark_results table. Trend analysis via Grafana/DataDog dashboards. Monthly model re-evaluation.</text>
+                <rect x="100" y="350" width="580" height="25" rx="6" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+                <text x="390" y="367" text-anchor="middle" fill="#64748b" font-size="9">All metrics stored in benchmark_results table. Trend analysis via Grafana/DataDog dashboards. Monthly model re-evaluation.</text>
             </svg>
         </div>
 
@@ -646,9 +621,9 @@
         <!-- 9. DATABASE SCHEMA -->
         <!-- ================================================================ -->
         <h3>9. Benchmark Data Schema</h3>
-        <div style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; font-family: monospace; font-size: 12px; line-height: 1.8; color: #cbd5e1; overflow-x: auto;">
+        <div style="background: #ffffff; border: 1px solid #334155; border-radius: 12px; padding: 20px; font-family: monospace; font-size: 12px; line-height: 1.8; color: #cbd5e1; overflow-x: auto;">
 <pre style="color: #cbd5e1;">
-<span style="color: #22d3ee;">// PER-REQUEST BENCHMARKS</span>
+<span style="color: #0891b2;">// PER-REQUEST BENCHMARKS</span>
 request_benchmarks: {
   id, request_id, user_id, timestamp,
   input_mode: text|photo|voice|camera,
@@ -676,7 +651,7 @@ request_benchmarks: {
   server_fallback_used: boolean
 }
 
-<span style="color: #22d3ee;">// DAILY EVALUATION RESULTS</span>
+<span style="color: #0891b2;">// DAILY EVALUATION RESULTS</span>
 evaluation_results: {
   id, date, evaluation_type: daily|weekly|monthly|release,
   metric_name, metric_value, target_value,
@@ -684,7 +659,7 @@ evaluation_results: {
   details: jsonb
 }
 
-<span style="color: #22d3ee;">// EXPERT REVIEW LOG</span>
+<span style="color: #0891b2;">// EXPERT REVIEW LOG</span>
 expert_reviews: {
   id, reviewer_id, ai_cache_id,
   ai_severity, expert_severity,

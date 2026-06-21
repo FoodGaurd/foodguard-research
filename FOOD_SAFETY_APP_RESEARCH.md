@@ -291,8 +291,8 @@ STEP 5: Generate response
 
 - [ ] Food image recognition model (fine-tuned YOLOv8 or ConvNeXt)
 - [ ] NLP food entity extraction model (custom NER)
-- [ ] Speech-to-text integration (Whisper or Google Speech)
-- [ ] Rules engine / knowledge graph (Neo4j or custom)
+- [ ] Speech-to-text integration (Web Speech API default + OpenAI Whisper configurable)
+- [ ] AI-first analysis engine (Claude primary + Gemini cross-validation)
 - [ ] REST API backend
 - [ ] Mobile app (iOS + Android)
 - [ ] Web app
@@ -309,11 +309,11 @@ STEP 5: Generate response
 
 ### 8.4 Infrastructure
 
-- [ ] Cloud hosting (AWS/GCP) for backend API
+- [ ] Cloud hosting: AWS EC2 + Docker Compose (MVP), scale to ECS later
 - [ ] Model training infrastructure (GPU instances)
-- [ ] CDN for model delivery to mobile
+- [ ] Nginx reverse proxy + gzip (MVP)
 - [ ] Database (PostgreSQL + vector DB for food similarity)
-- [ ] Analytics and monitoring
+- [ ] Structured JSON logging + admin dashboard
 
 ---
 
@@ -353,11 +353,11 @@ STEP 5: Generate response
 **Framework:** FastAPI (Python)
 **Components:**
 - REST API for combination checking
-- User authentication (Firebase Auth + JWT)
+- User authentication (In-house: argon2id + JWT + Redis Bloom Filter)
 - Food recognition API (server-side YOLO11 + ViT)
 - AI analysis engine (Claude + Gemini)
 - Drug interaction lookup API
-- Analytics and logging
+- Structured JSON logging + admin dashboard
 
 ---
 
